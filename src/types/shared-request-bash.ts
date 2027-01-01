@@ -6,47 +6,47 @@ import type { BashCodeExecutionToolResultErrorCode } from "./shared-bash";
 import type { CacheControlEphemeral } from "./shared-cache";
 
 /**
- * Typed representation of the `RequestBashCodeExecutionOutputBlock` API schema.
+ * RequestBashCodeExecutionOutputBlock
  */
 export interface RequestBashCodeExecutionOutputBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_output";
 }
 
 /**
- * Typed representation of the `RequestBashCodeExecutionResultBlock` API schema.
+ * RequestBashCodeExecutionResultBlock
  */
 export interface RequestBashCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: RequestBashCodeExecutionOutputBlock[];
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `stdout` wire field.
+   * Stdout
    */
   stdout: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_result";
 }
 
 /**
- * Typed representation of the `RequestBashCodeExecutionToolResultBlock` API schema.
+ * RequestBashCodeExecutionToolResultBlock
  */
 export interface RequestBashCodeExecutionToolResultBlock {
   /**
@@ -54,15 +54,15 @@ export interface RequestBashCodeExecutionToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestBashCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_tool_result";
 }
@@ -81,15 +81,15 @@ export type RequestBashCodeExecutionToolResultBlockContent =
   | UnknownRequestBashCodeExecutionToolResultBlockContent;
 
 /**
- * Typed representation of the `RequestBashCodeExecutionToolResultError` API schema.
+ * RequestBashCodeExecutionToolResultError
  */
 export interface RequestBashCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * BashCodeExecutionToolResultErrorCode
    */
   errorCode: BashCodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_tool_result_error";
 }

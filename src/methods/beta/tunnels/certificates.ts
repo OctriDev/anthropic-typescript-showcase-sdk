@@ -75,23 +75,7 @@ export function createBetaTunnelsCertificates(
         method: "POST",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/certificates?beta=true`,
         operationId: "createBetaTunnelsCertificates",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -107,17 +91,17 @@ export function createBetaTunnelsCertificates(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaTunnelCertificate),
+              checkResponse(response.data, checkBetaTunnelCertificate),
               "BetaTunnelCertificate",
             ) as BetaTunnelCertificate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -151,23 +135,7 @@ function _listBetaTunnelsCertificates(
         method: "GET",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/certificates?beta=true`,
         operationId: "listBetaTunnelsCertificates",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -184,17 +152,17 @@ function _listBetaTunnelsCertificates(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListTunnelCertificatesResponse),
+              checkResponse(response.data, checkBetaListTunnelCertificatesResponse),
               "BetaListTunnelCertificatesResponse",
             ) as BetaListTunnelCertificatesResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -239,8 +207,8 @@ export async function* listBetaTunnelsCertificates(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -259,10 +227,10 @@ export async function* listBetaTunnelsCertificatesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -311,23 +279,7 @@ export function retrieveBetaTunnelsCertificates(
         method: "GET",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/certificates/${encodePathSegment(certificateId, "certificate_id")}?beta=true`,
         operationId: "retrieveBetaTunnelsCertificates",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -339,17 +291,17 @@ export function retrieveBetaTunnelsCertificates(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaTunnelCertificate),
+              checkResponse(response.data, checkBetaTunnelCertificate),
               "BetaTunnelCertificate",
             ) as BetaTunnelCertificate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -400,23 +352,7 @@ export function archiveBetaTunnelsCertificates(
         method: "POST",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/certificates/${encodePathSegment(certificateId, "certificate_id")}/archive?beta=true`,
         operationId: "archiveBetaTunnelsCertificates",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -428,17 +364,17 @@ export function archiveBetaTunnelsCertificates(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaTunnelCertificate),
+              checkResponse(response.data, checkBetaTunnelCertificate),
               "BetaTunnelCertificate",
             ) as BetaTunnelCertificate,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -38,7 +38,7 @@ import { checkBetaCacheCreation } from "./shared-beta-cache";
  */
 export interface BetaFallbackConfigV2 {
   /**
-   * Optional `integer` value serialized in the `max_tokens` wire field.
+   * Max Tokens
    */
   maxTokens?: number | null;
   /**
@@ -47,16 +47,10 @@ export interface BetaFallbackConfigV2 {
    * See [models](https://docs.anthropic.com/en/docs/models-overview) for additional details and options.
    */
   model: Model;
-  /**
-   * Optional API value serialized in the `output_config` wire field.
-   */
   outputConfig?: BetaOutputConfig | null;
-  /**
-   * Optional API value serialized in the `speed` wire field.
-   */
   speed?: BetaSpeed | null;
   /**
-   * Optional API value serialized in the `thinking` wire field.
+   * Thinking
    */
   thinking?: BetaFallbackConfigV2Thinking | null;
   [key: string]: any;
@@ -113,7 +107,7 @@ export interface BetaFallbackCreditNotApplied {
    */
   removeToRedeem?: string[] | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "not_applied";
   [key: string]: any;
@@ -130,7 +124,7 @@ export const checkBetaFallbackCreditNotApplied: ResponseCheck = (value, path) =>
  */
 export interface BetaFallbackCreditRedeemed {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "redeemed";
   [key: string]: any;
@@ -277,7 +271,7 @@ export interface BetaFallbackRefusalTrigger {
    */
   category: BetaRefusalCategory | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "refusal";
   [key: string]: any;

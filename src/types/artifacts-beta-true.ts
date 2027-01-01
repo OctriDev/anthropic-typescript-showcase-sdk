@@ -86,7 +86,7 @@ export const checkBetaAnalyticsArtifactActivity: ResponseCheck = (value, path) =
  */
 export interface BetaAnalyticsArtifactsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsArtifactActivity[];
   /**

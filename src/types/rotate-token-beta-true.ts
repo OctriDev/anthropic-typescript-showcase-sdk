@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaRotateTunnelTokenParams` API schema.
+ * RotateTunnelTokenParams
  */
 export interface BetaRotateTunnelTokenParams {
   /**
@@ -11,9 +11,6 @@ export interface BetaRotateTunnelTokenParams {
   reason?: string | null;
 }
 
-/**
- * Typed representation of the `BetaRotateTunnelTokenRequestBody` API schema.
- */
 export interface BetaRotateTunnelTokenRequestBody {
   /**
    * Optional free-text reason for the rotation, recorded for audit.

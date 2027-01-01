@@ -28,7 +28,7 @@ export interface RefusalStopDetails {
    */
   explanation: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "refusal";
   [key: string]: any;

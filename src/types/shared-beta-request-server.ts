@@ -8,7 +8,7 @@ import type { BetaServerToolCaller, BetaServerToolCaller_20260120 } from "./shar
 import type { BetaDirectCaller } from "./shared-beta-shared";
 
 /**
- * Typed representation of the `BetaRequestServerToolUseBlock` API schema.
+ * RequestServerToolUseBlock
  */
 export interface BetaRequestServerToolUseBlock {
   /**
@@ -16,19 +16,19 @@ export interface BetaRequestServerToolUseBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaRequestServerToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required enumerated value serialized in the `name` wire field.
+   * Name
    */
   name:
     | "advisor"
@@ -41,7 +41,7 @@ export interface BetaRequestServerToolUseBlock {
     | "tool_search_tool_bm25"
     | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "server_tool_use";
 }

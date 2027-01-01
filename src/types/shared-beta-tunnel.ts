@@ -9,9 +9,6 @@ import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-
  * An MCP tunnel.
  */
 export interface BetaTunnel {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "tunnel";
   /**
    * Unique identifier for the tunnel, prefixed with `tnl_`.
@@ -47,9 +44,6 @@ export const checkBetaTunnel: ResponseCheck = (value, path) => {
  * A CA certificate attached to a tunnel.
  */
 export interface BetaTunnelCertificate {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "tunnel_certificate";
   /**
    * Unique identifier for the certificate, prefixed with `tcrt_`.
@@ -87,9 +81,6 @@ export const checkBetaTunnelCertificate: ResponseCheck = (value, path) => {
  * A tunnel's connector token.
  */
 export interface BetaTunnelToken {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "tunnel_token";
   /**
    * Stable identifier for the current token value. Changes when the token is rotated.

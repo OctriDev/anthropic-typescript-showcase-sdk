@@ -21,23 +21,23 @@ import {
 } from "./shared-beta-server";
 
 /**
- * Typed representation of the `BetaResponseServerToolUseBlock` API schema.
+ * ResponseServerToolUseBlock
  */
 export interface BetaResponseServerToolUseBlock {
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaResponseServerToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required enumerated value serialized in the `name` wire field.
+   * Name
    */
   name:
     | "advisor"
@@ -50,7 +50,7 @@ export interface BetaResponseServerToolUseBlock {
     | "tool_search_tool_bm25"
     | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "server_tool_use";
   [key: string]: any;

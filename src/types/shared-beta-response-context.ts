@@ -20,7 +20,7 @@ import {
 } from "./shared-beta-response-clear";
 
 /**
- * Typed representation of the `BetaResponseContextManagement` API schema.
+ * ResponseContextManagement
  */
 export interface BetaResponseContextManagement {
   /**

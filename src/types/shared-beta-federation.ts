@@ -92,7 +92,7 @@ export interface BetaFederationIssuer {
    */
   pollStatus: BetaIssuerPollStatus | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "federation_issuer";
   /**
@@ -232,7 +232,7 @@ export interface BetaFederationRule {
    */
   tokenLifetimeSeconds: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "federation_rule";
   /**

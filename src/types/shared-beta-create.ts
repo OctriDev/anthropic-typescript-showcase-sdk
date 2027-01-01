@@ -74,7 +74,7 @@ import type {
 } from "./shared-beta-web";
 
 /**
- * Typed representation of the `BetaCreateMessageParams` API schema.
+ * CreateMessageParams
  *
  * @example {"max_tokens":1024,"messages":[{"content":"Hello, world","role":"user"}],"model":"claude-opus-5"}
  */

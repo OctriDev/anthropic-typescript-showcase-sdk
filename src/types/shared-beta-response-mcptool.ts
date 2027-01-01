@@ -8,23 +8,23 @@ import { type ResponseCheck, checkEach, checkField, requireFields } from "../res
 import { checkBetaResponseTextBlock } from "./shared-beta-response-text";
 
 /**
- * Typed representation of the `BetaResponseMCPToolResultBlock` API schema.
+ * ResponseMCPToolResultBlock
  */
 export interface BetaResponseMCPToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: string | BetaResponseTextBlock[];
   /**
-   * Required `boolean` value serialized in the `is_error` wire field.
+   * Is Error
    */
   isError: boolean;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_tool_result";
   [key: string]: any;
@@ -39,15 +39,15 @@ export const checkBetaResponseMCPToolResultBlock: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `BetaResponseMCPToolUseBlock` API schema.
+ * ResponseMCPToolUseBlock
  */
 export interface BetaResponseMCPToolUseBlock {
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
@@ -59,7 +59,7 @@ export interface BetaResponseMCPToolUseBlock {
    */
   serverName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_tool_use";
   [key: string]: any;

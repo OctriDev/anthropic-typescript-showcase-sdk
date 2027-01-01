@@ -51,35 +51,18 @@ export function retrieveBetaOrganizationsUsers(
         method: "GET",
         path: `/v1/organizations/users/${encodePathSegment(userId, "user_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsUsers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaUser), "BetaUser") as BetaUser,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaUser), "BetaUser") as BetaUser,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -114,24 +97,7 @@ export function updateBetaOrganizationsUsers(
         method: "POST",
         path: `/v1/organizations/users/${encodePathSegment(userId, "user_id")}?beta=true`,
         operationId: "updateBetaOrganizationsUsers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -139,13 +105,13 @@ export function updateBetaOrganizationsUsers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaUser), "BetaUser") as BetaUser,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaUser), "BetaUser") as BetaUser,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -174,32 +140,15 @@ export function deleteBetaOrganizationsUsers(
         method: "DELETE",
         path: `/v1/organizations/users/${encodePathSegment(userId, "user_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsUsers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteUserResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeleteUserResponse)),
+        response.data,
       ),
   );
 }
@@ -241,11 +190,11 @@ export function listBetaOrganizationsUsers(
 ): SdkPromise<SdkResource<BetaListResponse_User_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
-      if (email != null) {
+      if (email !== undefined) {
         validateEmail("email", email);
       }
 
@@ -253,24 +202,7 @@ export function listBetaOrganizationsUsers(
         method: "GET",
         path: `/v1/organizations/users?beta=true`,
         operationId: "listBetaOrganizationsUsers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -283,17 +215,17 @@ export function listBetaOrganizationsUsers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListResponse_User_),
+              checkResponse(response.data, checkBetaListResponse_User_),
               "BetaListResponse_User_",
             ) as BetaListResponse_User_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

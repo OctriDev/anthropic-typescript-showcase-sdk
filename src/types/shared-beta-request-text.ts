@@ -16,7 +16,7 @@ import type { BetaRequestWebSearchResultLocationCitation } from "./shared-beta-r
 import type { BetaTextEditorCodeExecutionToolResultErrorCode } from "./shared-beta-text";
 
 /**
- * Typed representation of the `BetaRequestTextBlock` API schema.
+ * RequestTextBlock
  */
 export interface BetaRequestTextBlock {
   /**
@@ -24,15 +24,15 @@ export interface BetaRequestTextBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional array value serialized in the `citations` wire field.
+   * Citations
    */
   citations?: BetaRequestTextBlockCitationsItem[] | null;
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text";
 }
@@ -54,51 +54,51 @@ export type BetaRequestTextBlockCitationsItem =
   | UnknownBetaRequestTextBlockCitationsItem;
 
 /**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionCreateResultBlock` API schema.
+ * RequestTextEditorCodeExecutionCreateResultBlock
  */
 export interface BetaRequestTextEditorCodeExecutionCreateResultBlock {
   /**
-   * Required `boolean` value serialized in the `is_file_update` wire field.
+   * Is File Update
    */
   isFileUpdate: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_create_result";
 }
 
 /**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
+ * RequestTextEditorCodeExecutionStrReplaceResultBlock
  */
 export interface BetaRequestTextEditorCodeExecutionStrReplaceResultBlock {
   /**
-   * Optional array value serialized in the `lines` wire field.
+   * Lines
    */
   lines?: string[] | null;
   /**
-   * Optional `integer` value serialized in the `new_lines` wire field.
+   * New Lines
    */
   newLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `new_start` wire field.
+   * New Start
    */
   newStart?: number | null;
   /**
-   * Optional `integer` value serialized in the `old_lines` wire field.
+   * Old Lines
    */
   oldLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `old_start` wire field.
+   * Old Start
    */
   oldStart?: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_str_replace_result";
 }
 
 /**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultBlock` API schema.
+ * RequestTextEditorCodeExecutionToolResultBlock
  */
 export interface BetaRequestTextEditorCodeExecutionToolResultBlock {
   /**
@@ -106,15 +106,15 @@ export interface BetaRequestTextEditorCodeExecutionToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestTextEditorCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result";
 }
@@ -135,49 +135,49 @@ export type BetaRequestTextEditorCodeExecutionToolResultBlockContent =
   | UnknownBetaRequestTextEditorCodeExecutionToolResultBlockContent;
 
 /**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionToolResultError` API schema.
+ * RequestTextEditorCodeExecutionToolResultError
  */
 export interface BetaRequestTextEditorCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * TextEditorCodeExecutionToolResultErrorCode
    */
   errorCode: BetaTextEditorCodeExecutionToolResultErrorCode;
   /**
-   * Optional `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result_error";
 }
 
 /**
- * Typed representation of the `BetaRequestTextEditorCodeExecutionViewResultBlock` API schema.
+ * RequestTextEditorCodeExecutionViewResultBlock
  */
 export interface BetaRequestTextEditorCodeExecutionViewResultBlock {
   /**
-   * Required `string` value serialized in the `content` wire field.
+   * Content
    */
   content: string;
   /**
-   * Required enumerated value serialized in the `file_type` wire field.
+   * File Type
    */
   fileType: "text" | "image" | "pdf" | (string & {});
   /**
-   * Optional `integer` value serialized in the `num_lines` wire field.
+   * Num Lines
    */
   numLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `start_line` wire field.
+   * Start Line
    */
   startLine?: number | null;
   /**
-   * Optional `integer` value serialized in the `total_lines` wire field.
+   * Total Lines
    */
   totalLines?: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_view_result";
 }

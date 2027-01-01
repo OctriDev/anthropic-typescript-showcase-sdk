@@ -48,7 +48,7 @@ import type {
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `CountMessageTokensParams` API schema.
+ * CountMessageTokensParams
  */
 export interface CountMessageTokensParams {
   /**
@@ -245,7 +245,7 @@ export type CountMessageTokensParamsToolsItem =
   | ToolSearchToolRegex_20251119;
 
 /**
- * Typed representation of the `CountMessageTokensResponse` API schema.
+ * CountMessageTokensResponse
  */
 export interface CountMessageTokensResponse {
   /**

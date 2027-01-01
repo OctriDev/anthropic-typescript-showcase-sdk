@@ -97,15 +97,15 @@ import {
 import { checkServerToolUsage } from "./shared-server";
 
 /**
- * Typed representation of the `CitationsDelta` API schema.
+ * CitationsDelta
  */
 export interface CitationsDelta {
   /**
-   * Required API value serialized in the `citation` wire field.
+   * Citation
    */
   citation: CitationsDeltaCitation;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "citations_delta";
   [key: string]: any;
@@ -157,19 +157,19 @@ export const checkCitationsDeltaCitation: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ContentBlockDeltaEvent` API schema.
+ * ContentBlockDeltaEvent
  */
 export interface ContentBlockDeltaEvent {
   /**
-   * Required API value serialized in the `delta` wire field.
+   * Delta
    */
   delta: ContentBlockDeltaEventDelta;
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_delta";
   [key: string]: any;
@@ -221,19 +221,19 @@ export const checkContentBlockDeltaEventDelta: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `ContentBlockStartEvent` API schema.
+ * ContentBlockStartEvent
  */
 export interface ContentBlockStartEvent {
   /**
-   * Required API value serialized in the `content_block` wire field.
+   * Content Block
    */
   contentBlock: ContentBlockStartEventContentBlock;
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_start";
   [key: string]: any;
@@ -306,15 +306,15 @@ export const checkContentBlockStartEventContentBlock: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `ContentBlockStopEvent` API schema.
+ * ContentBlockStopEvent
  */
 export interface ContentBlockStopEvent {
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_stop";
   [key: string]: any;
@@ -326,15 +326,15 @@ export const checkContentBlockStopEvent: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `InputJsonContentBlockDelta` API schema.
+ * InputJsonContentBlockDelta
  */
 export interface InputJsonContentBlockDelta {
   /**
-   * Required `string` value serialized in the `partial_json` wire field.
+   * Partial Json
    */
   partialJson: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "input_json_delta";
   [key: string]: any;
@@ -346,7 +346,7 @@ export const checkInputJsonContentBlockDelta: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageDelta` API schema.
+ * MessageDelta
  */
 export interface MessageDelta {
   /**
@@ -362,11 +362,11 @@ export interface MessageDelta {
    */
   stopDetails: RefusalStopDetails | null;
   /**
-   * Required API value serialized in the `stop_reason` wire field.
+   * Stop Reason
    */
   stopReason: StopReason | null;
   /**
-   * Required `string` value serialized in the `stop_sequence` wire field.
+   * Stop Sequence
    */
   stopSequence: string | null;
   [key: string]: any;
@@ -380,15 +380,15 @@ export const checkMessageDelta: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageDeltaEvent` API schema.
+ * MessageDeltaEvent
  */
 export interface MessageDeltaEvent {
   /**
-   * Required object value serialized in the `delta` wire field.
+   * MessageDelta
    */
   delta: MessageDelta;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_delta";
   /**
@@ -417,7 +417,7 @@ export const checkMessageDeltaEvent: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageDeltaUsage` API schema.
+ * MessageDeltaUsage
  */
 export interface MessageDeltaUsage {
   /**
@@ -467,15 +467,15 @@ export const checkMessageDeltaUsage: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageStartEvent` API schema.
+ * MessageStartEvent
  */
 export interface MessageStartEvent {
   /**
-   * Required object value serialized in the `message` wire field.
+   * Message
    */
   message: Message;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_start";
   [key: string]: any;
@@ -488,11 +488,11 @@ export const checkMessageStartEvent: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageStopEvent` API schema.
+ * MessageStopEvent
  */
 export interface MessageStopEvent {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_stop";
   [key: string]: any;
@@ -546,7 +546,7 @@ export const checkMessageStreamEvent: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `SignatureContentBlockDelta` API schema.
+ * SignatureContentBlockDelta
  */
 export interface SignatureContentBlockDelta {
   /**
@@ -556,7 +556,7 @@ export interface SignatureContentBlockDelta {
    */
   signature: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "signature_delta";
   [key: string]: any;
@@ -568,15 +568,15 @@ export const checkSignatureContentBlockDelta: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `TextContentBlockDelta` API schema.
+ * TextContentBlockDelta
  */
 export interface TextContentBlockDelta {
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_delta";
   [key: string]: any;
@@ -588,7 +588,7 @@ export const checkTextContentBlockDelta: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ThinkingContentBlockDelta` API schema.
+ * ThinkingContentBlockDelta
  */
 export interface ThinkingContentBlockDelta {
   /**
@@ -596,7 +596,7 @@ export interface ThinkingContentBlockDelta {
    */
   thinking: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking_delta";
   [key: string]: any;

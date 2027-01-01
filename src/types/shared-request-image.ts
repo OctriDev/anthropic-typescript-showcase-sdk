@@ -10,7 +10,7 @@ import type { CacheControlEphemeral } from "./shared-cache";
 import type { FileImageSource } from "./shared-file";
 
 /**
- * Typed representation of the `RequestImageBlock` API schema.
+ * RequestImageBlock
  */
 export interface RequestImageBlock {
   /**
@@ -18,7 +18,7 @@ export interface RequestImageBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: RequestImageBlockSource;
   /**
@@ -29,7 +29,7 @@ export interface RequestImageBlock {
    */
   transformations?: RequestImageTransformations | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "image";
 }

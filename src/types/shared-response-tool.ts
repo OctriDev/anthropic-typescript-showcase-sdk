@@ -22,15 +22,15 @@ import { checkDirectCaller } from "./shared";
 import { checkServerToolCaller, checkServerToolCaller_20260120 } from "./shared-server";
 
 /**
- * Typed representation of the `ResponseToolReferenceBlock` API schema.
+ * ResponseToolReferenceBlock
  */
 export interface ResponseToolReferenceBlock {
   /**
-   * Required `string` value serialized in the `tool_name` wire field.
+   * Tool Name
    */
   toolName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_reference";
   [key: string]: any;
@@ -42,19 +42,19 @@ export const checkResponseToolReferenceBlock: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ResponseToolSearchToolResultBlock` API schema.
+ * ResponseToolSearchToolResultBlock
  */
 export interface ResponseToolSearchToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseToolSearchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result";
   [key: string]: any;
@@ -97,19 +97,19 @@ export const checkResponseToolSearchToolResultBlockContent: ResponseCheck = (val
 };
 
 /**
- * Typed representation of the `ResponseToolSearchToolResultError` API schema.
+ * ResponseToolSearchToolResultError
  */
 export interface ResponseToolSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * ToolSearchToolResultErrorCode
    */
   errorCode: ToolSearchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result_error";
   [key: string]: any;
@@ -122,15 +122,15 @@ export const checkResponseToolSearchToolResultError: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `ResponseToolSearchToolSearchResultBlock` API schema.
+ * ResponseToolSearchToolSearchResultBlock
  */
 export interface ResponseToolSearchToolSearchResultBlock {
   /**
-   * Required array value serialized in the `tool_references` wire field.
+   * Tool References
    */
   toolReferences: ResponseToolReferenceBlock[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_search_result";
   [key: string]: any;
@@ -143,23 +143,23 @@ export const checkResponseToolSearchToolSearchResultBlock: ResponseCheck = (valu
 };
 
 /**
- * Typed representation of the `ResponseToolUseBlock` API schema.
+ * ResponseToolUseBlock
  */
 export interface ResponseToolUseBlock {
   /**
-   * Required API value serialized in the `caller` wire field.
+   * Caller
    */
   caller: ResponseToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
@@ -167,7 +167,7 @@ export interface ResponseToolUseBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_use";
   [key: string]: any;

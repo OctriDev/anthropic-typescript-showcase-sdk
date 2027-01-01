@@ -8,11 +8,11 @@ import type { CacheControlEphemeral } from "./shared-cache";
 import type { JsonValue } from "./shared-json";
 
 /**
- * Typed representation of the `TextEditor_20250124` API schema.
+ * TextEditor_20250124
  */
 export interface TextEditor_20250124 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -24,7 +24,7 @@ export interface TextEditor_20250124 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
   /**
@@ -38,17 +38,17 @@ export interface TextEditor_20250124 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250124";
 }
 
 /**
- * Typed representation of the `TextEditor_20250429` API schema.
+ * TextEditor_20250429
  */
 export interface TextEditor_20250429 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -60,7 +60,7 @@ export interface TextEditor_20250429 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
   /**
@@ -74,17 +74,17 @@ export interface TextEditor_20250429 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250429";
 }
 
 /**
- * Typed representation of the `TextEditor_20250728` API schema.
+ * TextEditor_20250728
  */
 export interface TextEditor_20250728 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -96,7 +96,7 @@ export interface TextEditor_20250728 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
   /**
@@ -114,7 +114,7 @@ export interface TextEditor_20250728 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250728";
 }

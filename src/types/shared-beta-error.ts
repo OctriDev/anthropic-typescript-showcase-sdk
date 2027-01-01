@@ -37,19 +37,19 @@ import {
 import { checkBetaRateLimitError } from "./shared-beta-rate-limit-error";
 
 /**
- * Typed representation of the `BetaErrorResponse` API schema.
+ * ErrorResponse
  */
 export interface BetaErrorResponse {
   /**
-   * Required API value serialized in the `error` wire field.
+   * Error
    */
   error: BetaErrorResponseError;
   /**
-   * Required `string` value serialized in the `request_id` wire field.
+   * Request Id
    */
   requestId: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "error";
   [key: string]: any;

@@ -16,11 +16,11 @@ export type BetaOrganizationRoleSchema =
   | (string & {});
 
 /**
- * Typed representation of the `BetaOrganizationScope` API schema.
+ * OrganizationScope
  */
 export interface BetaOrganizationScope {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "organization";
 }
@@ -31,7 +31,7 @@ export const checkBetaOrganizationScope: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaOrganizationTunnel` API schema.
+ * OrganizationTunnel
  */
 export interface BetaOrganizationTunnel {
   /**
@@ -76,7 +76,7 @@ export const checkBetaOrganizationTunnel: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaOrganizationTunnelCertificate` API schema.
+ * OrganizationTunnelCertificate
  */
 export interface BetaOrganizationTunnelCertificate {
   /**
@@ -119,7 +119,7 @@ export const checkBetaOrganizationTunnelCertificate: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaOrganizationTunnelToken` API schema.
+ * OrganizationTunnelToken
  */
 export interface BetaOrganizationTunnelToken {
   /**

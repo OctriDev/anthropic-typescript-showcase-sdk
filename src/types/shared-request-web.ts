@@ -12,11 +12,11 @@ import type { ServerToolCaller, ServerToolCaller_20260120 } from "./shared-serve
 import type { WebFetchToolResultErrorCode, WebSearchToolResultErrorCode } from "./shared-web";
 
 /**
- * Typed representation of the `RequestWebFetchResultBlock` API schema.
+ * RequestWebFetchResultBlock
  */
 export interface RequestWebFetchResultBlock {
   /**
-   * Required object value serialized in the `content` wire field.
+   * RequestDocumentBlock
    */
   content: RequestDocumentBlock;
   /**
@@ -24,7 +24,7 @@ export interface RequestWebFetchResultBlock {
    */
   retrievedAt?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_result";
   /**
@@ -34,7 +34,7 @@ export interface RequestWebFetchResultBlock {
 }
 
 /**
- * Typed representation of the `RequestWebFetchToolResultBlock` API schema.
+ * RequestWebFetchToolResultBlock
  */
 export interface RequestWebFetchToolResultBlock {
   /**
@@ -42,19 +42,19 @@ export interface RequestWebFetchToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: RequestWebFetchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestWebFetchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result";
 }
@@ -87,73 +87,73 @@ export type RequestWebFetchToolResultBlockContent =
   | UnknownRequestWebFetchToolResultBlockContent;
 
 /**
- * Typed representation of the `RequestWebFetchToolResultError` API schema.
+ * RequestWebFetchToolResultError
  */
 export interface RequestWebFetchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebFetchToolResultErrorCode
    */
   errorCode: WebFetchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result_error";
 }
 
 /**
- * Typed representation of the `RequestWebSearchResultBlock` API schema.
+ * RequestWebSearchResultBlock
  */
 export interface RequestWebSearchResultBlock {
   /**
-   * Required `string` value serialized in the `encrypted_content` wire field.
+   * Encrypted Content
    */
   encryptedContent: string;
   /**
-   * Optional `string` value serialized in the `page_age` wire field.
+   * Page Age
    */
   pageAge?: string | null;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `RequestWebSearchResultLocationCitation` API schema.
+ * RequestWebSearchResultLocationCitation
  */
 export interface RequestWebSearchResultLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `string` value serialized in the `encrypted_index` wire field.
+   * Encrypted Index
    */
   encryptedIndex: string;
   /**
-   * Required API value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result_location";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `RequestWebSearchToolResultBlock` API schema.
+ * RequestWebSearchToolResultBlock
  */
 export interface RequestWebSearchToolResultBlock {
   /**
@@ -161,19 +161,19 @@ export interface RequestWebSearchToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: RequestWebSearchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestWebSearchResultBlock[] | RequestWebSearchToolResultError;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result";
 }
@@ -193,15 +193,15 @@ export type RequestWebSearchToolResultBlockCaller =
   | UnknownRequestWebSearchToolResultBlockCaller;
 
 /**
- * Typed representation of the `RequestWebSearchToolResultError` API schema.
+ * RequestWebSearchToolResultError
  */
 export interface RequestWebSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebSearchToolResultErrorCode
    */
   errorCode: WebSearchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result_error";
 }

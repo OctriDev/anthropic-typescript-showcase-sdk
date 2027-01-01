@@ -90,7 +90,7 @@ export const checkBetaAnalyticsProjectActivity: ResponseCheck = (value, path) =>
  */
 export interface BetaAnalyticsProjectsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsProjectActivity[];
   /**

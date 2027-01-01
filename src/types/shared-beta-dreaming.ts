@@ -92,17 +92,11 @@ export const checkBetaDreamingError: ResponseCheck = (value, path) => {
   }
 };
 
-/**
- * Typed representation of the `BetaDreamingErrorResponse` API schema.
- */
 export interface BetaDreamingErrorResponse {
   /**
    * Always "error" for error responses
    */
   type: "error";
-  /**
-   * Required API value serialized in the `error` wire field.
-   */
   error: BetaDreamingError;
   [key: string]: any;
 }

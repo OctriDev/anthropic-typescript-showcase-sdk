@@ -16,31 +16,28 @@ import type { BetaRequestCitationsConfig } from "./shared-beta-request";
 import type { BetaPlainTextSource } from "./shared-beta-shared";
 
 /**
- * Typed representation of the `BetaRequestDocumentBlock` API schema.
+ * RequestDocumentBlock
  */
 export interface BetaRequestDocumentBlock {
   /**
    * Create a cache control breakpoint at this content block.
    */
   cacheControl?: BetaCacheControlEphemeral | null;
-  /**
-   * Optional API value serialized in the `citations` wire field.
-   */
   citations?: BetaRequestCitationsConfig | null;
   /**
-   * Optional API value serialized in the `context` wire field.
+   * Context
    */
   context?: string | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: BetaRequestDocumentBlockSource;
   /**
-   * Optional API value serialized in the `title` wire field.
+   * Title
    */
   title?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "document";
 }

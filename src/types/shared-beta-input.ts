@@ -84,7 +84,7 @@ export type BetaInputContentBlock =
   | UnknownBetaInputContentBlock;
 
 /**
- * Typed representation of the `BetaInputMessage` API schema.
+ * InputMessage
  */
 export interface BetaInputMessage {
   /**
@@ -96,62 +96,59 @@ export interface BetaInputMessage {
    */
   clearAt?: "next_user_message" | "never" | (string & {}) | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: string | BetaInputContentBlock[];
-  /**
-   * Optional API value serialized in the `output_config` wire field.
-   */
   outputConfig?: BetaSystemMessageOutputConfig | null;
   /**
-   * Required enumerated value serialized in the `role` wire field.
+   * Role
    */
   role: "user" | "assistant" | "system" | (string & {});
 }
 
 /**
- * Typed representation of the `BetaInputSchema` API schema.
+ * InputSchema
  */
 export interface BetaInputSchema {
   /**
-   * Optional object value serialized in the `properties` wire field.
+   * Properties
    */
   properties?: { [key: string]: unknown } | null;
   /**
-   * Optional array value serialized in the `required` wire field.
+   * Required
    */
   required?: string[] | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "object";
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaInputTokensClearAtLeast` API schema.
+ * InputTokensClearAtLeast
  */
 export interface BetaInputTokensClearAtLeast {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "input_tokens";
   /**
-   * Required `integer` value serialized in the `value` wire field.
+   * Value
    */
   value: number;
 }
 
 /**
- * Typed representation of the `BetaInputTokensTrigger` API schema.
+ * InputTokensTrigger
  */
 export interface BetaInputTokensTrigger {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "input_tokens";
   /**
-   * Required `integer` value serialized in the `value` wire field.
+   * Value
    */
   value: number;
 }

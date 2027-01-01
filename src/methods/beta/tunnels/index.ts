@@ -66,23 +66,7 @@ export function createBetaTunnels(
         method: "POST",
         path: `/v1/tunnels?beta=true`,
         operationId: "createBetaTunnels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -97,13 +81,13 @@ export function createBetaTunnels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -129,23 +113,7 @@ function _listBetaTunnels(
         method: "GET",
         path: `/v1/tunnels?beta=true`,
         operationId: "listBetaTunnels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -162,17 +130,17 @@ function _listBetaTunnels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListTunnelsResponse),
+              checkResponse(response.data, checkBetaListTunnelsResponse),
               "BetaListTunnelsResponse",
             ) as BetaListTunnelsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -212,8 +180,8 @@ export async function* listBetaTunnels(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -228,10 +196,10 @@ export async function* listBetaTunnelsPages(
     const _page = await _listBetaTunnels(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -272,23 +240,7 @@ export function retrieveBetaTunnels(
         method: "GET",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}?beta=true`,
         operationId: "retrieveBetaTunnels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -300,13 +252,13 @@ export function retrieveBetaTunnels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -350,23 +302,7 @@ export function archiveBetaTunnels(
         method: "POST",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/archive?beta=true`,
         operationId: "archiveBetaTunnels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -378,13 +314,13 @@ export function archiveBetaTunnels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaTunnel), "BetaTunnel") as BetaTunnel,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -428,23 +364,7 @@ export function revealBetaTunnelsToken(
         method: "POST",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/reveal_token?beta=true`,
         operationId: "revealBetaTunnelsToken",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -456,17 +376,17 @@ export function revealBetaTunnelsToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaTunnelToken),
+              checkResponse(response.data, checkBetaTunnelToken),
               "BetaTunnelToken",
             ) as BetaTunnelToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -512,23 +432,7 @@ export function rotateBetaTunnelsToken(
         method: "POST",
         path: `/v1/tunnels/${encodePathSegment(tunnelId, "tunnel_id")}/rotate_token?beta=true`,
         operationId: "rotateBetaTunnelsToken",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -543,17 +447,17 @@ export function rotateBetaTunnelsToken(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaTunnelToken),
+              checkResponse(response.data, checkBetaTunnelToken),
               "BetaTunnelToken",
             ) as BetaTunnelToken,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

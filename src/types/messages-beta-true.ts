@@ -22,7 +22,7 @@ import { checkBetaCacheCreation } from "./shared-beta-cache";
 import { checkBetaServerToolUse } from "./shared-beta-server";
 
 /**
- * Typed representation of the `BetaGetMessagesUsageReportResponse` API schema.
+ * GetMessagesUsageReportResponse
  */
 export interface BetaGetMessagesUsageReportResponse {
   /**
@@ -61,7 +61,7 @@ export type BetaMessagesUsageReportGroupBy =
   | (string & {});
 
 /**
- * Typed representation of the `BetaMessagesUsageReportItem` API schema.
+ * MessagesUsageReportItem
  */
 export interface BetaMessagesUsageReportItem {
   /**
@@ -144,7 +144,7 @@ export const checkBetaMessagesUsageReportItem: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaMessagesUsageReportTimeBucket` API schema.
+ * MessagesUsageReportTimeBucket
  */
 export interface BetaMessagesUsageReportTimeBucket {
   /**

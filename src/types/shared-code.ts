@@ -6,11 +6,11 @@ import type { AllowedCaller } from "./shared";
 import type { CacheControlEphemeral } from "./shared-cache";
 
 /**
- * Typed representation of the `CodeExecutionTool_20250522` API schema.
+ * CodeExecutionTool_20250522
  */
 export interface CodeExecutionTool_20250522 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -32,17 +32,17 @@ export interface CodeExecutionTool_20250522 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20250522";
 }
 
 /**
- * Typed representation of the `CodeExecutionTool_20250825` API schema.
+ * CodeExecutionTool_20250825
  */
 export interface CodeExecutionTool_20250825 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -64,7 +64,7 @@ export interface CodeExecutionTool_20250825 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20250825";
 }
@@ -74,7 +74,7 @@ export interface CodeExecutionTool_20250825 {
  */
 export interface CodeExecutionTool_20260120 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -96,7 +96,7 @@ export interface CodeExecutionTool_20260120 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20260120";
 }
@@ -106,7 +106,7 @@ export interface CodeExecutionTool_20260120 {
  */
 export interface CodeExecutionTool_20260521 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -128,7 +128,7 @@ export interface CodeExecutionTool_20260521 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20260521";
 }

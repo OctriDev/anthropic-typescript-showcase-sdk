@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `CacheControlEphemeral` API schema.
+ * CacheControlEphemeral
  */
 export interface CacheControlEphemeral {
   /**
@@ -18,13 +18,13 @@ export interface CacheControlEphemeral {
    */
   ttl?: "5m" | "1h" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "ephemeral";
 }
 
 /**
- * Typed representation of the `CacheCreation` API schema.
+ * CacheCreation
  */
 export interface CacheCreation {
   /**

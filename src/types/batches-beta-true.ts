@@ -10,7 +10,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaMessageBatch } from "./shared-beta-message";
 
 /**
- * Typed representation of the `BetaCreateMessageBatchParams` API schema.
+ * CreateMessageBatchParams
  */
 export interface BetaCreateMessageBatchParams {
   /**
@@ -20,11 +20,11 @@ export interface BetaCreateMessageBatchParams {
 }
 
 /**
- * Typed representation of the `BetaListResponse_MessageBatch_` API schema.
+ * ListResponse[MessageBatch]
  */
 export interface BetaListResponse_MessageBatch_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaMessageBatch[];
   /**
@@ -50,7 +50,7 @@ export const checkBetaListResponse_MessageBatch_: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `BetaMessageBatchIndividualRequestParams` API schema.
+ * MessageBatchIndividualRequestParams
  */
 export interface BetaMessageBatchIndividualRequestParams {
   /**

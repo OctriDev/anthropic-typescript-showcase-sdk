@@ -32,7 +32,7 @@ export interface BetaRequestFallbackBlock {
    */
   trigger?: unknown;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "fallback";
 }

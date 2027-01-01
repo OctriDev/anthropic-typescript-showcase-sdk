@@ -64,17 +64,17 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  *   messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"}
  *   ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello,
  *   Claude"}]} ``` See [input
- *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-m
- *   essages). Note that if you want to include a [system
- *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/claude-prompting-best-practices#give-claude-a-role), you…
+ *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+ *   Note that if you want to include a [system
+ *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+ *   you…
  * @param maxTokens - The maximum number of tokens to generate before stopping.
  *   Note that our models may stop _before_ reaching this maximum. This parameter
  *   only specifies the absolute maximum number of tokens to generate. Set to `0`
  *   to populate the [prompt
- *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pr
- *   e-warming-the-cache) without generating a response. Different models have
- *   different maximum values for this parameter. See
+ *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
+ *   without generating a response. Different models have different maximum values
+ *   for this parameter. See
  *   [models](https://platform.claude.com/docs/en/about-claude/models/overview) for
  *   details.
  * @param anthropicBeta - Optional header to specify the beta version(s) you want
@@ -127,9 +127,9 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  *   the output format.
  * @param outputFormat - Deprecated: Use `output_config.format` instead. See
  *   [structured
- *   outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outp
- *   uts) A schema to specify Claude's output format in responses. This parameter
- *   will be removed in a future release.
+ *   outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+ *   A schema to specify Claude's output format in responses. This parameter will
+ *   be removed in a future release.
  * @param serviceTier - Determines whether to use priority capacity (if
  *   available) or standard capacity for this request. Anthropic offers different
  *   levels of service for your API requests. See
@@ -152,8 +152,7 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  * @param system - System prompt. A system prompt is a way of providing context
  *   and instructions to Claude, such as specifying a particular goal or role. See
  *   our [guide to system
- *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineer
- *   ing/claude-prompting-best-practices#give-claude-a-role).
+ *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
  * @param temperature - Amount of randomness injected into the response. Defaults
  *   to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for
  *   analytical / multiple choice, and closer to `1.0` for creative and generative
@@ -163,8 +162,8 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  *   enabled, responses include `thinking` content blocks showing Claude's thinking
  *   process before the final answer. Requires a minimum budget of 1,024 tokens and
  *   counts towards your `max_tokens` limit. See [extended
- *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-think
- *   ing) for details.
+ *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+ *   for details.
  * @param toolChoice - How the model should use the provided tools. The model can
  *   use a specific tool, any available tool, decide by itself, or not use tools at
  *   all.
@@ -175,21 +174,21 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  *   back to the model using `tool_result` content blocks. There are two types of
  *   tools: **client tools** and **server tools**. The behavior described below
  *   applies to client tools. For [server
- *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-to
- *   ols), see their individual documentation as each has its own behavior (e.g.,
- *   the [web search
- *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search
- *   -tool)). Each tool definition includes: * `name`: Name of the tool. *
- *   `description`: Optional, but strongly-recommended description of the tool. *
- *   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
- *   tool `input` shape that the model will produce in `tool_use` output content
- *   blocks. For example, if you defined `tools` as: ```json [ { "name":
- *   "get_stock_price", "description": "Get the current stock price for a given
- *   ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker":
- *   { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for
- *   Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model
- *   "What's the S&P 500 at today?", the model might produce `tool_use` content
- *   blocks in the response like this: ```json [ { "type": "tool_use", "id":
+ *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+ *   see their individual documentation as each has its own behavior (e.g., the
+ *   [web search
+ *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+ *   Each tool definition includes: * `name`: Name of the tool. * `description`:
+ *   Optional, but strongly-recommended description of the tool. * `input_schema`:
+ *   [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input`
+ *   shape that the model will produce in `tool_use` output content blocks. For
+ *   example, if you defined `tools` as: ```json [ { "name": "get_stock_price",
+ *   "description": "Get the current stock price for a given ticker symbol.",
+ *   "input_schema": { "type": "object", "properties": { "ticker": { "type":
+ *   "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." }
+ *   }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P
+ *   500 at today?", the model might produce `tool_use` content blocks in the
+ *   response like this: ```json [ { "type": "tool_use", "id":
  *   "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": {
  *   "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool
  *   with `{"ticker": "^GSPC"}` as an input, and return the following back to the
@@ -199,8 +198,8 @@ export type CreateBetaMessagesParams = BetaCreateMessageParams & {
  * @param topK - Only sample from the top K options for each subsequent token.
  *   Used to remove "long tail" low probability responses. [Learn more technical
  *   details
- *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bce
- *   b97277). Recommended for advanced use cases only.
+ *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+ *   Recommended for advanced use cases only.
  * @param topP - Use nucleus sampling. In nucleus sampling, we compute the
  *   cumulative distribution over all the options for each subsequent token in
  *   decreasing probability order and cut it off once it reaches a particular
@@ -244,19 +243,19 @@ export function createBetaMessages(
     async () => {
       validateRange("max_tokens", maxTokens, { min: 0 });
 
-      if (mcpServers != null) {
+      if (mcpServers !== undefined) {
         validateItems("mcp_servers", mcpServers, { max: 20 });
       }
 
-      if (temperature != null) {
+      if (temperature !== undefined) {
         validateRange("temperature", temperature, { min: 0, max: 1 });
       }
 
-      if (topK != null) {
+      if (topK !== undefined) {
         validateRange("top_k", topK, { min: 0 });
       }
 
-      if (topP != null) {
+      if (topP !== undefined) {
         validateRange("top_p", topP, { min: 0, max: 1 });
       }
 
@@ -264,24 +263,7 @@ export function createBetaMessages(
         method: "POST",
         path: `/v1/messages?beta=true`,
         operationId: "createBetaMessages",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -322,13 +304,14 @@ export function createBetaMessages(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaMessage), "BetaMessage") as BetaMessage,
+          response,
+          () =>
+            fromWire(checkResponse(response.data, checkBetaMessage), "BetaMessage") as BetaMessage,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -371,10 +354,10 @@ export type CountBetaMessagesTokensParams = BetaCountMessageTokensParams & {
  *   messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"}
  *   ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello,
  *   Claude"}]} ``` See [input
- *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-m
- *   essages). Note that if you want to include a [system
- *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/claude-prompting-best-practices#give-claude-a-role), you…
+ *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+ *   Note that if you want to include a [system
+ *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+ *   you…
  * @param model - The model that will complete your prompt. See
  *   [models](https://docs.anthropic.com/en/docs/models-overview) for additional
  *   details and options.
@@ -399,22 +382,21 @@ export type CountBetaMessagesTokensParams = BetaCountMessageTokensParams & {
  *   the output format.
  * @param outputFormat - Deprecated: Use `output_config.format` instead. See
  *   [structured
- *   outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outp
- *   uts) A schema to specify Claude's output format in responses. This parameter
- *   will be removed in a future release.
+ *   outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+ *   A schema to specify Claude's output format in responses. This parameter will
+ *   be removed in a future release.
  * @param speed - The inference speed mode for this request. `"fast"` enables
  *   high output-tokens-per-second inference.
  * @param system - System prompt. A system prompt is a way of providing context
  *   and instructions to Claude, such as specifying a particular goal or role. See
  *   our [guide to system
- *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineer
- *   ing/claude-prompting-best-practices#give-claude-a-role).
+ *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
  * @param thinking - Configuration for enabling Claude's extended thinking. When
  *   enabled, responses include `thinking` content blocks showing Claude's thinking
  *   process before the final answer. Requires a minimum budget of 1,024 tokens and
  *   counts towards your `max_tokens` limit. See [extended
- *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-think
- *   ing) for details.
+ *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+ *   for details.
  * @param toolChoice - How the model should use the provided tools. The model can
  *   use a specific tool, any available tool, decide by itself, or not use tools at
  *   all.
@@ -425,21 +407,21 @@ export type CountBetaMessagesTokensParams = BetaCountMessageTokensParams & {
  *   back to the model using `tool_result` content blocks. There are two types of
  *   tools: **client tools** and **server tools**. The behavior described below
  *   applies to client tools. For [server
- *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-to
- *   ols), see their individual documentation as each has its own behavior (e.g.,
- *   the [web search
- *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search
- *   -tool)). Each tool definition includes: * `name`: Name of the tool. *
- *   `description`: Optional, but strongly-recommended description of the tool. *
- *   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
- *   tool `input` shape that the model will produce in `tool_use` output content
- *   blocks. For example, if you defined `tools` as: ```json [ { "name":
- *   "get_stock_price", "description": "Get the current stock price for a given
- *   ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker":
- *   { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for
- *   Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model
- *   "What's the S&P 500 at today?", the model might produce `tool_use` content
- *   blocks in the response like this: ```json [ { "type": "tool_use", "id":
+ *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+ *   see their individual documentation as each has its own behavior (e.g., the
+ *   [web search
+ *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+ *   Each tool definition includes: * `name`: Name of the tool. * `description`:
+ *   Optional, but strongly-recommended description of the tool. * `input_schema`:
+ *   [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input`
+ *   shape that the model will produce in `tool_use` output content blocks. For
+ *   example, if you defined `tools` as: ```json [ { "name": "get_stock_price",
+ *   "description": "Get the current stock price for a given ticker symbol.",
+ *   "input_schema": { "type": "object", "properties": { "ticker": { "type":
+ *   "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." }
+ *   }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P
+ *   500 at today?", the model might produce `tool_use` content blocks in the
+ *   response like this: ```json [ { "type": "tool_use", "id":
  *   "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": {
  *   "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool
  *   with `{"ticker": "^GSPC"}` as an input, and return the following back to the
@@ -470,7 +452,7 @@ export function countBetaMessagesTokens(
 ): SdkPromise<SdkResource<BetaCountMessageTokensResponse>> {
   return sdkPromise(
     async () => {
-      if (mcpServers != null) {
+      if (mcpServers !== undefined) {
         validateItems("mcp_servers", mcpServers, { max: 20 });
       }
 
@@ -478,24 +460,7 @@ export function countBetaMessagesTokens(
         method: "POST",
         path: `/v1/messages/count_tokens?beta=true`,
         operationId: "countBetaMessagesTokens",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -523,17 +488,17 @@ export function countBetaMessagesTokens(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaCountMessageTokensResponse),
+              checkResponse(response.data, checkBetaCountMessageTokensResponse),
               "BetaCountMessageTokensResponse",
             ) as BetaCountMessageTokensResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

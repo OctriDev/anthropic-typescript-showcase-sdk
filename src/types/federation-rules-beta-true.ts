@@ -12,7 +12,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaFederationRule } from "./shared-beta-federation";
 
 /**
- * Typed representation of the `BetaFederationRuleCreateParams` API schema.
+ * FederationRuleCreateParams
  */
 export interface BetaFederationRuleCreateParams {
   /**
@@ -64,11 +64,11 @@ export interface BetaFederationRuleCreateParams {
 }
 
 /**
- * Typed representation of the `BetaFederationRuleListResponse` API schema.
+ * FederationRuleListResponse
  */
 export interface BetaFederationRuleListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaFederationRule[];
   /**

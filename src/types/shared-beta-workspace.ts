@@ -8,7 +8,7 @@ import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "
 import { checkBetaDataResidency } from "./shared-beta-shared";
 
 /**
- * Typed representation of the `BetaWorkspace` API schema.
+ * Workspace
  */
 export interface BetaWorkspace {
   /**
@@ -93,7 +93,7 @@ export const checkBetaWorkspace: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaWorkspaceMemberSchema` API schema.
+ * WorkspaceMemberSchema
  */
 export interface BetaWorkspaceMemberSchema {
   /**

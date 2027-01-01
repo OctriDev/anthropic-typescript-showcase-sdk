@@ -10,7 +10,7 @@ import type { BetaThinkingTurns } from "./shared-beta-thinking";
 import type { BetaToolUsesKeep, BetaToolUsesTrigger } from "./shared-beta-tool";
 
 /**
- * Typed representation of the `BetaClearThinking20251015` API schema.
+ * ClearThinking20251015
  */
 export interface BetaClearThinking20251015 {
   /**
@@ -18,13 +18,13 @@ export interface BetaClearThinking20251015 {
    */
   keep?: BetaThinkingTurns | BetaAllThinkingTurns | "all";
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "clear_thinking_20251015";
 }
 
 /**
- * Typed representation of the `BetaClearToolUses20250919` API schema.
+ * ClearToolUses20250919
  */
 export interface BetaClearToolUses20250919 {
   /**
@@ -48,7 +48,7 @@ export interface BetaClearToolUses20250919 {
    */
   trigger?: BetaClearToolUses20250919Trigger;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "clear_tool_uses_20250919";
 }

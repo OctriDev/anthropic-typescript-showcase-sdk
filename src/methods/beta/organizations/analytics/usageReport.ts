@@ -77,39 +77,39 @@ function _retrieveBetaOrganizationsAnalyticsUsageReport(
     async () => {
       validateDateTime("starting_at", startingAt);
 
-      if (products != null) {
+      if (products !== undefined && products !== null) {
         validateItems("products[]", products, { max: 100 });
       }
 
-      if (models != null) {
+      if (models !== undefined && models !== null) {
         validateItems("models[]", models, { max: 100 });
       }
 
-      if (contextWindows != null) {
+      if (contextWindows !== undefined && contextWindows !== null) {
         validateItems("context_windows[]", contextWindows, { max: 100 });
       }
 
-      if (inferenceGeos != null) {
+      if (inferenceGeos !== undefined && inferenceGeos !== null) {
         validateItems("inference_geos[]", inferenceGeos, { max: 100 });
       }
 
-      if (speeds != null) {
+      if (speeds !== undefined && speeds !== null) {
         validateItems("speeds[]", speeds, { max: 100 });
       }
 
-      if (slackChannelIds != null) {
+      if (slackChannelIds !== undefined && slackChannelIds !== null) {
         validateItems("slack_channel_ids[]", slackChannelIds, { max: 100 });
       }
 
-      if (rbacGroupIds != null) {
+      if (rbacGroupIds !== undefined && rbacGroupIds !== null) {
         validateItems("rbac_group_ids[]", rbacGroupIds, { max: 100 });
       }
 
-      if (userIds != null) {
+      if (userIds !== undefined && userIds !== null) {
         validateItems("user_ids[]", userIds, { max: 100 });
       }
 
-      if (groupBy != null) {
+      if (groupBy !== undefined && groupBy !== null) {
         validateItems("group_by[]", groupBy, { max: 100 });
       }
 
@@ -117,24 +117,7 @@ function _retrieveBetaOrganizationsAnalyticsUsageReport(
         method: "GET",
         path: `/v1/organizations/analytics/usage_report?beta=true`,
         operationId: "retrieveBetaOrganizationsAnalyticsUsageReport",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -156,17 +139,17 @@ function _retrieveBetaOrganizationsAnalyticsUsageReport(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaAnalyticsUsageBucketedResponse),
+              checkResponse(response.data, checkBetaAnalyticsUsageBucketedResponse),
               "BetaAnalyticsUsageBucketedResponse",
             ) as BetaAnalyticsUsageBucketedResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -228,8 +211,8 @@ export async function* retrieveBetaOrganizationsAnalyticsUsageReport(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -248,10 +231,10 @@ export async function* retrieveBetaOrganizationsAnalyticsUsageReportPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

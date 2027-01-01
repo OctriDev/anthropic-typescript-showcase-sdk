@@ -63,11 +63,11 @@ export const checkBetaAdvisorMessageIterationUsage: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `BetaAdvisorTool_20260301` API schema.
+ * AdvisorTool_20260301
  */
 export interface BetaAdvisorTool_20260301 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -114,7 +114,7 @@ export interface BetaAdvisorTool_20260301 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_20260301";
 }

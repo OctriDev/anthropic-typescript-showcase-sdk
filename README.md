@@ -56,7 +56,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -74,8 +74,8 @@ Each event arrives as it is sent. Leaving the loop closes the connection.
 
 ```ts
 for await (const event of client.messages.createStream({
-  model: model,
-  messages: messages,
+  model: "claude-fable-5-1",
+  messages: [{ content: "content", role: "user" }],
   maxTokens: 1024,
 })) {
   console.log(event);
@@ -89,7 +89,9 @@ A `File` holds the content, the name and the type.
 ```ts
 import { readFile } from "node:fs/promises";
 
-const file = new File([await readFile("report.pdf")], "report.pdf", { type: "application/pdf" });
+const file = new File([new Uint8Array(await readFile("file.bin"))], "file.bin", {
+  type: "application/octet-stream",
+});
 await client.files.upload({ file: file });
 ```
 
@@ -151,7 +153,7 @@ Write it beside the others, under the name the API has for it. `toObject()` retu
 const result = await client.beta.environments.work.update({
   environmentId: "env_011CZkZ9X2dpNyB7HsEFoRfW",
   workId: "work-1",
-  metadata: metadata,
+  metadata: {},
   new_field: "value",
 });
 console.log(result.toObject().new_field);

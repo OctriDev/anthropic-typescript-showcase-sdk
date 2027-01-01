@@ -50,24 +50,7 @@ export function createBetaOrganizationsRbacGroups(
         method: "POST",
         path: `/v1/organizations/rbac_groups?beta=true`,
         operationId: "createBetaOrganizationsRbacGroups",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -76,17 +59,17 @@ export function createBetaOrganizationsRbacGroups(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroup),
+              checkResponse(response.data, checkBetaRbacGroup),
               "BetaRbacGroup",
             ) as BetaRbacGroup,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -105,7 +88,7 @@ function _listBetaOrganizationsRbacGroups(
 ): SdkPromise<SdkResource<BetaRbacGroupList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -113,24 +96,7 @@ function _listBetaOrganizationsRbacGroups(
         method: "GET",
         path: `/v1/organizations/rbac_groups?beta=true`,
         operationId: "listBetaOrganizationsRbacGroups",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -140,17 +106,17 @@ function _listBetaOrganizationsRbacGroups(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroupList),
+              checkResponse(response.data, checkBetaRbacGroupList),
               "BetaRbacGroupList",
             ) as BetaRbacGroupList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -180,8 +146,8 @@ export async function* listBetaOrganizationsRbacGroups(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -200,10 +166,10 @@ export async function* listBetaOrganizationsRbacGroupsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -233,24 +199,7 @@ export function updateBetaOrganizationsRbacGroups(
         method: "POST",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}?beta=true`,
         operationId: "updateBetaOrganizationsRbacGroups",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -258,17 +207,17 @@ export function updateBetaOrganizationsRbacGroups(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroup),
+              checkResponse(response.data, checkBetaRbacGroup),
               "BetaRbacGroup",
             ) as BetaRbacGroup,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -297,32 +246,15 @@ export function deleteBetaOrganizationsRbacGroups(
         method: "DELETE",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsRbacGroups",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteRbacGroupResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeleteRbacGroupResponse)),
+        response.data,
       ),
   );
 }
@@ -349,39 +281,22 @@ export function retrieveBetaOrganizationsRbacGroups(
         method: "GET",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsRbacGroups",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroup),
+              checkResponse(response.data, checkBetaRbacGroup),
               "BetaRbacGroup",
             ) as BetaRbacGroup,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

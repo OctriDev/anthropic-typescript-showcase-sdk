@@ -2,41 +2,38 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaRequestMCPServerToolConfiguration` API schema.
+ * RequestMCPServerToolConfiguration
  */
 export interface BetaRequestMCPServerToolConfiguration {
   /**
-   * Optional array value serialized in the `allowed_tools` wire field.
+   * Allowed Tools
    */
   allowedTools?: string[] | null;
   /**
-   * Optional `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled?: boolean | null;
 }
 
 /**
- * Typed representation of the `BetaRequestMCPServerURLDefinition` API schema.
+ * RequestMCPServerURLDefinition
  */
 export interface BetaRequestMCPServerURLDefinition {
   /**
-   * Optional `string` value serialized in the `authorization_token` wire field.
+   * Authorization Token
    */
   authorizationToken?: string | null;
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
-  /**
-   * Optional API value serialized in the `tool_configuration` wire field.
-   */
   toolConfiguration?: BetaRequestMCPServerToolConfiguration | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "url";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }

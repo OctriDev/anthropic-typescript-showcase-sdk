@@ -6,7 +6,7 @@ import type { BetaCacheControlEphemeral } from "./shared-beta-cache";
 import type { BetaRequestTextBlock } from "./shared-beta-request-text";
 
 /**
- * Typed representation of the `BetaRequestMCPToolResultBlock` API schema.
+ * RequestMCPToolResultBlock
  */
 export interface BetaRequestMCPToolResultBlock {
   /**
@@ -14,25 +14,25 @@ export interface BetaRequestMCPToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `content` wire field.
+   * Content
    */
   content?: string | BetaRequestTextBlock[];
   /**
-   * Optional `boolean` value serialized in the `is_error` wire field.
+   * Is Error
    */
   isError?: boolean;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_tool_result";
 }
 
 /**
- * Typed representation of the `BetaRequestMCPToolUseBlock` API schema.
+ * RequestMCPToolUseBlock
  */
 export interface BetaRequestMCPToolUseBlock {
   /**
@@ -40,15 +40,15 @@ export interface BetaRequestMCPToolUseBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
@@ -56,7 +56,7 @@ export interface BetaRequestMCPToolUseBlock {
    */
   serverName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_tool_use";
 }

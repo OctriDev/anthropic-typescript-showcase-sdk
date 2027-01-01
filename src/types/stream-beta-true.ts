@@ -4,7 +4,7 @@
 import type {
   BetaManagedAgentsAgentToolResultEvent,
   BetaManagedAgentsAgentToolUseEvent,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import type {
   BetaManagedAgentsSessionDeletedEvent,
@@ -22,10 +22,10 @@ import type {
   BetaManagedAgentsSessionThreadStatusRunningEvent,
   BetaManagedAgentsSessionThreadStatusTerminatedEvent,
   BetaManagedAgentsSessionUpdatedEvent,
+  BetaManagedAgentsSessionUsageEvent,
 } from "./shared-beta-managed-agents-session-thread";
 
 import type {
-  BetaManagedAgentsSessionUsageEvent,
   BetaManagedAgentsSpanModelRequestEndEvent,
   BetaManagedAgentsSpanModelRequestStartEvent,
   BetaManagedAgentsSpanOutcomeEvaluationEndEvent,
@@ -33,7 +33,7 @@ import type {
   BetaManagedAgentsSpanOutcomeEvaluationStartEvent,
   BetaManagedAgentsSystemMessageEvent,
   BetaManagedAgentsTextBlock,
-} from "./shared-beta-managed-agents-session-usage-event";
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import type {
   BetaManagedAgentsAgentCustomToolUseEvent,
@@ -52,9 +52,8 @@ import type {
   BetaManagedAgentsUserInterruptEvent,
   BetaManagedAgentsUserMessageEvent,
   BetaManagedAgentsUserToolConfirmationEvent,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
-
-import type { BetaManagedAgentsUserToolResultEvent } from "./shared-beta-managed-agents-user-tool-result-event";
+  BetaManagedAgentsUserToolResultEvent,
+} from "./shared-beta-managed-agents-unknown-error";
 
 import {
   type ResponseCheck,
@@ -79,7 +78,7 @@ import {
 import {
   checkBetaManagedAgentsAgentToolResultEvent,
   checkBetaManagedAgentsAgentToolUseEvent,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import {
   checkBetaManagedAgentsSessionDeletedEvent,
@@ -97,10 +96,10 @@ import {
   checkBetaManagedAgentsSessionThreadStatusRunningEvent,
   checkBetaManagedAgentsSessionThreadStatusTerminatedEvent,
   checkBetaManagedAgentsSessionUpdatedEvent,
+  checkBetaManagedAgentsSessionUsageEvent,
 } from "./shared-beta-managed-agents-session-thread";
 
 import {
-  checkBetaManagedAgentsSessionUsageEvent,
   checkBetaManagedAgentsSpanModelRequestEndEvent,
   checkBetaManagedAgentsSpanModelRequestStartEvent,
   checkBetaManagedAgentsSpanOutcomeEvaluationEndEvent,
@@ -108,7 +107,7 @@ import {
   checkBetaManagedAgentsSpanOutcomeEvaluationStartEvent,
   checkBetaManagedAgentsSystemMessageEvent,
   checkBetaManagedAgentsTextBlock,
-} from "./shared-beta-managed-agents-session-usage-event";
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import {
   checkBetaManagedAgentsUserCustomToolResultEvent,
@@ -116,9 +115,8 @@ import {
   checkBetaManagedAgentsUserInterruptEvent,
   checkBetaManagedAgentsUserMessageEvent,
   checkBetaManagedAgentsUserToolConfirmationEvent,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
-
-import { checkBetaManagedAgentsUserToolResultEvent } from "./shared-beta-managed-agents-user-tool-result-event";
+  checkBetaManagedAgentsUserToolResultEvent,
+} from "./shared-beta-managed-agents-unknown-error";
 
 /**
  * An incremental update to an event that is still being streamed. Deltas are best-effort and may
@@ -128,9 +126,6 @@ import { checkBetaManagedAgentsUserToolResultEvent } from "./shared-beta-managed
  * via event_deltas; never appears in event history.
  */
 export interface BetaManagedAgentsEventDeltaEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "event_delta";
   /**
    * The id of the event being previewed. Matches event.id on the corresponding event_start and the buffered event that reconciles the preview.
@@ -151,13 +146,7 @@ export const checkBetaManagedAgentsEventDeltaEvent: ResponseCheck = (value, path
   checkField(value, path, "delta", checkBetaManagedAgentsEventDeltaEvent_Delta);
 };
 
-/**
- * Typed representation of the `BetaManagedAgentsEventDeltaEvent_ContentDelta` API schema.
- */
 export interface BetaManagedAgentsEventDeltaEvent_ContentDelta {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "content_delta";
   /**
    * Which entry in the previewed event's content array this fragment lands in. Insert content as that entry when the index is new; append to the existing entry otherwise.
@@ -207,9 +196,6 @@ export type BetaManagedAgentsEventDeltaType = "agent.message" | "agent.thinking"
  * connections that opt in via event_deltas; never appears in event history.
  */
 export interface BetaManagedAgentsEventStartEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "event_start";
   /**
    * The previewed event's type and id. The event type determines which delta types the preview's
@@ -227,13 +213,7 @@ export const checkBetaManagedAgentsEventStartEvent: ResponseCheck = (value, path
   checkField(value, path, "event", checkBetaManagedAgentsEventStartEvent_Event);
 };
 
-/**
- * Typed representation of the `BetaManagedAgentsEventStartEvent_AgentMessagePreview` API schema.
- */
 export interface BetaManagedAgentsEventStartEvent_AgentMessagePreview {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.message";
   /**
    * The id the buffered agent.message will carry if it is emitted. Matches the event_id on this preview's event_delta events.
@@ -250,13 +230,7 @@ export const checkBetaManagedAgentsEventStartEvent_AgentMessagePreview: Response
   checkEnum(value, path, "type", ["agent.message"]);
 };
 
-/**
- * Typed representation of the `BetaManagedAgentsEventStartEvent_AgentThinkingPreview` API schema.
- */
 export interface BetaManagedAgentsEventStartEvent_AgentThinkingPreview {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.thinking";
   /**
    * The id the buffered agent.thinking will carry if it is emitted. Start-only — no event_delta events follow.

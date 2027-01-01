@@ -44,7 +44,7 @@ function _listBetaOrganizationsWorkspacesServiceAccounts(
 ): SdkPromise<SdkResource<BetaServiceAccountWorkspaceMemberListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -52,24 +52,7 @@ function _listBetaOrganizationsWorkspacesServiceAccounts(
         method: "GET",
         path: `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}/service_accounts?beta=true`,
         operationId: "listBetaOrganizationsWorkspacesServiceAccounts",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -83,17 +66,17 @@ function _listBetaOrganizationsWorkspacesServiceAccounts(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaServiceAccountWorkspaceMemberListResponse),
+              checkResponse(response.data, checkBetaServiceAccountWorkspaceMemberListResponse),
               "BetaServiceAccountWorkspaceMemberListResponse",
             ) as BetaServiceAccountWorkspaceMemberListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -129,8 +112,8 @@ export async function* listBetaOrganizationsWorkspacesServiceAccounts(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -151,10 +134,10 @@ export async function* listBetaOrganizationsWorkspacesServiceAccountsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -202,24 +185,7 @@ export function createBetaOrganizationsWorkspacesServiceAccounts(
         method: "POST",
         path: `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}/service_accounts?beta=true`,
         operationId: "createBetaOrganizationsWorkspacesServiceAccounts",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -232,17 +198,17 @@ export function createBetaOrganizationsWorkspacesServiceAccounts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaServiceAccountWorkspaceMember),
+              checkResponse(response.data, checkBetaServiceAccountWorkspaceMember),
               "BetaServiceAccountWorkspaceMember",
             ) as BetaServiceAccountWorkspaceMember,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -287,24 +253,7 @@ export function retrieveBetaOrganizationsWorkspacesServiceAccounts(
           `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}` +
           `/service_accounts/${encodePathSegment(serviceAccountId, "service_account_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsWorkspacesServiceAccounts",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -313,17 +262,17 @@ export function retrieveBetaOrganizationsWorkspacesServiceAccounts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaServiceAccountWorkspaceMember),
+              checkResponse(response.data, checkBetaServiceAccountWorkspaceMember),
               "BetaServiceAccountWorkspaceMember",
             ) as BetaServiceAccountWorkspaceMember,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -371,24 +320,7 @@ export function updateBetaOrganizationsWorkspacesServiceAccounts(
           `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}` +
           `/service_accounts/${encodePathSegment(serviceAccountId, "service_account_id")}?beta=true`,
         operationId: "updateBetaOrganizationsWorkspacesServiceAccounts",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -400,17 +332,17 @@ export function updateBetaOrganizationsWorkspacesServiceAccounts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaServiceAccountWorkspaceMember),
+              checkResponse(response.data, checkBetaServiceAccountWorkspaceMember),
               "BetaServiceAccountWorkspaceMember",
             ) as BetaServiceAccountWorkspaceMember,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -455,24 +387,7 @@ export function deleteBetaOrganizationsWorkspacesServiceAccounts(
           `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}` +
           `/service_accounts/${encodePathSegment(serviceAccountId, "service_account_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsWorkspacesServiceAccounts",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -481,17 +396,17 @@ export function deleteBetaOrganizationsWorkspacesServiceAccounts(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaServiceAccountWorkspaceMemberDeleteResponse),
+              checkResponse(response.data, checkBetaServiceAccountWorkspaceMemberDeleteResponse),
               "BetaServiceAccountWorkspaceMemberDeleteResponse",
             ) as BetaServiceAccountWorkspaceMemberDeleteResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

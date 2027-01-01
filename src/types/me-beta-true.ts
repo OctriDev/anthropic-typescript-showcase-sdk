@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaOrganizationSchema` API schema.
+ * OrganizationSchema
  */
 export interface BetaOrganizationSchema {
   /**

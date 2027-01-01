@@ -50,7 +50,7 @@ import { checkBetaThinkingDroppedInputTransformation } from "./shared-beta-think
 import { checkBetaUsage } from "./shared-beta-usage";
 
 /**
- * Typed representation of the `BetaMessage` API schema.
+ * Message
  */
 export interface BetaMessage {
   /**
@@ -206,7 +206,7 @@ export const checkBetaMessage: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaMessageBatch` API schema.
+ * MessageBatch
  */
 export interface BetaMessageBatch {
   /**

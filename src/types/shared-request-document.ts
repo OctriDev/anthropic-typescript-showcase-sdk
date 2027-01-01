@@ -14,31 +14,28 @@ import type { FileDocumentSource } from "./shared-file";
 import type { RequestCitationsConfig } from "./shared-request";
 
 /**
- * Typed representation of the `RequestDocumentBlock` API schema.
+ * RequestDocumentBlock
  */
 export interface RequestDocumentBlock {
   /**
    * Create a cache control breakpoint at this content block.
    */
   cacheControl?: CacheControlEphemeral | null;
-  /**
-   * Optional API value serialized in the `citations` wire field.
-   */
   citations?: RequestCitationsConfig | null;
   /**
-   * Optional API value serialized in the `context` wire field.
+   * Context
    */
   context?: string | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: RequestDocumentBlockSource;
   /**
-   * Optional API value serialized in the `title` wire field.
+   * Title
    */
   title?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "document";
 }

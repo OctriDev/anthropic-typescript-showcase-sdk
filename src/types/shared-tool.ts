@@ -10,11 +10,11 @@ import type { InputSchema } from "./shared-input";
 import type { JsonValue } from "./shared-json";
 
 /**
- * Typed representation of the `Tool` API schema.
+ * Tool
  */
 export interface Tool {
   /**
-   * Optional API value serialized in the `type` wire field.
+   * Type
    */
   type?: null | "custom";
   /**
@@ -54,7 +54,7 @@ export interface Tool {
    */
   eagerInputStreaming?: boolean | null;
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -62,7 +62,7 @@ export interface Tool {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
 }
@@ -93,7 +93,7 @@ export interface ToolChoiceAny {
    */
   disableParallelToolUse?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "any";
 }
@@ -109,7 +109,7 @@ export interface ToolChoiceAuto {
    */
   disableParallelToolUse?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "auto";
 }
@@ -119,7 +119,7 @@ export interface ToolChoiceAuto {
  */
 export interface ToolChoiceNone {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "none";
 }
@@ -139,17 +139,17 @@ export interface ToolChoiceTool {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool";
 }
 
 /**
- * Typed representation of the `ToolSearchToolBM25_20251119` API schema.
+ * ToolSearchToolBM25_20251119
  */
 export interface ToolSearchToolBM25_20251119 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -171,17 +171,17 @@ export interface ToolSearchToolBM25_20251119 {
    */
   strict?: boolean;
   /**
-   * Required enumerated value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_bm25_20251119" | "tool_search_tool_bm25" | (string & {});
 }
 
 /**
- * Typed representation of the `ToolSearchToolRegex_20251119` API schema.
+ * ToolSearchToolRegex_20251119
  */
 export interface ToolSearchToolRegex_20251119 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -203,7 +203,7 @@ export interface ToolSearchToolRegex_20251119 {
    */
   strict?: boolean;
   /**
-   * Required enumerated value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_regex_20251119" | "tool_search_tool_regex" | (string & {});
 }

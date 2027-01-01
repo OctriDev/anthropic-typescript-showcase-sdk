@@ -7,7 +7,7 @@ import {
   SdkStreamParseError,
   SdkValidationError,
 } from "./errors";
-import { formatQueryValue } from "./client-utils";
+import { formatQueryValue, isPlainObject } from "./client-utils";
 import { queryValue } from "./client-types";
 import type {
   ClientAuth,
@@ -918,56 +918,12 @@ export function serializeBody(
     }
     return params.toString();
   }
-  // multipart/form-data: build a FormData from the field map. Blob/File values
-  // become file parts; everything else is appended as a string. The runtime
-  // sets the Content-Type (with boundary), so the header isn't set manually.
   if (
     contentType.startsWith("multipart/form-data") &&
-    body !== null &&
-    typeof body === "object" &&
+    isPlainObject(body) &&
     !(body instanceof FormData)
-  ) {
-    const form = new FormData();
-    const append = (key: string, value: unknown): void => {
-      if (value === undefined) return;
-      if (Array.isArray(value)) {
-        for (const item of value) append(key, item);
-        return;
-      }
-      if (isMultipartPart(value)) {
-        let part: Blob;
-        if (value.data instanceof Blob) {
-          part = value.data;
-        } else if (value.data instanceof Uint8Array) {
-          // Copy into an ArrayBuffer-backed view. A caller may provide a
-          // Uint8Array<ArrayBufferLike> whose buffer is a SharedArrayBuffer,
-          // which is intentionally not accepted as a BlobPart by lib.dom.
-          const bytes = new Uint8Array(value.data.byteLength);
-          bytes.set(value.data);
-          part = new Blob([bytes.buffer], { type: value.contentType });
-        } else {
-          part = new Blob([value.data], { type: value.contentType });
-        }
-        form.append(key, part, value.filename);
-        return;
-      }
-      if (value instanceof Blob) {
-        const filename =
-          typeof File !== "undefined" && value instanceof File ? value.name : undefined;
-        form.append(key, value, filename);
-        return;
-      }
-      if (value !== null && typeof value === "object") {
-        form.append(key, JSON.stringify(value));
-        return;
-      }
-      form.append(key, value === null ? "null" : String(value));
-    };
-    for (const [key, value] of Object.entries(body as Record<string, unknown>)) {
-      append(key, value);
-    }
-    return form;
-  }
+  )
+    return formBody(body);
   // A structured body under a media type the SDK has no encoder for (XML,
   // multipart/related) is sent as JSON, the encoding the shared behavior cases expect;
   // fetch would otherwise send the text "[object Object]".
@@ -975,6 +931,55 @@ export function serializeBody(
     return JSON.stringify(body);
   }
   return body as BodyInit;
+}
+
+/**
+ * A form as one body, its parts in the order of the fields. FormData gives every
+ * part with a media type a file name, and a server takes such a part for a file.
+ */
+export function formBody(fields: Record<string, unknown>): Blob {
+  const boundary = `octri-${randomHex(16)}`;
+  const quoted = (text: string): string => `"${text.replace(/[\r\n"]/g, encodeURIComponent)}"`;
+  const parts: BlobPart[] = [];
+  const append = (name: string, value: unknown): void => {
+    if (value === undefined) return;
+    if (Array.isArray(value)) {
+      for (const item of value) append(name, item);
+      return;
+    }
+    const { data, contentType, filename } = formPart(name, value);
+    let head = `--${boundary}\r\nContent-Disposition: form-data; name=${quoted(name)}`;
+    if (filename !== undefined) head += `; filename=${quoted(filename)}`;
+    if (contentType) head += `\r\nContent-Type: ${contentType}`;
+    parts.push(`${head}\r\n\r\n`, data, "\r\n");
+  };
+  for (const [name, value] of Object.entries(fields)) append(name, value);
+  parts.push(`--${boundary}--\r\n`);
+  return new Blob(parts, { type: `multipart/form-data; boundary=${boundary}` });
+}
+
+/** What a part holds. A file without a name of its own has that of its field. */
+export function formPart(
+  name: string,
+  value: unknown,
+): { data: BlobPart; contentType?: string; filename?: string } {
+  const part: Partial<MultipartPart> = isMultipartPart(value) ? value : {};
+  const data = isMultipartPart(value) ? value.data : value;
+  if (data instanceof Blob || data instanceof Uint8Array) {
+    const own = data instanceof Blob ? data.type : "";
+    return {
+      // A copy, because the bytes may be in shared memory, which a Blob refuses.
+      data: data instanceof Blob ? data : new Uint8Array(data),
+      contentType: part.contentType || own || "application/octet-stream",
+      filename:
+        part.filename ?? (typeof File !== "undefined" && data instanceof File ? data.name : name),
+    };
+  }
+  return {
+    data: typeof data === "object" ? JSON.stringify(data) : String(data),
+    contentType: part.contentType,
+    filename: part.filename,
+  };
 }
 
 export function isMultipartPart(value: unknown): value is MultipartPart {

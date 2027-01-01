@@ -79,7 +79,7 @@ export interface BetaRefusalStopDetails {
    */
   recommendedModel: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "refusal";
   [key: string]: any;

@@ -8,11 +8,11 @@ import type { BetaCacheControlEphemeral } from "./shared-beta-cache";
 import type { BetaJsonValue } from "./shared-beta-json";
 
 /**
- * Typed representation of the `BetaTextEditor_20241022` API schema.
+ * TextEditor_20241022
  */
 export interface BetaTextEditor_20241022 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -24,7 +24,7 @@ export interface BetaTextEditor_20241022 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -38,17 +38,17 @@ export interface BetaTextEditor_20241022 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20241022";
 }
 
 /**
- * Typed representation of the `BetaTextEditor_20250124` API schema.
+ * TextEditor_20250124
  */
 export interface BetaTextEditor_20250124 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -60,7 +60,7 @@ export interface BetaTextEditor_20250124 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -74,17 +74,17 @@ export interface BetaTextEditor_20250124 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250124";
 }
 
 /**
- * Typed representation of the `BetaTextEditor_20250429` API schema.
+ * TextEditor_20250429
  */
 export interface BetaTextEditor_20250429 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -96,7 +96,7 @@ export interface BetaTextEditor_20250429 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -110,17 +110,17 @@ export interface BetaTextEditor_20250429 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250429";
 }
 
 /**
- * Typed representation of the `BetaTextEditor_20250728` API schema.
+ * TextEditor_20250728
  */
 export interface BetaTextEditor_20250728 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -132,7 +132,7 @@ export interface BetaTextEditor_20250728 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -150,7 +150,7 @@ export interface BetaTextEditor_20250728 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_20250728";
 }

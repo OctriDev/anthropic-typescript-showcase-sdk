@@ -23,7 +23,7 @@ import { checkBetaSpendLimit, checkBetaSpendSummary } from "./shared-beta-spend"
 import { checkBetaUserActorSchema } from "./shared-beta-user";
 
 /**
- * Typed representation of the `BetaApproveSpendLimitIncreaseRequestParams` API schema.
+ * ApproveSpendLimitIncreaseRequestParams
  */
 export interface BetaApproveSpendLimitIncreaseRequestParams {
   /**
@@ -31,17 +31,17 @@ export interface BetaApproveSpendLimitIncreaseRequestParams {
    */
   amount: string;
   /**
-   * Optional API value serialized in the `period` wire field.
+   * Period
    */
   period?: "daily" | "monthly" | "weekly" | (string & {}) | null;
   /**
-   * Optional `boolean` value serialized in the `suppress_notification` wire field.
+   * Suppress Notification
    */
   suppressNotification?: boolean;
 }
 
 /**
- * Typed representation of the `BetaApproveSpendLimitIncreaseRequestResponse` API schema.
+ * ApproveSpendLimitIncreaseRequestResponse
  */
 export interface BetaApproveSpendLimitIncreaseRequestResponse {
   /**
@@ -51,39 +51,36 @@ export interface BetaApproveSpendLimitIncreaseRequestResponse {
    */
   actor: BetaUserActorSchema;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
+   * Created At
    */
   createdAt: string;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required enumerated value serialized in the `period` wire field.
+   * Period
    */
   period: "daily" | "monthly" | "weekly" | (string & {});
   /**
-   * Required API value serialized in the `resolved_at` wire field.
+   * Resolved At
    */
   resolvedAt: string | null;
   /**
-   * Required API value serialized in the `resolved_by` wire field.
+   * Resolved By
    */
   resolvedBy: BetaApproveSpendLimitIncreaseRequestResponseResolvedBy | null;
   /**
    * A configured spend limit: a cap on metered spend for one scope and period.
    */
   spendLimit: BetaSpendLimit;
-  /**
-   * Required API value serialized in the `spend_summary` wire field.
-   */
   spendSummary: BetaSpendSummary | null;
   /**
-   * Required enumerated value serialized in the `status` wire field.
+   * Status
    */
   status: "approved" | "denied" | "pending" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "spend_limit_increase_request";
   [key: string]: any;

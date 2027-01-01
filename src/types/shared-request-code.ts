@@ -8,47 +8,47 @@ import type { CodeExecutionToolResultErrorCode } from "./shared-code";
 import type { RequestEncryptedCodeExecutionResultBlock } from "./shared-request";
 
 /**
- * Typed representation of the `RequestCodeExecutionOutputBlock` API schema.
+ * RequestCodeExecutionOutputBlock
  */
 export interface RequestCodeExecutionOutputBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_output";
 }
 
 /**
- * Typed representation of the `RequestCodeExecutionResultBlock` API schema.
+ * RequestCodeExecutionResultBlock
  */
 export interface RequestCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: RequestCodeExecutionOutputBlock[];
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `stdout` wire field.
+   * Stdout
    */
   stdout: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_result";
 }
 
 /**
- * Typed representation of the `RequestCodeExecutionToolResultBlock` API schema.
+ * RequestCodeExecutionToolResultBlock
  */
 export interface RequestCodeExecutionToolResultBlock {
   /**
@@ -56,15 +56,15 @@ export interface RequestCodeExecutionToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result";
 }
@@ -84,15 +84,15 @@ export type RequestCodeExecutionToolResultBlockContent =
   | UnknownRequestCodeExecutionToolResultBlockContent;
 
 /**
- * Typed representation of the `RequestCodeExecutionToolResultError` API schema.
+ * RequestCodeExecutionToolResultError
  */
 export interface RequestCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * CodeExecutionToolResultErrorCode
    */
   errorCode: CodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result_error";
 }

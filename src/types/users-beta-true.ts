@@ -575,7 +575,7 @@ export const checkBetaAnalyticsUserActivity: ResponseCheck = (value, path) => {
  */
 export interface BetaAnalyticsUsersResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsUserActivity[];
   /**
@@ -593,11 +593,11 @@ export const checkBetaAnalyticsUsersResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaListResponse_User_` API schema.
+ * ListResponse[User]
  */
 export interface BetaListResponse_User_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaUser[];
   /**

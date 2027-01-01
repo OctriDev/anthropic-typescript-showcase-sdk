@@ -63,33 +63,33 @@ export type InputContentBlock =
   | UnknownInputContentBlock;
 
 /**
- * Typed representation of the `InputMessage` API schema.
+ * InputMessage
  */
 export interface InputMessage {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: string | InputContentBlock[];
   /**
-   * Required enumerated value serialized in the `role` wire field.
+   * Role
    */
   role: "user" | "assistant" | "system" | (string & {});
 }
 
 /**
- * Typed representation of the `InputSchema` API schema.
+ * InputSchema
  */
 export interface InputSchema {
   /**
-   * Optional object value serialized in the `properties` wire field.
+   * Properties
    */
   properties?: { [key: string]: unknown } | null;
   /**
-   * Optional array value serialized in the `required` wire field.
+   * Required
    */
   required?: string[] | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "object";
   [key: string]: any;

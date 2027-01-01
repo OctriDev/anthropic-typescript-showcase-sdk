@@ -8,7 +8,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
  */
 export interface BetaAnalyticsActivitySummaryResponse {
   /**
-   * Required array value serialized in the `summaries` wire field.
+   * Summaries
    */
   summaries: BetaAnalyticsSingleDayActivitySummary[];
   [key: string]: any;

@@ -93,7 +93,7 @@ export const checkBetaSpendLimit: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaSpendLimitIncreaseRequestSchema` API schema.
+ * SpendLimitIncreaseRequestSchema
  */
 export interface BetaSpendLimitIncreaseRequestSchema {
   /**
@@ -103,35 +103,32 @@ export interface BetaSpendLimitIncreaseRequestSchema {
    */
   actor: BetaUserActorSchema;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
+   * Created At
    */
   createdAt: string;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required enumerated value serialized in the `period` wire field.
+   * Period
    */
   period: "daily" | "monthly" | "weekly" | (string & {});
   /**
-   * Required API value serialized in the `resolved_at` wire field.
+   * Resolved At
    */
   resolvedAt: string | null;
   /**
-   * Required API value serialized in the `resolved_by` wire field.
+   * Resolved By
    */
   resolvedBy: BetaSpendLimitIncreaseRequestSchemaResolvedBy | null;
-  /**
-   * Required API value serialized in the `spend_summary` wire field.
-   */
   spendSummary: BetaSpendSummary | null;
   /**
-   * Required enumerated value serialized in the `status` wire field.
+   * Status
    */
   status: "approved" | "denied" | "pending" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "spend_limit_increase_request";
   [key: string]: any;
@@ -244,11 +241,11 @@ export interface BetaSpendSummary {
    */
   scope: BetaUserScope;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: BetaSpendSummarySource;
   /**
-   * Required `string` value serialized in the `spend_limit_id` wire field.
+   * Spend Limit Id
    */
   spendLimitId: string;
   [key: string]: any;

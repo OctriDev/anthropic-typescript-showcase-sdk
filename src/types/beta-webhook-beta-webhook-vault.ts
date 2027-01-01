@@ -2,70 +2,43 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaWebhookVaultArchivedEventData` API schema.
+ * BetaWebhookVaultArchivedEventData
  */
 export interface BetaWebhookVaultArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault.archived";
   /**
    * ID of the vault that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultCreatedEventData` API schema.
+ * BetaWebhookVaultCreatedEventData
  */
 export interface BetaWebhookVaultCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault.created";
   /**
    * ID of the vault that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultCredentialArchivedEventData` API schema.
+ * BetaWebhookVaultCredentialArchivedEventData
  */
 export interface BetaWebhookVaultCredentialArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault_credential.archived";
   /**
    * ID of the vault credential that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the vault that owns this credential.
@@ -75,24 +48,15 @@ export interface BetaWebhookVaultCredentialArchivedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultCredentialCreatedEventData` API schema.
+ * BetaWebhookVaultCredentialCreatedEventData
  */
 export interface BetaWebhookVaultCredentialCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault_credential.created";
   /**
    * ID of the vault credential that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the vault that owns this credential.
@@ -102,24 +66,15 @@ export interface BetaWebhookVaultCredentialCreatedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultCredentialDeletedEventData` API schema.
+ * BetaWebhookVaultCredentialDeletedEventData
  */
 export interface BetaWebhookVaultCredentialDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault_credential.deleted";
   /**
    * ID of the vault credential that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the vault that owns this credential.
@@ -129,24 +84,15 @@ export interface BetaWebhookVaultCredentialDeletedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultCredentialRefreshFailedEventData` API schema.
+ * BetaWebhookVaultCredentialRefreshFailedEventData
  */
 export interface BetaWebhookVaultCredentialRefreshFailedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault_credential.refresh_failed";
   /**
    * ID of the vault credential that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the vault that owns this credential.
@@ -156,24 +102,15 @@ export interface BetaWebhookVaultCredentialRefreshFailedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookVaultDeletedEventData` API schema.
+ * BetaWebhookVaultDeletedEventData
  */
 export interface BetaWebhookVaultDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "vault.deleted";
   /**
    * ID of the vault that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }

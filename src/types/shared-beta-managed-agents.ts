@@ -2,15 +2,14 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./shared-beta-managed-agents-shared";
-export * from "./shared-beta-managed-agents-agent-tool";
-export * from "./shared-beta-managed-agents-credential";
-export * from "./shared-beta-managed-agents-deployment-run";
-export * from "./shared-beta-managed-agents-file-resource";
-export * from "./shared-beta-managed-agents-mcp-oauth-auth-response";
-export * from "./shared-beta-managed-agents-memory-version";
-export * from "./shared-beta-managed-agents-retry-status-exhausted";
+export * from "./shared-beta-managed-agents-agent-tool-result-event";
+export * from "./shared-beta-managed-agents-cron-schedule";
+export * from "./shared-beta-managed-agents-effort-high";
+export * from "./shared-beta-managed-agents-image-source";
+export * from "./shared-beta-managed-agents-memory-store-resource";
+export * from "./shared-beta-managed-agents-repository-checkout";
 export * from "./shared-beta-managed-agents-session-agent";
 export * from "./shared-beta-managed-agents-session-thread";
-export * from "./shared-beta-managed-agents-session-usage-event";
-export * from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
-export * from "./shared-beta-managed-agents-user-tool-result-event";
+export * from "./shared-beta-managed-agents-session-usage-snapshot";
+export * from "./shared-beta-managed-agents-unknown-error";
+export * from "./shared-beta-managed-agents-web-fetch-tool-config";

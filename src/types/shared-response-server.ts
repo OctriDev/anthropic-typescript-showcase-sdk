@@ -18,23 +18,23 @@ import { checkDirectCaller } from "./shared";
 import { checkServerToolCaller, checkServerToolCaller_20260120 } from "./shared-server";
 
 /**
- * Typed representation of the `ResponseServerToolUseBlock` API schema.
+ * ResponseServerToolUseBlock
  */
 export interface ResponseServerToolUseBlock {
   /**
-   * Required API value serialized in the `caller` wire field.
+   * Caller
    */
   caller: ResponseServerToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required enumerated value serialized in the `name` wire field.
+   * Name
    */
   name:
     | "web_search"
@@ -46,7 +46,7 @@ export interface ResponseServerToolUseBlock {
     | "tool_search_tool_bm25"
     | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "server_tool_use";
   [key: string]: any;

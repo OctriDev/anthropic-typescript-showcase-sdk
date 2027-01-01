@@ -8,15 +8,15 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaSpendSummary } from "./shared-beta-spend";
 
 /**
- * Typed representation of the `BetaListEffectiveSpendLimitsResponse` API schema.
+ * ListEffectiveSpendLimitsResponse
  */
 export interface BetaListEffectiveSpendLimitsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaSpendSummary[];
   /**
-   * Required `string` value serialized in the `next_page` wire field.
+   * Next Page
    */
   nextPage: string | null;
   [key: string]: any;

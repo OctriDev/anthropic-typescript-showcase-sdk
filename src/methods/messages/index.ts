@@ -80,17 +80,17 @@ export type CreateMessagesParams = CreateMessageParams & {
  *   messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"}
  *   ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello,
  *   Claude"}]} ``` See [input
- *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-m
- *   essages). Note that if you want to include a [system
- *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/claude-prompting-best-practices#give-claude-a-role), you…
+ *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+ *   Note that if you want to include a [system
+ *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+ *   you…
  * @param maxTokens - The maximum number of tokens to generate before stopping.
  *   Note that our models may stop _before_ reaching this maximum. This parameter
  *   only specifies the absolute maximum number of tokens to generate. Set to `0`
  *   to populate the [prompt
- *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pr
- *   e-warming-the-cache) without generating a response. Different models have
- *   different maximum values for this parameter. See
+ *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
+ *   without generating a response. Different models have different maximum values
+ *   for this parameter. See
  *   [models](https://platform.claude.com/docs/en/about-claude/models/overview) for
  *   details.
  * @param anthropicUserProfileId - The user profile ID to attribute this request
@@ -129,8 +129,7 @@ export type CreateMessagesParams = CreateMessageParams & {
  * @param system - System prompt. A system prompt is a way of providing context
  *   and instructions to Claude, such as specifying a particular goal or role. See
  *   our [guide to system
- *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineer
- *   ing/claude-prompting-best-practices#give-claude-a-role).
+ *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
  * @param temperature - Amount of randomness injected into the response. Defaults
  *   to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for
  *   analytical / multiple choice, and closer to `1.0` for creative and generative
@@ -140,8 +139,8 @@ export type CreateMessagesParams = CreateMessageParams & {
  *   enabled, responses include `thinking` content blocks showing Claude's thinking
  *   process before the final answer. Requires a minimum budget of 1,024 tokens and
  *   counts towards your `max_tokens` limit. See [extended
- *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-think
- *   ing) for details.
+ *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+ *   for details.
  * @param toolChoice - How the model should use the provided tools. The model can
  *   use a specific tool, any available tool, decide by itself, or not use tools at
  *   all.
@@ -152,21 +151,21 @@ export type CreateMessagesParams = CreateMessageParams & {
  *   back to the model using `tool_result` content blocks. There are two types of
  *   tools: **client tools** and **server tools**. The behavior described below
  *   applies to client tools. For [server
- *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-to
- *   ols), see their individual documentation as each has its own behavior (e.g.,
- *   the [web search
- *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search
- *   -tool)). Each tool definition includes: * `name`: Name of the tool. *
- *   `description`: Optional, but strongly-recommended description of the tool. *
- *   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
- *   tool `input` shape that the model will produce in `tool_use` output content
- *   blocks. For example, if you defined `tools` as: ```json [ { "name":
- *   "get_stock_price", "description": "Get the current stock price for a given
- *   ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker":
- *   { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for
- *   Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model
- *   "What's the S&P 500 at today?", the model might produce `tool_use` content
- *   blocks in the response like this: ```json [ { "type": "tool_use", "id":
+ *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+ *   see their individual documentation as each has its own behavior (e.g., the
+ *   [web search
+ *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+ *   Each tool definition includes: * `name`: Name of the tool. * `description`:
+ *   Optional, but strongly-recommended description of the tool. * `input_schema`:
+ *   [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input`
+ *   shape that the model will produce in `tool_use` output content blocks. For
+ *   example, if you defined `tools` as: ```json [ { "name": "get_stock_price",
+ *   "description": "Get the current stock price for a given ticker symbol.",
+ *   "input_schema": { "type": "object", "properties": { "ticker": { "type":
+ *   "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." }
+ *   }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P
+ *   500 at today?", the model might produce `tool_use` content blocks in the
+ *   response like this: ```json [ { "type": "tool_use", "id":
  *   "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": {
  *   "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool
  *   with `{"ticker": "^GSPC"}` as an input, and return the following back to the
@@ -176,8 +175,8 @@ export type CreateMessagesParams = CreateMessageParams & {
  * @param topK - Only sample from the top K options for each subsequent token.
  *   Used to remove "long tail" low probability responses. [Learn more technical
  *   details
- *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bce
- *   b97277). Recommended for advanced use cases only.
+ *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+ *   Recommended for advanced use cases only.
  * @param topP - Use nucleus sampling. In nucleus sampling, we compute the
  *   cumulative distribution over all the options for each subsequent token in
  *   decreasing probability order and cut it off once it reaches a particular
@@ -213,15 +212,15 @@ export function createMessages(
     async () => {
       validateRange("max_tokens", maxTokens, { min: 0 });
 
-      if (temperature != null) {
+      if (temperature !== undefined) {
         validateRange("temperature", temperature, { min: 0, max: 1 });
       }
 
-      if (topK != null) {
+      if (topK !== undefined) {
         validateRange("top_k", topK, { min: 0 });
       }
 
-      if (topP != null) {
+      if (topP !== undefined) {
         validateRange("top_p", topP, { min: 0, max: 1 });
       }
 
@@ -229,24 +228,7 @@ export function createMessages(
         method: "POST",
         path: `/v1/messages`,
         operationId: "createMessages",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -279,13 +261,13 @@ export function createMessages(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkMessage), "Message") as Message,
+          response,
+          () => fromWire(checkResponse(response.data, checkMessage), "Message") as Message,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -347,17 +329,17 @@ export interface CreateMessagesStreamParams {
  *   messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"}
  *   ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello,
  *   Claude"}]} ``` See [input
- *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-m
- *   essages). Note that if you want to include a [system
- *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/claude-prompting-best-practices#give-claude-a-role), you…
+ *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+ *   Note that if you want to include a [system
+ *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+ *   you…
  * @param maxTokens - The maximum number of tokens to generate before stopping.
  *   Note that our models may stop _before_ reaching this maximum. This parameter
  *   only specifies the absolute maximum number of tokens to generate. Set to `0`
  *   to populate the [prompt
- *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pr
- *   e-warming-the-cache) without generating a response. Different models have
- *   different maximum values for this parameter. See
+ *   cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#pre-warming-the-cache)
+ *   without generating a response. Different models have different maximum values
+ *   for this parameter. See
  *   [models](https://platform.claude.com/docs/en/about-claude/models/overview) for
  *   details.
  * @param anthropicUserProfileId - The user profile ID to attribute this request
@@ -392,8 +374,7 @@ export interface CreateMessagesStreamParams {
  * @param system - System prompt. A system prompt is a way of providing context
  *   and instructions to Claude, such as specifying a particular goal or role. See
  *   our [guide to system
- *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineer
- *   ing/claude-prompting-best-practices#give-claude-a-role).
+ *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
  * @param temperature - Amount of randomness injected into the response. Defaults
  *   to `1.0`. Ranges from `0.0` to `1.0`. Use `temperature` closer to `0.0` for
  *   analytical / multiple choice, and closer to `1.0` for creative and generative
@@ -403,8 +384,8 @@ export interface CreateMessagesStreamParams {
  *   enabled, responses include `thinking` content blocks showing Claude's thinking
  *   process before the final answer. Requires a minimum budget of 1,024 tokens and
  *   counts towards your `max_tokens` limit. See [extended
- *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-think
- *   ing) for details.
+ *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+ *   for details.
  * @param toolChoice - How the model should use the provided tools. The model can
  *   use a specific tool, any available tool, decide by itself, or not use tools at
  *   all.
@@ -415,21 +396,21 @@ export interface CreateMessagesStreamParams {
  *   back to the model using `tool_result` content blocks. There are two types of
  *   tools: **client tools** and **server tools**. The behavior described below
  *   applies to client tools. For [server
- *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-to
- *   ols), see their individual documentation as each has its own behavior (e.g.,
- *   the [web search
- *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search
- *   -tool)). Each tool definition includes: * `name`: Name of the tool. *
- *   `description`: Optional, but strongly-recommended description of the tool. *
- *   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
- *   tool `input` shape that the model will produce in `tool_use` output content
- *   blocks. For example, if you defined `tools` as: ```json [ { "name":
- *   "get_stock_price", "description": "Get the current stock price for a given
- *   ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker":
- *   { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for
- *   Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model
- *   "What's the S&P 500 at today?", the model might produce `tool_use` content
- *   blocks in the response like this: ```json [ { "type": "tool_use", "id":
+ *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+ *   see their individual documentation as each has its own behavior (e.g., the
+ *   [web search
+ *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+ *   Each tool definition includes: * `name`: Name of the tool. * `description`:
+ *   Optional, but strongly-recommended description of the tool. * `input_schema`:
+ *   [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input`
+ *   shape that the model will produce in `tool_use` output content blocks. For
+ *   example, if you defined `tools` as: ```json [ { "name": "get_stock_price",
+ *   "description": "Get the current stock price for a given ticker symbol.",
+ *   "input_schema": { "type": "object", "properties": { "ticker": { "type":
+ *   "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." }
+ *   }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P
+ *   500 at today?", the model might produce `tool_use` content blocks in the
+ *   response like this: ```json [ { "type": "tool_use", "id":
  *   "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": {
  *   "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool
  *   with `{"ticker": "^GSPC"}` as an input, and return the following back to the
@@ -439,8 +420,8 @@ export interface CreateMessagesStreamParams {
  * @param topK - Only sample from the top K options for each subsequent token.
  *   Used to remove "long tail" low probability responses. [Learn more technical
  *   details
- *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bce
- *   b97277). Recommended for advanced use cases only.
+ *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+ *   Recommended for advanced use cases only.
  * @param topP - Use nucleus sampling. In nucleus sampling, we compute the
  *   cumulative distribution over all the options for each subsequent token in
  *   decreasing probability order and cut it off once it reaches a particular
@@ -476,24 +457,7 @@ export async function* createMessagesStream(
     method: "POST",
     path: `/v1/messages`,
     operationId: "createMessagesStream",
-    errors: {
-      "400": "ErrorResponse",
-      "401": "ErrorResponse",
-      "403": "ErrorResponse",
-      "404": "ErrorResponse",
-      "408": "ErrorResponse",
-      "409": "ErrorResponse",
-      "412": "ErrorResponse",
-      "413": "ErrorResponse",
-      "429": "ErrorResponse",
-      "431": "ErrorResponse",
-      "499": "ErrorResponse",
-      "500": "ErrorResponse",
-      "501": "ErrorResponse",
-      "503": "ErrorResponse",
-      "504": "ErrorResponse",
-      "529": "ErrorResponse",
-    },
+    errors: "ErrorResponse",
     ...requestOptions,
     headers: {
       ...serializeHeaders({
@@ -523,6 +487,7 @@ export async function* createMessagesStream(
       stream: true,
     },
     config,
+    errorFrames: true,
     accept: "text/event-stream",
   })) {
     if ((_ev.data as unknown) === "[DONE]") return;
@@ -574,10 +539,10 @@ export type CountMessagesTokensParams = CountMessageTokensParams & {
  *   messages are equivalent: ```json {"role": "user", "content": "Hello, Claude"}
  *   ``` ```json {"role": "user", "content": [{"type": "text", "text": "Hello,
  *   Claude"}]} ``` See [input
- *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-m
- *   essages). Note that if you want to include a [system
- *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/claude-prompting-best-practices#give-claude-a-role), you…
+ *   examples](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).
+ *   Note that if you want to include a [system
+ *   prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role),
+ *   you…
  * @param model - The model that will complete your prompt. See
  *   [models](https://docs.anthropic.com/en/docs/models-overview) for additional
  *   details and options.
@@ -596,14 +561,13 @@ export type CountMessagesTokensParams = CountMessageTokensParams & {
  * @param system - System prompt. A system prompt is a way of providing context
  *   and instructions to Claude, such as specifying a particular goal or role. See
  *   our [guide to system
- *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineer
- *   ing/claude-prompting-best-practices#give-claude-a-role).
+ *   prompts](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
  * @param thinking - Configuration for enabling Claude's extended thinking. When
  *   enabled, responses include `thinking` content blocks showing Claude's thinking
  *   process before the final answer. Requires a minimum budget of 1,024 tokens and
  *   counts towards your `max_tokens` limit. See [extended
- *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-think
- *   ing) for details.
+ *   thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)
+ *   for details.
  * @param toolChoice - How the model should use the provided tools. The model can
  *   use a specific tool, any available tool, decide by itself, or not use tools at
  *   all.
@@ -614,21 +578,21 @@ export type CountMessagesTokensParams = CountMessageTokensParams & {
  *   back to the model using `tool_result` content blocks. There are two types of
  *   tools: **client tools** and **server tools**. The behavior described below
  *   applies to client tools. For [server
- *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-to
- *   ols), see their individual documentation as each has its own behavior (e.g.,
- *   the [web search
- *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search
- *   -tool)). Each tool definition includes: * `name`: Name of the tool. *
- *   `description`: Optional, but strongly-recommended description of the tool. *
- *   `input_schema`: [JSON schema](https://json-schema.org/draft/2020-12) for the
- *   tool `input` shape that the model will produce in `tool_use` output content
- *   blocks. For example, if you defined `tools` as: ```json [ { "name":
- *   "get_stock_price", "description": "Get the current stock price for a given
- *   ticker symbol.", "input_schema": { "type": "object", "properties": { "ticker":
- *   { "type": "string", "description": "The stock ticker symbol, e.g. AAPL for
- *   Apple Inc." } }, "required": ["ticker"] } } ] ``` And then asked the model
- *   "What's the S&P 500 at today?", the model might produce `tool_use` content
- *   blocks in the response like this: ```json [ { "type": "tool_use", "id":
+ *   tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools),
+ *   see their individual documentation as each has its own behavior (e.g., the
+ *   [web search
+ *   tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)).
+ *   Each tool definition includes: * `name`: Name of the tool. * `description`:
+ *   Optional, but strongly-recommended description of the tool. * `input_schema`:
+ *   [JSON schema](https://json-schema.org/draft/2020-12) for the tool `input`
+ *   shape that the model will produce in `tool_use` output content blocks. For
+ *   example, if you defined `tools` as: ```json [ { "name": "get_stock_price",
+ *   "description": "Get the current stock price for a given ticker symbol.",
+ *   "input_schema": { "type": "object", "properties": { "ticker": { "type":
+ *   "string", "description": "The stock ticker symbol, e.g. AAPL for Apple Inc." }
+ *   }, "required": ["ticker"] } } ] ``` And then asked the model "What's the S&P
+ *   500 at today?", the model might produce `tool_use` content blocks in the
+ *   response like this: ```json [ { "type": "tool_use", "id":
  *   "toolu_01D7FLrfh4GYq7yT1ULFeyMV", "name": "get_stock_price", "input": {
  *   "ticker": "^GSPC" } } ] ``` You might then run your `get_stock_price` tool
  *   with `{"ticker": "^GSPC"}` as an input, and return the following back to the
@@ -658,24 +622,7 @@ export function countMessagesTokens(
         method: "POST",
         path: `/v1/messages/count_tokens`,
         operationId: "countMessagesTokens",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -697,17 +644,17 @@ export function countMessagesTokens(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCountMessageTokensResponse),
+              checkResponse(response.data, checkCountMessageTokensResponse),
               "CountMessageTokensResponse",
             ) as CountMessageTokensResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

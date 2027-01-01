@@ -40,17 +40,11 @@ export type CreateBetaDreamsParams = BetaCreateDreamRequest & {
  * one, and provide optional `instructions` to guide consolidation. Poll the returned Dream's status
  * to follow the job through its lifecycle.
  *
- * @param inputs - Required array value serialized in the `inputs` wire field.
- * @param model - Required API value serialized in the `model` wire field.
  * @param anthropicWorkspaceId - Optional header to select the Workspace for this
  *   request. The value is a Workspace ID (for example,
  *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
  *   on more than one Workspace. A credential that belongs to a specific Workspace
  *   may omit it; if sent, it must match that Workspace.
- * @param instructions - Optional API value serialized in the `instructions` wire
- *   field.
- * @param outputBehavior - Optional object value serialized in the
- *   `output_behavior` wire field.
  */
 export function createBetaDreams(
   config: ClientConfig,
@@ -70,23 +64,7 @@ export function createBetaDreams(
         method: "POST",
         path: `/v1/dreams?beta=true`,
         operationId: "createBetaDreams",
-        errors: {
-          "400": "BetaDreamingErrorResponse",
-          "401": "BetaDreamingErrorResponse",
-          "403": "BetaDreamingErrorResponse",
-          "404": "BetaDreamingErrorResponse",
-          "408": "BetaDreamingErrorResponse",
-          "409": "BetaDreamingErrorResponse",
-          "412": "BetaDreamingErrorResponse",
-          "413": "BetaDreamingErrorResponse",
-          "429": "BetaDreamingErrorResponse",
-          "431": "BetaDreamingErrorResponse",
-          "499": "BetaDreamingErrorResponse",
-          "500": "BetaDreamingErrorResponse",
-          "501": "BetaDreamingErrorResponse",
-          "503": "BetaDreamingErrorResponse",
-          "504": "BetaDreamingErrorResponse",
-        },
+        errors: "BetaDreamingErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -104,13 +82,13 @@ export function createBetaDreams(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaDream), "BetaDream") as BetaDream,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaDream), "BetaDream") as BetaDream,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -144,11 +122,11 @@ function _listBetaDreams(
 ): SdkPromise<SdkResource<BetaListDreamsResponse>> {
   return sdkPromise(
     async () => {
-      if (createdAtGt != null) {
+      if (createdAtGt !== undefined) {
         validateDateTime("created_at[gt]", createdAtGt);
       }
 
-      if (createdAtLt != null) {
+      if (createdAtLt !== undefined) {
         validateDateTime("created_at[lt]", createdAtLt);
       }
 
@@ -156,23 +134,7 @@ function _listBetaDreams(
         method: "GET",
         path: `/v1/dreams?beta=true`,
         operationId: "listBetaDreams",
-        errors: {
-          "400": "BetaDreamingErrorResponse",
-          "401": "BetaDreamingErrorResponse",
-          "403": "BetaDreamingErrorResponse",
-          "404": "BetaDreamingErrorResponse",
-          "408": "BetaDreamingErrorResponse",
-          "409": "BetaDreamingErrorResponse",
-          "412": "BetaDreamingErrorResponse",
-          "413": "BetaDreamingErrorResponse",
-          "429": "BetaDreamingErrorResponse",
-          "431": "BetaDreamingErrorResponse",
-          "499": "BetaDreamingErrorResponse",
-          "500": "BetaDreamingErrorResponse",
-          "501": "BetaDreamingErrorResponse",
-          "503": "BetaDreamingErrorResponse",
-          "504": "BetaDreamingErrorResponse",
-        },
+        errors: "BetaDreamingErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -193,17 +155,17 @@ function _listBetaDreams(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListDreamsResponse),
+              checkResponse(response.data, checkBetaListDreamsResponse),
               "BetaListDreamsResponse",
             ) as BetaListDreamsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -239,8 +201,8 @@ export async function* listBetaDreams(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -255,10 +217,10 @@ export async function* listBetaDreamsPages(
     const _page = await _listBetaDreams(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -294,23 +256,7 @@ export function retrieveBetaDreams(
         method: "GET",
         path: `/v1/dreams/${encodePathSegment(dreamId, "dream_id")}?beta=true`,
         operationId: "retrieveBetaDreams",
-        errors: {
-          "400": "BetaDreamingErrorResponse",
-          "401": "BetaDreamingErrorResponse",
-          "403": "BetaDreamingErrorResponse",
-          "404": "BetaDreamingErrorResponse",
-          "408": "BetaDreamingErrorResponse",
-          "409": "BetaDreamingErrorResponse",
-          "412": "BetaDreamingErrorResponse",
-          "413": "BetaDreamingErrorResponse",
-          "429": "BetaDreamingErrorResponse",
-          "431": "BetaDreamingErrorResponse",
-          "499": "BetaDreamingErrorResponse",
-          "500": "BetaDreamingErrorResponse",
-          "501": "BetaDreamingErrorResponse",
-          "503": "BetaDreamingErrorResponse",
-          "504": "BetaDreamingErrorResponse",
-        },
+        errors: "BetaDreamingErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -322,13 +268,13 @@ export function retrieveBetaDreams(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaDream), "BetaDream") as BetaDream,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaDream), "BetaDream") as BetaDream,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -362,23 +308,7 @@ export function cancelBetaDreams(
         method: "POST",
         path: `/v1/dreams/${encodePathSegment(dreamId, "dream_id")}/cancel?beta=true`,
         operationId: "cancelBetaDreams",
-        errors: {
-          "400": "BetaDreamingErrorResponse",
-          "401": "BetaDreamingErrorResponse",
-          "403": "BetaDreamingErrorResponse",
-          "404": "BetaDreamingErrorResponse",
-          "408": "BetaDreamingErrorResponse",
-          "409": "BetaDreamingErrorResponse",
-          "412": "BetaDreamingErrorResponse",
-          "413": "BetaDreamingErrorResponse",
-          "429": "BetaDreamingErrorResponse",
-          "431": "BetaDreamingErrorResponse",
-          "499": "BetaDreamingErrorResponse",
-          "500": "BetaDreamingErrorResponse",
-          "501": "BetaDreamingErrorResponse",
-          "503": "BetaDreamingErrorResponse",
-          "504": "BetaDreamingErrorResponse",
-        },
+        errors: "BetaDreamingErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -390,13 +320,13 @@ export function cancelBetaDreams(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaDream), "BetaDream") as BetaDream,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaDream), "BetaDream") as BetaDream,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -431,23 +361,7 @@ export function archiveBetaDreams(
         method: "POST",
         path: `/v1/dreams/${encodePathSegment(dreamId, "dream_id")}/archive?beta=true`,
         operationId: "archiveBetaDreams",
-        errors: {
-          "400": "BetaDreamingErrorResponse",
-          "401": "BetaDreamingErrorResponse",
-          "403": "BetaDreamingErrorResponse",
-          "404": "BetaDreamingErrorResponse",
-          "408": "BetaDreamingErrorResponse",
-          "409": "BetaDreamingErrorResponse",
-          "412": "BetaDreamingErrorResponse",
-          "413": "BetaDreamingErrorResponse",
-          "429": "BetaDreamingErrorResponse",
-          "431": "BetaDreamingErrorResponse",
-          "499": "BetaDreamingErrorResponse",
-          "500": "BetaDreamingErrorResponse",
-          "501": "BetaDreamingErrorResponse",
-          "503": "BetaDreamingErrorResponse",
-          "504": "BetaDreamingErrorResponse",
-        },
+        errors: "BetaDreamingErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -459,13 +373,13 @@ export function archiveBetaDreams(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaDream), "BetaDream") as BetaDream,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaDream), "BetaDream") as BetaDream,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

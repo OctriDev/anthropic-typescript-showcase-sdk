@@ -87,7 +87,7 @@ export const checkBetaModelCapabilities: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaModelInfo` API schema.
+ * ModelInfo
  */
 export interface BetaModelInfo {
   /**

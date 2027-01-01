@@ -6,7 +6,7 @@ import type { BetaWorkspaceRoleSchema } from "./shared-beta-workspace";
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeleteRbacGroupMemberResponse` API schema.
+ * DeleteRbacGroupMemberResponse
  */
 export interface BetaDeleteRbacGroupMemberResponse {
   /**
@@ -30,7 +30,7 @@ export const checkBetaDeleteRbacGroupMemberResponse: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaDeleteWorkspaceMemberResponse` API schema.
+ * DeleteWorkspaceMemberResponse
  */
 export interface BetaDeleteWorkspaceMemberResponse {
   /**
@@ -56,7 +56,7 @@ export const checkBetaDeleteWorkspaceMemberResponse: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaUpdateWorkspaceMemberParams` API schema.
+ * UpdateWorkspaceMemberParams
  */
 export interface BetaUpdateWorkspaceMemberParams {
   /**

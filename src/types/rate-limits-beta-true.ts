@@ -4,7 +4,7 @@
 import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaRateLimit` API schema.
+ * RateLimit
  */
 export interface BetaRateLimit {
   /**
@@ -47,7 +47,7 @@ export const checkBetaRateLimit: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRateLimitListResponse` API schema.
+ * RateLimitListResponse
  */
 export interface BetaRateLimitListResponse {
   /**
@@ -69,7 +69,7 @@ export const checkBetaRateLimitListResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRateLimitValue` API schema.
+ * RateLimitValue
  */
 export interface BetaRateLimitValue {
   /**
@@ -89,7 +89,7 @@ export const checkBetaRateLimitValue: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaWorkspaceRateLimit` API schema.
+ * WorkspaceRateLimit
  */
 export interface BetaWorkspaceRateLimit {
   /**
@@ -136,7 +136,7 @@ export const checkBetaWorkspaceRateLimit: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaWorkspaceRateLimitListResponse` API schema.
+ * WorkspaceRateLimitListResponse
  */
 export interface BetaWorkspaceRateLimitListResponse {
   /**
@@ -158,7 +158,7 @@ export const checkBetaWorkspaceRateLimitListResponse: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `BetaWorkspaceRateLimitValue` API schema.
+ * WorkspaceRateLimitValue
  */
 export interface BetaWorkspaceRateLimitValue {
   /**

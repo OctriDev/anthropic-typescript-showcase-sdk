@@ -10,7 +10,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaWorkspaceMemberSchema } from "./shared-beta-workspace";
 
 /**
- * Typed representation of the `BetaAddRbacGroupMemberParams` API schema.
+ * AddRbacGroupMemberParams
  */
 export interface BetaAddRbacGroupMemberParams {
   /**
@@ -20,7 +20,7 @@ export interface BetaAddRbacGroupMemberParams {
 }
 
 /**
- * Typed representation of the `BetaCreateWorkspaceMemberParams` API schema.
+ * CreateWorkspaceMemberParams
  */
 export interface BetaCreateWorkspaceMemberParams {
   /**
@@ -34,11 +34,11 @@ export interface BetaCreateWorkspaceMemberParams {
 }
 
 /**
- * Typed representation of the `BetaListResponse_WorkspaceMemberSchema_` API schema.
+ * ListResponse[WorkspaceMemberSchema]
  */
 export interface BetaListResponse_WorkspaceMemberSchema_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaWorkspaceMemberSchema[];
   /**
@@ -64,7 +64,7 @@ export const checkBetaListResponse_WorkspaceMemberSchema_: ResponseCheck = (valu
 };
 
 /**
- * Typed representation of the `BetaRbacGroupMember` API schema.
+ * RbacGroupMember
  */
 export interface BetaRbacGroupMember {
   /**
@@ -98,11 +98,11 @@ export const checkBetaRbacGroupMember: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRbacGroupMemberList` API schema.
+ * RbacGroupMemberList
  */
 export interface BetaRbacGroupMemberList {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaRbacGroupMember[];
   /**

@@ -14,7 +14,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaWorkspace } from "./shared-beta-workspace";
 
 /**
- * Typed representation of the `BetaAddFederationRuleWorkspaceParams` API schema.
+ * AddFederationRuleWorkspaceParams
  */
 export interface BetaAddFederationRuleWorkspaceParams {
   /**
@@ -24,7 +24,7 @@ export interface BetaAddFederationRuleWorkspaceParams {
 }
 
 /**
- * Typed representation of the `BetaDataResidencyCreateParams` API schema.
+ * DataResidencyCreateParams
  */
 export interface BetaDataResidencyCreateParams {
   /**
@@ -44,7 +44,7 @@ export interface BetaDataResidencyCreateParams {
 }
 
 /**
- * Typed representation of the `BetaFederationRuleWorkspace` API schema.
+ * FederationRuleWorkspace
  */
 export interface BetaFederationRuleWorkspace {
   /**
@@ -60,7 +60,7 @@ export interface BetaFederationRuleWorkspace {
    */
   federationRuleId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "federation_rule_workspace";
   /**
@@ -81,11 +81,11 @@ export const checkBetaFederationRuleWorkspace: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaFederationRuleWorkspaceListResponse` API schema.
+ * FederationRuleWorkspaceListResponse
  */
 export interface BetaFederationRuleWorkspaceListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaFederationRuleWorkspace[];
   /**
@@ -103,11 +103,11 @@ export const checkBetaFederationRuleWorkspaceListResponse: ResponseCheck = (valu
 };
 
 /**
- * Typed representation of the `BetaListResponse_Workspace_` API schema.
+ * ListResponse[Workspace]
  */
 export interface BetaListResponse_Workspace_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaWorkspace[];
   /**
@@ -133,7 +133,7 @@ export const checkBetaListResponse_Workspace_: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberCreateFromSAParams` API schema.
+ * ServiceAccountWorkspaceMemberCreateFromSAParams
  */
 export interface BetaServiceAccountWorkspaceMemberCreateFromSAParams {
   /**
@@ -147,7 +147,7 @@ export interface BetaServiceAccountWorkspaceMemberCreateFromSAParams {
 }
 
 /**
- * Typed representation of the `BetaWorkspaceCreateParams` API schema.
+ * WorkspaceCreateParams
  */
 export interface BetaWorkspaceCreateParams {
   /**

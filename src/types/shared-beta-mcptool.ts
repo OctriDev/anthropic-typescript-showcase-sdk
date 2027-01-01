@@ -6,11 +6,11 @@
  */
 export interface BetaMCPToolConfig {
   /**
-   * Optional `boolean` value serialized in the `defer_loading` wire field.
+   * Defer Loading
    */
   deferLoading?: boolean;
   /**
-   * Optional `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled?: boolean;
 }
@@ -20,11 +20,11 @@ export interface BetaMCPToolConfig {
  */
 export interface BetaMCPToolDefaultConfig {
   /**
-   * Optional `boolean` value serialized in the `defer_loading` wire field.
+   * Defer Loading
    */
   deferLoading?: boolean;
   /**
-   * Optional `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled?: boolean;
 }

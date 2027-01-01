@@ -104,11 +104,11 @@ export const checkEffortCapability: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ListResponse_ModelInfo_` API schema.
+ * ListResponse[ModelInfo]
  */
 export interface ListResponse_ModelInfo_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: ModelInfo[];
   /**
@@ -201,7 +201,7 @@ export const checkModelCapabilities: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ModelInfo` API schema.
+ * ModelInfo
  */
 export interface ModelInfo {
   /**

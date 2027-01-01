@@ -2,93 +2,57 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaWebhookEnvironmentArchivedEventData` API schema.
+ * BetaWebhookEnvironmentArchivedEventData
  */
 export interface BetaWebhookEnvironmentArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "environment.archived";
   /**
    * ID of the environment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookEnvironmentCreatedEventData` API schema.
+ * BetaWebhookEnvironmentCreatedEventData
  */
 export interface BetaWebhookEnvironmentCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "environment.created";
   /**
    * ID of the environment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookEnvironmentDeletedEventData` API schema.
+ * BetaWebhookEnvironmentDeletedEventData
  */
 export interface BetaWebhookEnvironmentDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "environment.deleted";
   /**
    * ID of the environment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookEnvironmentUpdatedEventData` API schema.
+ * BetaWebhookEnvironmentUpdatedEventData
  */
 export interface BetaWebhookEnvironmentUpdatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "environment.updated";
   /**
    * ID of the environment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }

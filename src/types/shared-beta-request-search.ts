@@ -8,7 +8,7 @@ import type { BetaRequestCitationsConfig } from "./shared-beta-request";
 import type { BetaRequestTextBlock } from "./shared-beta-request-text";
 
 /**
- * Typed representation of the `BetaRequestSearchResultBlock` API schema.
+ * RequestSearchResultBlock
  */
 export interface BetaRequestSearchResultBlock {
   /**
@@ -16,29 +16,29 @@ export interface BetaRequestSearchResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional object value serialized in the `citations` wire field.
+   * RequestCitationsConfig
    */
   citations?: BetaRequestCitationsConfig;
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestTextBlock[];
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result";
 }
 
 /**
- * Typed representation of the `BetaRequestSearchResultLocationCitation` API schema.
+ * RequestSearchResultLocationCitation
  */
 export interface BetaRequestSearchResultLocationCitation {
   /**
@@ -63,7 +63,7 @@ export interface BetaRequestSearchResultLocationCitation {
    */
   searchResultIndex: number;
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
@@ -71,11 +71,11 @@ export interface BetaRequestSearchResultLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result_location";
 }

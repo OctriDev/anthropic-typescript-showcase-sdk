@@ -15,11 +15,11 @@ import type {
 } from "./shared-beta-web";
 
 /**
- * Typed representation of the `BetaRequestWebFetchResultBlock` API schema.
+ * RequestWebFetchResultBlock
  */
 export interface BetaRequestWebFetchResultBlock {
   /**
-   * Required object value serialized in the `content` wire field.
+   * RequestDocumentBlock
    */
   content: BetaRequestDocumentBlock;
   /**
@@ -27,7 +27,7 @@ export interface BetaRequestWebFetchResultBlock {
    */
   retrievedAt?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_result";
   /**
@@ -37,7 +37,7 @@ export interface BetaRequestWebFetchResultBlock {
 }
 
 /**
- * Typed representation of the `BetaRequestWebFetchToolResultBlock` API schema.
+ * RequestWebFetchToolResultBlock
  */
 export interface BetaRequestWebFetchToolResultBlock {
   /**
@@ -45,19 +45,19 @@ export interface BetaRequestWebFetchToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaRequestWebFetchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestWebFetchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result";
 }
@@ -90,73 +90,73 @@ export type BetaRequestWebFetchToolResultBlockContent =
   | UnknownBetaRequestWebFetchToolResultBlockContent;
 
 /**
- * Typed representation of the `BetaRequestWebFetchToolResultError` API schema.
+ * RequestWebFetchToolResultError
  */
 export interface BetaRequestWebFetchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebFetchToolResultErrorCode
    */
   errorCode: BetaWebFetchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result_error";
 }
 
 /**
- * Typed representation of the `BetaRequestWebSearchResultBlock` API schema.
+ * RequestWebSearchResultBlock
  */
 export interface BetaRequestWebSearchResultBlock {
   /**
-   * Required `string` value serialized in the `encrypted_content` wire field.
+   * Encrypted Content
    */
   encryptedContent: string;
   /**
-   * Optional `string` value serialized in the `page_age` wire field.
+   * Page Age
    */
   pageAge?: string | null;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `BetaRequestWebSearchResultLocationCitation` API schema.
+ * RequestWebSearchResultLocationCitation
  */
 export interface BetaRequestWebSearchResultLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `string` value serialized in the `encrypted_index` wire field.
+   * Encrypted Index
    */
   encryptedIndex: string;
   /**
-   * Required API value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result_location";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `BetaRequestWebSearchToolResultBlock` API schema.
+ * RequestWebSearchToolResultBlock
  */
 export interface BetaRequestWebSearchToolResultBlock {
   /**
@@ -164,19 +164,19 @@ export interface BetaRequestWebSearchToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaRequestWebSearchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestWebSearchResultBlock[] | BetaRequestWebSearchToolResultError;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result";
 }
@@ -196,15 +196,15 @@ export type BetaRequestWebSearchToolResultBlockCaller =
   | UnknownBetaRequestWebSearchToolResultBlockCaller;
 
 /**
- * Typed representation of the `BetaRequestWebSearchToolResultError` API schema.
+ * Error
  */
 export interface BetaRequestWebSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebSearchToolResultErrorCode
    */
   errorCode: BetaWebSearchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result_error";
 }

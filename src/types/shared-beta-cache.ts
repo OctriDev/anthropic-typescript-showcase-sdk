@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaCacheControlEphemeral` API schema.
+ * CacheControlEphemeral
  */
 export interface BetaCacheControlEphemeral {
   /**
@@ -18,13 +18,13 @@ export interface BetaCacheControlEphemeral {
    */
   ttl?: "5m" | "1h" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "ephemeral";
 }
 
 /**
- * Typed representation of the `BetaCacheCreation` API schema.
+ * CacheCreation
  */
 export interface BetaCacheCreation {
   /**
@@ -44,7 +44,7 @@ export const checkBetaCacheCreation: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaCacheMissMessagesChanged` API schema.
+ * CacheMissMessagesChanged
  */
 export interface BetaCacheMissMessagesChanged {
   /**
@@ -52,7 +52,7 @@ export interface BetaCacheMissMessagesChanged {
    */
   cacheMissedInputTokens: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "messages_changed";
   [key: string]: any;
@@ -64,7 +64,7 @@ export const checkBetaCacheMissMessagesChanged: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `BetaCacheMissModelChanged` API schema.
+ * CacheMissModelChanged
  */
 export interface BetaCacheMissModelChanged {
   /**
@@ -72,7 +72,7 @@ export interface BetaCacheMissModelChanged {
    */
   cacheMissedInputTokens: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "model_changed";
   [key: string]: any;
@@ -84,11 +84,11 @@ export const checkBetaCacheMissModelChanged: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaCacheMissPreviousMessageNotFound` API schema.
+ * CacheMissPreviousMessageNotFound
  */
 export interface BetaCacheMissPreviousMessageNotFound {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "previous_message_not_found";
   [key: string]: any;
@@ -100,7 +100,7 @@ export const checkBetaCacheMissPreviousMessageNotFound: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `BetaCacheMissSystemChanged` API schema.
+ * CacheMissSystemChanged
  */
 export interface BetaCacheMissSystemChanged {
   /**
@@ -108,7 +108,7 @@ export interface BetaCacheMissSystemChanged {
    */
   cacheMissedInputTokens: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "system_changed";
   [key: string]: any;
@@ -120,7 +120,7 @@ export const checkBetaCacheMissSystemChanged: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaCacheMissToolsChanged` API schema.
+ * CacheMissToolsChanged
  */
 export interface BetaCacheMissToolsChanged {
   /**
@@ -128,7 +128,7 @@ export interface BetaCacheMissToolsChanged {
    */
   cacheMissedInputTokens: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tools_changed";
   [key: string]: any;
@@ -140,11 +140,11 @@ export const checkBetaCacheMissToolsChanged: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaCacheMissUnavailable` API schema.
+ * CacheMissUnavailable
  */
 export interface BetaCacheMissUnavailable {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "unavailable";
   [key: string]: any;

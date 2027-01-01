@@ -10,8 +10,6 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaUserProfile } from "./shared-beta-user";
 
 /**
- * Typed representation of the `BetaCreateUserProfileRequest` API schema.
- *
  * @example {"external_id":"user_12345","external_user_onboarded_at":"2024-11-02T08:15:00Z","metadata":{}}
  */
 export interface BetaCreateUserProfileRequest {
@@ -45,8 +43,6 @@ export interface BetaCreateUserProfileRequest {
 }
 
 /**
- * Typed representation of the `BetaListUserProfilesResponse` API schema.
- *
  * @example {
  *   "data": [
  *     {

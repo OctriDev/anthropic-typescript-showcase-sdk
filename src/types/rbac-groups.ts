@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeleteRbacGroupResponse` API schema.
+ * DeleteRbacGroupResponse
  */
 export interface BetaDeleteRbacGroupResponse {
   /**
@@ -26,7 +26,7 @@ export const checkBetaDeleteRbacGroupResponse: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaUpdateRbacGroupParams` API schema.
+ * UpdateRbacGroupParams
  */
 export interface BetaUpdateRbacGroupParams {
   /**

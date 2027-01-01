@@ -46,39 +46,22 @@ export function retrieveBetaOrganizationsSpendLimits(
         method: "GET",
         path: `/v1/organizations/spend_limits/${encodePathSegment(spendLimitId, "spend_limit_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsSpendLimits",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSpendLimit),
+              checkResponse(response.data, checkBetaSpendLimit),
               "BetaSpendLimit",
             ) as BetaSpendLimit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,32 +89,15 @@ export function deleteBetaOrganizationsSpendLimits(
         method: "DELETE",
         path: `/v1/organizations/spend_limits/${encodePathSegment(spendLimitId, "spend_limit_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsSpendLimits",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteSpendLimitResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeleteSpendLimitResponse)),
+        response.data,
       ),
   );
 }
@@ -156,8 +122,6 @@ export type CreateBetaOrganizationsSpendLimitsParams = BetaSetSpendLimitParams;
  *   only — each period resolves independently, so caps for other periods still
  *   apply.
  * @param scope - Scope selecting a single member of the organization.
- * @param period - Optional enumerated value serialized in the `period` wire
- *   field.
  */
 export function createBetaOrganizationsSpendLimits(
   config: ClientConfig,
@@ -170,24 +134,7 @@ export function createBetaOrganizationsSpendLimits(
         method: "POST",
         path: `/v1/organizations/spend_limits?beta=true`,
         operationId: "createBetaOrganizationsSpendLimits",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -197,17 +144,17 @@ export function createBetaOrganizationsSpendLimits(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSpendLimit),
+              checkResponse(response.data, checkBetaSpendLimit),
               "BetaSpendLimit",
             ) as BetaSpendLimit,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

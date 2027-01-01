@@ -2,16 +2,15 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import type {
-  BetaManagedAgentsAgentTool,
   BetaManagedAgentsBudget,
   BetaManagedAgentsCacheCreationUsage,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import type { BetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import type { BetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-image-source";
 
-import type { BetaManagedAgentsModelConfig } from "./shared-beta-managed-agents-memory-version";
+import type { BetaManagedAgentsModelConfig } from "./shared-beta-managed-agents-memory-store-resource";
 
-import type { BetaManagedAgentsServerToolUsage } from "./shared-beta-managed-agents-retry-status-exhausted";
+import type { BetaManagedAgentsServerToolUsage } from "./shared-beta-managed-agents-repository-checkout";
 
 import type {
   BetaManagedAgentsSessionAgent,
@@ -21,9 +20,15 @@ import type {
   BetaManagedAgentsSessionRetriesExhausted,
 } from "./shared-beta-managed-agents-session-agent";
 
-import type { BetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-event";
+import type {
+  BetaManagedAgentsSessionUsageSnapshot,
+  BetaManagedAgentsSkill,
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
-import type { BetaManagedAgentsAdvisor } from "./shared-beta-managed-agents-shared";
+import type {
+  BetaManagedAgentsAdvisor,
+  BetaManagedAgentsAgentTool,
+} from "./shared-beta-managed-agents-shared";
 
 import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 
@@ -40,16 +45,16 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkBetaManagedAgentsAdvisor } from "./shared-beta-managed-agents-shared";
-
 import {
+  checkBetaManagedAgentsAdvisor,
   checkBetaManagedAgentsAgentTool,
-  checkBetaManagedAgentsBudget,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-shared";
 
-import { checkBetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import { checkBetaManagedAgentsBudget } from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import { checkBetaManagedAgentsModelConfig } from "./shared-beta-managed-agents-memory-version";
+import { checkBetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-image-source";
+
+import { checkBetaManagedAgentsModelConfig } from "./shared-beta-managed-agents-memory-store-resource";
 
 import {
   checkBetaManagedAgentsSessionAgent,
@@ -59,7 +64,10 @@ import {
   checkBetaManagedAgentsSessionRetriesExhausted,
 } from "./shared-beta-managed-agents-session-agent";
 
-import { checkBetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-event";
+import {
+  checkBetaManagedAgentsSessionUsageSnapshot,
+  checkBetaManagedAgentsSkill,
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import { checkBetaMonetaryAmount } from "./shared-beta-shared";
 
@@ -118,9 +126,6 @@ import { checkBetaMonetaryAmount } from "./shared-beta-shared";
  * }
  */
 export interface BetaManagedAgentsSessionThread {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_thread" | (string & {});
   /**
    * Unique identifier for this thread.
@@ -212,25 +217,10 @@ export const checkBetaManagedAgentsSessionThread: ResponseCheck = (value, path) 
  * }
  */
 export interface BetaManagedAgentsSessionThreadAgent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent";
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required `int32`-formatted value serialized in the `version` wire field.
-   */
   version: number;
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
   /**
    * Model identifier and configuration.
@@ -238,21 +228,9 @@ export interface BetaManagedAgentsSessionThreadAgent {
    * @example {"id":"claude-opus-5","speed":"standard"}
    */
   model: BetaManagedAgentsModelConfig;
-  /**
-   * Required `string` value serialized in the `system` wire field.
-   */
   system: string | null;
-  /**
-   * Required array value serialized in the `tools` wire field.
-   */
   tools: BetaManagedAgentsAgentTool[];
-  /**
-   * Required array value serialized in the `mcp_servers` wire field.
-   */
   mcpServers: BetaManagedAgentsMCPServer[];
-  /**
-   * Required array value serialized in the `skills` wire field.
-   */
   skills: BetaManagedAgentsSkill[];
 }
 
@@ -313,9 +291,6 @@ export const checkBetaManagedAgentsSessionThreadAgentEntry: ResponseCheck = (val
  * }
  */
 export interface BetaManagedAgentsSessionThreadCreatedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.thread_created";
   /**
    * Unique identifier for this event.
@@ -381,9 +356,6 @@ export type BetaManagedAgentsSessionThreadStatus =
  * }
  */
 export interface BetaManagedAgentsSessionThreadStatusIdleEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.thread_status_idle";
   /**
    * Unique identifier for this event.
@@ -401,9 +373,6 @@ export interface BetaManagedAgentsSessionThreadStatusIdleEvent {
    * Name of the agent the thread runs.
    */
   agentName: string;
-  /**
-   * Required object value serialized in the `stop_reason` wire field.
-   */
   stopReason: BetaManagedAgentsSessionThreadStatusIdleEventStopReason;
 }
 
@@ -469,9 +438,6 @@ export const checkBetaManagedAgentsSessionThreadStatusIdleEventStopReason: Respo
  * A session thread hit a transient error and is retrying automatically. Emitted on the thread's own stream and cross-posted to the primary stream for child threads.
  */
 export interface BetaManagedAgentsSessionThreadStatusRescheduledEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.thread_status_rescheduled";
   /**
    * Unique identifier for this event.
@@ -504,9 +470,6 @@ export const checkBetaManagedAgentsSessionThreadStatusRescheduledEvent: Response
  * A session thread has begun executing. Emitted on the thread's own stream and cross-posted to the primary stream for child threads.
  */
 export interface BetaManagedAgentsSessionThreadStatusRunningEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.thread_status_running";
   /**
    * Unique identifier for this event.
@@ -539,9 +502,6 @@ export const checkBetaManagedAgentsSessionThreadStatusRunningEvent: ResponseChec
  * A session thread has terminated and will accept no further input. Emitted on the thread's own stream and cross-posted to the primary stream for child threads.
  */
 export interface BetaManagedAgentsSessionThreadStatusTerminatedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.thread_status_terminated";
   /**
    * Unique identifier for this event.
@@ -621,9 +581,6 @@ export const checkBetaManagedAgentsSessionThreadUsage: ResponseCheck = (value, p
  * turn.
  */
 export interface BetaManagedAgentsSessionUpdatedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.updated";
   /**
    * Unique identifier for this event.
@@ -701,4 +658,35 @@ export interface BetaManagedAgentsSessionUsage {
 /** Checks a {@link BetaManagedAgentsSessionUsage} as the API sent it. */
 export const checkBetaManagedAgentsSessionUsage: ResponseCheck = (value, path) => {
   checkField(value, path, "list_cost", checkBetaMonetaryAmount);
+};
+
+/**
+ * Periodic snapshot of the session's cumulative usage and tracked list cost.
+ */
+export interface BetaManagedAgentsSessionUsageEvent {
+  type: "session.usage";
+  /**
+   * Unique identifier for this event.
+   */
+  id: string;
+  /**
+   * Timestamp when the snapshot was taken.
+   */
+  processedAt: BetaTimestamp;
+  /**
+   * The session's cumulative usage at the snapshot time.
+   */
+  usage: BetaManagedAgentsSessionUsageSnapshot;
+  /**
+   * The session's configured budget at the snapshot time, or null when the session has no budget.
+   */
+  budget?: BetaManagedAgentsBudget | null;
+}
+
+/** Checks a {@link BetaManagedAgentsSessionUsageEvent} as the API sent it. */
+export const checkBetaManagedAgentsSessionUsageEvent: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["type", "id", "processed_at", "usage"]);
+  checkEnum(value, path, "type", ["session.usage"]);
+  checkField(value, path, "usage", checkBetaManagedAgentsSessionUsageSnapshot);
+  checkField(value, path, "budget", checkBetaManagedAgentsBudget);
 };

@@ -51,7 +51,7 @@ export function createBetaOrganizationsInvites(
     async () => {
       validateEmail("email", email);
 
-      if (rbacGroupIds != null) {
+      if (rbacGroupIds !== undefined) {
         validateItems("rbac_group_ids", rbacGroupIds, { max: 100 });
       }
 
@@ -59,24 +59,7 @@ export function createBetaOrganizationsInvites(
         method: "POST",
         path: `/v1/organizations/invites?beta=true`,
         operationId: "createBetaOrganizationsInvites",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -87,17 +70,17 @@ export function createBetaOrganizationsInvites(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaInviteSchema),
+              checkResponse(response.data, checkBetaInviteSchema),
               "BetaInviteSchema",
             ) as BetaInviteSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -143,11 +126,11 @@ export function listBetaOrganizationsInvites(
 ): SdkPromise<SdkResource<BetaListResponse_InviteSchema_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
-      if (email != null) {
+      if (email !== undefined) {
         validateEmail("email", email);
       }
 
@@ -155,24 +138,7 @@ export function listBetaOrganizationsInvites(
         method: "GET",
         path: `/v1/organizations/invites?beta=true`,
         operationId: "listBetaOrganizationsInvites",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -186,17 +152,17 @@ export function listBetaOrganizationsInvites(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListResponse_InviteSchema_),
+              checkResponse(response.data, checkBetaListResponse_InviteSchema_),
               "BetaListResponse_InviteSchema_",
             ) as BetaListResponse_InviteSchema_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -227,39 +193,22 @@ export function retrieveBetaOrganizationsInvites(
         method: "GET",
         path: `/v1/organizations/invites/${encodePathSegment(inviteId, "invite_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsInvites",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaInviteSchema),
+              checkResponse(response.data, checkBetaInviteSchema),
               "BetaInviteSchema",
             ) as BetaInviteSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -288,32 +237,15 @@ export function deleteBetaOrganizationsInvites(
         method: "DELETE",
         path: `/v1/organizations/invites/${encodePathSegment(inviteId, "invite_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsInvites",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteInviteResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeleteInviteResponse)),
+        response.data,
       ),
   );
 }

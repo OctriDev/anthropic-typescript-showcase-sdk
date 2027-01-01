@@ -44,7 +44,7 @@ export const checkBetaThinkingCapability: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaThinkingConfigAdaptive` API schema.
+ * ThinkingConfigAdaptive
  */
 export interface BetaThinkingConfigAdaptive {
   /**
@@ -58,23 +58,23 @@ export interface BetaThinkingConfigAdaptive {
    */
   display?: BetaThinkingDisplayMode | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "adaptive";
 }
 
 /**
- * Typed representation of the `BetaThinkingConfigDisabled` API schema.
+ * ThinkingConfigDisabled
  */
 export interface BetaThinkingConfigDisabled {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "disabled";
 }
 
 /**
- * Typed representation of the `BetaThinkingConfigEnabled` API schema.
+ * ThinkingConfigEnabled
  */
 export interface BetaThinkingConfigEnabled {
   /**
@@ -97,7 +97,7 @@ export interface BetaThinkingConfigEnabled {
    */
   display?: BetaThinkingDisplayMode | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "enabled";
 }
@@ -119,7 +119,7 @@ export type BetaThinkingConfigParam =
 export type BetaThinkingDisplayMode = "summarized" | "omitted" | "updates" | (string & {});
 
 /**
- * Typed representation of the `BetaThinkingDroppedInputTransformation` API schema.
+ * ThinkingDroppedInputTransformation
  */
 export interface BetaThinkingDroppedInputTransformation {
   /**
@@ -164,15 +164,15 @@ export const checkBetaThinkingDroppedInputTransformation: ResponseCheck = (value
 export type BetaThinkingPrefixMismatchBehavior = "error" | "drop_block" | (string & {});
 
 /**
- * Typed representation of the `BetaThinkingTurns` API schema.
+ * ThinkingTurns
  */
 export interface BetaThinkingTurns {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking_turns";
   /**
-   * Required `integer` value serialized in the `value` wire field.
+   * Value
    */
   value: number;
 }

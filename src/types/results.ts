@@ -18,11 +18,11 @@ import { checkErrorResponse } from "./shared-error";
 import { checkMessage } from "./shared-message";
 
 /**
- * Typed representation of the `CanceledResult` API schema.
+ * CanceledResult
  */
 export interface CanceledResult {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "canceled";
   [key: string]: any;
@@ -34,15 +34,15 @@ export const checkCanceledResult: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ErroredResult` API schema.
+ * ErroredResult
  */
 export interface ErroredResult {
   /**
-   * Required object value serialized in the `error` wire field.
+   * ErrorResponse
    */
   error: ErrorResponse;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "errored";
   [key: string]: any;
@@ -55,11 +55,11 @@ export const checkErroredResult: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ExpiredResult` API schema.
+ * ExpiredResult
  */
 export interface ExpiredResult {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "expired";
   [key: string]: any;
@@ -126,15 +126,15 @@ export const checkMessageBatchIndividualResponseResult: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `SucceededResult` API schema.
+ * SucceededResult
  */
 export interface SucceededResult {
   /**
-   * Required object value serialized in the `message` wire field.
+   * Message
    */
   message: Message;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "succeeded";
   [key: string]: any;

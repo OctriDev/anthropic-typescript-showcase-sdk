@@ -6,8 +6,6 @@ import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaEnrollmentUrl` API schema.
- *
  * @example {
  *   "type": "enrollment_url",
  *   "url": "https://platform.claude.com/user-profiles/enrollment/M3J0bGJxZ2ppMnptbnB1",

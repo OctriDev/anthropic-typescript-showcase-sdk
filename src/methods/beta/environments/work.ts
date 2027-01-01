@@ -74,24 +74,7 @@ export function retrieveBetaEnvironmentsWorkStats(
         method: "GET",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/stats?beta=true`,
         operationId: "retrieveBetaEnvironmentsWorkStats",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -104,17 +87,17 @@ export function retrieveBetaEnvironmentsWorkStats(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWorkQueueStats),
+              checkResponse(response.data, checkBetaSelfHostedWorkQueueStats),
               "BetaSelfHostedWorkQueueStats",
             ) as BetaSelfHostedWorkQueueStats,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -169,24 +152,7 @@ export function pollBetaEnvironmentsWork(
         method: "GET",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/poll?beta=true`,
         operationId: "pollBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -208,12 +174,12 @@ export function pollBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkBetaSelfHostedWork),
+            checkResponse(response.data, checkBetaSelfHostedWork),
             "BetaSelfHostedWork",
           ) as BetaSelfHostedWork,
       ),
@@ -254,24 +220,7 @@ export function ackBetaEnvironmentsWork(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/${encodePathSegment(workId, "work_id")}/ack?beta=true`,
         operationId: "ackBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -280,17 +229,17 @@ export function ackBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWork),
+              checkResponse(response.data, checkBetaSelfHostedWork),
               "BetaSelfHostedWork",
             ) as BetaSelfHostedWork,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -344,24 +293,7 @@ export function heartbeatBetaEnvironmentsWork(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/${encodePathSegment(workId, "work_id")}/heartbeat?beta=true`,
         operationId: "heartbeatBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -379,17 +311,17 @@ export function heartbeatBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWorkHeartbeatResponse),
+              checkResponse(response.data, checkBetaSelfHostedWorkHeartbeatResponse),
               "BetaSelfHostedWorkHeartbeatResponse",
             ) as BetaSelfHostedWorkHeartbeatResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -443,24 +375,7 @@ export function stopBetaEnvironmentsWork(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/${encodePathSegment(workId, "work_id")}/stop?beta=true`,
         operationId: "stopBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -477,17 +392,17 @@ export function stopBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWork),
+              checkResponse(response.data, checkBetaSelfHostedWork),
               "BetaSelfHostedWork",
             ) as BetaSelfHostedWork,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -536,24 +451,7 @@ export function retrieveBetaEnvironmentsWork(
         method: "GET",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/${encodePathSegment(workId, "work_id")}?beta=true`,
         operationId: "retrieveBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -565,17 +463,17 @@ export function retrieveBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWork),
+              checkResponse(response.data, checkBetaSelfHostedWork),
               "BetaSelfHostedWork",
             ) as BetaSelfHostedWork,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -629,24 +527,7 @@ export function updateBetaEnvironmentsWork(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work/${encodePathSegment(workId, "work_id")}?beta=true`,
         operationId: "updateBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -662,17 +543,17 @@ export function updateBetaEnvironmentsWork(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWork),
+              checkResponse(response.data, checkBetaSelfHostedWork),
               "BetaSelfHostedWork",
             ) as BetaSelfHostedWork,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -694,7 +575,7 @@ function _listBetaEnvironmentsWork(
 ): SdkPromise<SdkResource<BetaSelfHostedWorkListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -702,24 +583,7 @@ function _listBetaEnvironmentsWork(
         method: "GET",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/work?beta=true`,
         operationId: "listBetaEnvironmentsWork",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -733,17 +597,17 @@ function _listBetaEnvironmentsWork(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSelfHostedWorkListResponse),
+              checkResponse(response.data, checkBetaSelfHostedWorkListResponse),
               "BetaSelfHostedWorkListResponse",
             ) as BetaSelfHostedWorkListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -780,8 +644,8 @@ export async function* listBetaEnvironmentsWork(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -800,10 +664,10 @@ export async function* listBetaEnvironmentsWorkPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

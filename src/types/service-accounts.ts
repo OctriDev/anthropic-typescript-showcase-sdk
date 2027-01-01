@@ -18,7 +18,7 @@ export interface BetaServiceAccountUpdateParams {
 }
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberUpdateParams` API schema.
+ * ServiceAccountWorkspaceMemberUpdateParams
  */
 export interface BetaServiceAccountWorkspaceMemberUpdateParams {
   /**

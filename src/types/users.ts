@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeleteUserResponse` API schema.
+ * DeleteUserResponse
  */
 export interface BetaDeleteUserResponse {
   /**
@@ -26,7 +26,7 @@ export const checkBetaDeleteUserResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaUpdateUserParams` API schema.
+ * UpdateUserParams
  */
 export interface BetaUpdateUserParams {
   /**

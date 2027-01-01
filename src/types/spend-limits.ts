@@ -4,15 +4,15 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeleteSpendLimitResponse` API schema.
+ * DeleteSpendLimitResponse
  */
 export interface BetaDeleteSpendLimitResponse {
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "spend_limit_deleted";
   [key: string]: any;

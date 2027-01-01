@@ -38,10 +38,10 @@ export type CreateCompletionsParams = CompletionRequest & {
  *   response generation you will need to format your prompt using alternating
  *   `\n\nHuman:` and `\n\nAssistant:` conversational turns. For example: ```
  *   "\n\nHuman: {userQuestion}\n\nAssistant:" ``` See [prompt
- *   validation](https://platform.claude.com/docs/en/build-with-claude/working-with
- *   -messages) and our guide to [prompt
- *   design](https://platform.claude.com/docs/en/build-with-claude/prompt-engineeri
- *   ng/overview) for more details.
+ *   validation](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+ *   and our guide to [prompt
+ *   design](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)
+ *   for more details.
  * @param maxTokensToSample - The maximum number of tokens to generate before
  *   stopping. Note that our models may stop _before_ reaching this maximum. This
  *   parameter only specifies the absolute maximum number of tokens to generate.
@@ -69,8 +69,8 @@ export type CreateCompletionsParams = CompletionRequest & {
  * @param topK - Only sample from the top K options for each subsequent token.
  *   Used to remove "long tail" low probability responses. [Learn more technical
  *   details
- *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bce
- *   b97277). Recommended for advanced use cases only.
+ *   here](https://towardsdatascience.com/how-to-sample-from-language-models-682bceb97277).
+ *   Recommended for advanced use cases only.
  * @param metadata - An object describing metadata about the request.
  * @param stream - Whether to incrementally stream the response using server-sent
  *   events. See
@@ -100,15 +100,15 @@ export function createCompletions(
 
       validateRange("max_tokens_to_sample", maxTokensToSample, { min: 1 });
 
-      if (temperature != null) {
+      if (temperature !== undefined) {
         validateRange("temperature", temperature, { min: 0, max: 1 });
       }
 
-      if (topP != null) {
+      if (topP !== undefined) {
         validateRange("top_p", topP, { min: 0, max: 1 });
       }
 
-      if (topK != null) {
+      if (topK !== undefined) {
         validateRange("top_k", topK, { min: 0 });
       }
 
@@ -116,24 +116,7 @@ export function createCompletions(
         method: "POST",
         path: `/v1/complete`,
         operationId: "createCompletions",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -157,17 +140,17 @@ export function createCompletions(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkCompletionResponse),
+              checkResponse(response.data, checkCompletionResponse),
               "CompletionResponse",
             ) as CompletionResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

@@ -30,7 +30,7 @@ import { checkRequestCounts } from "./shared-request";
 import { checkUsage } from "./shared";
 
 /**
- * Typed representation of the `Message` API schema.
+ * Message
  */
 export interface Message {
   /**
@@ -148,7 +148,7 @@ export const checkMessage: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageBatch` API schema.
+ * MessageBatch
  */
 export interface MessageBatch {
   /**

@@ -2,11 +2,11 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaDenySpendLimitIncreaseRequestParams` API schema.
+ * DenySpendLimitIncreaseRequestParams
  */
 export interface BetaDenySpendLimitIncreaseRequestParams {
   /**
-   * Optional `boolean` value serialized in the `suppress_notification` wire field.
+   * Suppress Notification
    */
   suppressNotification?: boolean;
 }

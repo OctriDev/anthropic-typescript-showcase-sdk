@@ -8,7 +8,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaRbacGroup } from "./shared-beta-rbac";
 
 /**
- * Typed representation of the `BetaCreateRbacGroupParams` API schema.
+ * CreateRbacGroupParams
  */
 export interface BetaCreateRbacGroupParams {
   /**
@@ -18,11 +18,11 @@ export interface BetaCreateRbacGroupParams {
 }
 
 /**
- * Typed representation of the `BetaRbacGroupList` API schema.
+ * RbacGroupList
  */
 export interface BetaRbacGroupList {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaRbacGroup[];
   /**

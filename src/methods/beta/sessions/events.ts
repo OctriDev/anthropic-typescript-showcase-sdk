@@ -69,19 +69,19 @@ function _listBetaSessionsEvents(
 ): SdkPromise<SdkResource<BetaManagedAgentsListSessionEvents>> {
   return sdkPromise(
     async () => {
-      if (createdAtGte != null) {
+      if (createdAtGte !== undefined) {
         validateDateTime("created_at[gte]", createdAtGte);
       }
 
-      if (createdAtGt != null) {
+      if (createdAtGt !== undefined) {
         validateDateTime("created_at[gt]", createdAtGt);
       }
 
-      if (createdAtLte != null) {
+      if (createdAtLte !== undefined) {
         validateDateTime("created_at[lte]", createdAtLte);
       }
 
-      if (createdAtLt != null) {
+      if (createdAtLt !== undefined) {
         validateDateTime("created_at[lt]", createdAtLt);
       }
 
@@ -89,23 +89,7 @@ function _listBetaSessionsEvents(
         method: "GET",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/events?beta=true`,
         operationId: "listBetaSessionsEvents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -128,17 +112,17 @@ function _listBetaSessionsEvents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListSessionEvents),
+              checkResponse(response.data, checkBetaManagedAgentsListSessionEvents),
               "BetaManagedAgentsListSessionEvents",
             ) as BetaManagedAgentsListSessionEvents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -185,8 +169,8 @@ export async function* listBetaSessionsEvents(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -205,10 +189,10 @@ export async function* listBetaSessionsEventsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -245,23 +229,7 @@ export function createBetaSessionsEvents(
         method: "POST",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/events?beta=true`,
         operationId: "createBetaSessionsEvents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -276,17 +244,17 @@ export function createBetaSessionsEvents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsSendSessionEvents),
+              checkResponse(response.data, checkBetaManagedAgentsSendSessionEvents),
               "BetaManagedAgentsSendSessionEvents",
             ) as BetaManagedAgentsSendSessionEvents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -334,23 +302,7 @@ export function streamBetaSessionsEvents(
         method: "GET",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/events/stream?beta=true`,
         operationId: "streamBetaSessionsEvents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -365,12 +317,12 @@ export function streamBetaSessionsEvents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkBetaManagedAgentsStreamSessionEvents),
+            checkResponse(response.data, checkBetaManagedAgentsStreamSessionEvents),
             "BetaManagedAgentsStreamSessionEvents",
           ) as BetaManagedAgentsStreamSessionEvents,
       ),

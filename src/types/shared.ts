@@ -27,15 +27,15 @@ export type AllowedCaller =
 export type AnthropicBeta = string;
 
 /**
- * Typed representation of the `APIError` API schema.
+ * APIError
  */
 export interface APIError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "api_error";
   [key: string]: any;
@@ -47,15 +47,15 @@ export const checkAPIError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `AuthenticationError` API schema.
+ * AuthenticationError
  */
 export interface AuthenticationError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "authentication_error";
   [key: string]: any;
@@ -67,15 +67,15 @@ export const checkAuthenticationError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BillingError` API schema.
+ * BillingError
  */
 export interface BillingError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "billing_error";
   [key: string]: any;
@@ -91,7 +91,7 @@ export const checkBillingError: ResponseCheck = (value, path) => {
  */
 export interface DirectCaller {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "direct";
 }
@@ -104,15 +104,15 @@ export const checkDirectCaller: ResponseCheck = (value, path) => {
 export type EffortLevel = "low" | "medium" | "high" | "xhigh" | "max" | (string & {});
 
 /**
- * Typed representation of the `GatewayTimeoutError` API schema.
+ * GatewayTimeoutError
  */
 export interface GatewayTimeoutError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "timeout_error";
   [key: string]: any;
@@ -124,15 +124,15 @@ export const checkGatewayTimeoutError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `InvalidRequestError` API schema.
+ * InvalidRequestError
  */
 export interface InvalidRequestError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "invalid_request_error";
   [key: string]: any;
@@ -144,11 +144,11 @@ export const checkInvalidRequestError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MemoryTool_20250818` API schema.
+ * MemoryTool_20250818
  */
 export interface MemoryTool_20250818 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -160,7 +160,7 @@ export interface MemoryTool_20250818 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
   /**
@@ -174,13 +174,13 @@ export interface MemoryTool_20250818 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "memory_20250818";
 }
 
 /**
- * Typed representation of the `Metadata` API schema.
+ * Metadata
  */
 export interface Metadata {
   /**
@@ -214,15 +214,15 @@ export type Model =
   | "claude-sonnet-4-5-20250929";
 
 /**
- * Typed representation of the `NotFoundError` API schema.
+ * NotFoundError
  */
 export interface NotFoundError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "not_found_error";
   [key: string]: any;
@@ -234,15 +234,15 @@ export const checkNotFoundError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `OverloadedError` API schema.
+ * OverloadedError
  */
 export interface OverloadedError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "overloaded_error";
   [key: string]: any;
@@ -254,15 +254,15 @@ export const checkOverloadedError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `PermissionError` API schema.
+ * PermissionError
  */
 export interface PermissionError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "permission_error";
   [key: string]: any;
@@ -274,19 +274,19 @@ export const checkPermissionError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `PlainTextSource` API schema.
+ * PlainTextSource
  */
 export interface PlainTextSource {
   /**
-   * Required `string` value serialized in the `data` wire field.
+   * Data
    */
   data: string;
   /**
-   * Required `string` value serialized in the `media_type` wire field.
+   * Media Type
    */
   mediaType: "text/plain";
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text";
 }
@@ -297,15 +297,15 @@ export const checkPlainTextSource: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `RateLimitError` API schema.
+ * RateLimitError
  */
 export interface RateLimitError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "rate_limit_error";
   [key: string]: any;
@@ -345,35 +345,35 @@ export type StopReason =
   | (string & {});
 
 /**
- * Typed representation of the `URLImageSource` API schema.
+ * URLImageSource
  */
 export interface URLImageSource {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "url";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `URLPDFSource` API schema.
+ * URLPDFSource
  */
 export interface URLPDFSource {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "url";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `Usage` API schema.
+ * Usage
  */
 export interface Usage {
   /**
@@ -438,7 +438,7 @@ export const checkUsage: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `UserLocation` API schema.
+ * UserLocation
  */
 export interface UserLocation {
   /**
@@ -458,7 +458,7 @@ export interface UserLocation {
    */
   timezone?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "approximate";
 }

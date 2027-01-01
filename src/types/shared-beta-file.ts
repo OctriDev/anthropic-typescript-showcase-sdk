@@ -4,35 +4,35 @@
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaFileDocumentSource` API schema.
+ * FileDocumentSource
  */
 export interface BetaFileDocumentSource {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "file";
 }
 
 /**
- * Typed representation of the `BetaFileImageSource` API schema.
+ * FileImageSource
  */
 export interface BetaFileImageSource {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "file";
 }
 
 /**
- * Typed representation of the `BetaFileMetadataSchema` API schema.
+ * FileMetadataSchema
  */
 export interface BetaFileMetadataSchema {
   /**
@@ -87,7 +87,7 @@ export const checkBetaFileMetadataSchema: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaFileScope` API schema.
+ * FileScope
  */
 export interface BetaFileScope {
   /**

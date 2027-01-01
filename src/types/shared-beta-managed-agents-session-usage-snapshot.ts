@@ -4,16 +4,24 @@
 import type {
   BetaManagedAgentsAnthropicSkill,
   BetaManagedAgentsAnthropicSkillParams,
-  BetaManagedAgentsBudget,
   BetaManagedAgentsCacheCreationUsage,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import type {
   BetaManagedAgentsCustomSkill,
   BetaManagedAgentsCustomSkillParams,
-} from "./shared-beta-managed-agents-credential";
+  BetaManagedAgentsDocumentBlock,
+} from "./shared-beta-managed-agents-cron-schedule";
 
-import type { BetaManagedAgentsServerToolUsage } from "./shared-beta-managed-agents-retry-status-exhausted";
+import type { BetaManagedAgentsImageBlock } from "./shared-beta-managed-agents-effort-high";
+
+import type { BetaManagedAgentsManualTriggerContext } from "./shared-beta-managed-agents-image-source";
+
+import type {
+  BetaManagedAgentsScheduleTriggerContext,
+  BetaManagedAgentsSearchResultBlock,
+  BetaManagedAgentsServerToolUsage,
+} from "./shared-beta-managed-agents-repository-checkout";
 
 import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 
@@ -30,48 +38,23 @@ import {
   requireFields,
 } from "../response-checks";
 
-import {
-  checkBetaManagedAgentsAnthropicSkill,
-  checkBetaManagedAgentsBudget,
-} from "./shared-beta-managed-agents-agent-tool";
+import { checkBetaManagedAgentsAnthropicSkill } from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import { checkBetaManagedAgentsCustomSkill } from "./shared-beta-managed-agents-credential";
+import {
+  checkBetaManagedAgentsCustomSkill,
+  checkBetaManagedAgentsDocumentBlock,
+} from "./shared-beta-managed-agents-cron-schedule";
+
+import { checkBetaManagedAgentsImageBlock } from "./shared-beta-managed-agents-effort-high";
+
+import { checkBetaManagedAgentsManualTriggerContext } from "./shared-beta-managed-agents-image-source";
+
+import {
+  checkBetaManagedAgentsScheduleTriggerContext,
+  checkBetaManagedAgentsSearchResultBlock,
+} from "./shared-beta-managed-agents-repository-checkout";
 
 import { checkBetaMonetaryAmount } from "./shared-beta-shared";
-
-/**
- * Periodic snapshot of the session's cumulative usage and tracked list cost.
- */
-export interface BetaManagedAgentsSessionUsageEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
-  type: "session.usage";
-  /**
-   * Unique identifier for this event.
-   */
-  id: string;
-  /**
-   * Timestamp when the snapshot was taken.
-   */
-  processedAt: BetaTimestamp;
-  /**
-   * The session's cumulative usage at the snapshot time.
-   */
-  usage: BetaManagedAgentsSessionUsageSnapshot;
-  /**
-   * The session's configured budget at the snapshot time, or null when the session has no budget.
-   */
-  budget?: BetaManagedAgentsBudget | null;
-}
-
-/** Checks a {@link BetaManagedAgentsSessionUsageEvent} as the API sent it. */
-export const checkBetaManagedAgentsSessionUsageEvent: ResponseCheck = (value, path) => {
-  requireFields(value, path, ["type", "id", "processed_at", "usage"]);
-  checkEnum(value, path, "type", ["session.usage"]);
-  checkField(value, path, "usage", checkBetaManagedAgentsSessionUsageSnapshot);
-  checkField(value, path, "budget", checkBetaManagedAgentsBudget);
-};
 
 /**
  * Point-in-time snapshot of a session's cumulative usage.
@@ -147,9 +130,6 @@ export const checkBetaManagedAgentsSkill: ResponseCheck = (value, path) => {
  * A skill referenced by the deployment's agent no longer exists.
  */
 export interface BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "skill_not_found_error";
 }
 
@@ -166,9 +146,6 @@ export const checkBetaManagedAgentsSkillNotFoundDeploymentPausedReasonError: Res
  * A skill referenced by the deployment's agent no longer exists.
  */
 export interface BetaManagedAgentsSkillNotFoundRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "skill_not_found_error";
   /**
    * Human-readable error description.
@@ -199,9 +176,6 @@ export type BetaManagedAgentsSkillParams =
  * Emitted when a model request completes.
  */
 export interface BetaManagedAgentsSpanModelRequestEndEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "span.model_request_end";
   /**
    * Unique identifier for this event.
@@ -243,9 +217,6 @@ export const checkBetaManagedAgentsSpanModelRequestEndEvent: ResponseCheck = (va
  * Emitted when a model request is initiated by the agent.
  */
 export interface BetaManagedAgentsSpanModelRequestStartEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "span.model_request_start";
   /**
    * Unique identifier for this event.
@@ -323,9 +294,6 @@ export const checkBetaManagedAgentsSpanModelUsage: ResponseCheck = (value, path)
  * }
  */
 export interface BetaManagedAgentsSpanOutcomeEvaluationEndEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "span.outcome_evaluation_end";
   /**
    * Unique identifier for this event.
@@ -396,9 +364,6 @@ export const checkBetaManagedAgentsSpanOutcomeEvaluationEndEvent: ResponseCheck 
  * }
  */
 export interface BetaManagedAgentsSpanOutcomeEvaluationOngoingEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "span.outcome_evaluation_ongoing";
   /**
    * Unique identifier for this event.
@@ -439,9 +404,6 @@ export const checkBetaManagedAgentsSpanOutcomeEvaluationOngoingEvent: ResponseCh
  * }
  */
 export interface BetaManagedAgentsSpanOutcomeEvaluationStartEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "span.outcome_evaluation_start";
   /**
    * Unique identifier for this event.
@@ -478,9 +440,6 @@ export type BetaManagedAgentsSpeed = "standard" | "fast" | (string & {});
  * @example {"type":"static_bearer","mcp_server_url":"https://example-server.modelcontextprotocol.io/sse"}
  */
 export interface BetaManagedAgentsStaticBearerAuthResponse {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "static_bearer";
   /**
    * URL of the MCP server this credential authenticates against.
@@ -494,9 +453,6 @@ export const checkBetaManagedAgentsStaticBearerAuthResponse: ResponseCheck = (va
   checkEnum(value, path, "type", ["static_bearer"]);
 };
 
-/**
- * Typed representation of the `BetaManagedAgentsStruct` API schema.
- */
 export type BetaManagedAgentsStruct = Record<string, unknown>;
 
 /**
@@ -522,9 +478,6 @@ export const checkBetaManagedAgentsSystemContentBlock: ResponseCheck = (value, p
  * A mid-conversation system message event. Carries system-role content that is appended to the session as a `role: "system"` turn.
  */
 export interface BetaManagedAgentsSystemMessageEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "system.message";
   /**
    * Unique identifier for this event.
@@ -555,9 +508,6 @@ export const checkBetaManagedAgentsSystemMessageEvent: ResponseCheck = (value, p
  * accept mid-conversation system messages.
  */
 export interface BetaManagedAgentsSystemMessageEventParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "system.message";
   /**
    * System content blocks to append. Text-only.
@@ -571,9 +521,6 @@ export interface BetaManagedAgentsSystemMessageEventParams {
  * @example {"type":"text","text":"Where is my order #1234?"}
  */
 export interface BetaManagedAgentsTextBlock {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "text";
   /**
    * The text content.
@@ -591,9 +538,6 @@ export const checkBetaManagedAgentsTextBlock: ResponseCheck = (value, path) => {
  * Rubric content provided inline as text.
  */
 export interface BetaManagedAgentsTextRubric {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "text";
   /**
    * Rubric content. Plain text or markdown — the grader treats it as freeform text.
@@ -613,9 +557,6 @@ export const checkBetaManagedAgentsTextRubric: ResponseCheck = (value, path) => 
  * @example {"type":"text","content":"Must cover all five sections; cite sources inline."}
  */
 export interface BetaManagedAgentsTextRubricParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "text";
   /**
    * Rubric content. Plain text or markdown — the grader treats it as freeform text. Maximum 262144 characters.
@@ -627,9 +568,6 @@ export interface BetaManagedAgentsTextRubricParams {
  * Token endpoint uses HTTP Basic authentication with client credentials.
  */
 export interface BetaManagedAgentsTokenEndpointAuthBasicResponse {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "client_secret_basic";
 }
 
@@ -646,9 +584,6 @@ export const checkBetaManagedAgentsTokenEndpointAuthBasicResponse: ResponseCheck
  * Token endpoint requires no client authentication.
  */
 export interface BetaManagedAgentsTokenEndpointAuthNoneResponse {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "none";
 }
 
@@ -656,4 +591,87 @@ export interface BetaManagedAgentsTokenEndpointAuthNoneResponse {
 export const checkBetaManagedAgentsTokenEndpointAuthNoneResponse: ResponseCheck = (value, path) => {
   requireFields(value, path, ["type"]);
   checkEnum(value, path, "type", ["none"]);
+};
+
+/**
+ * Token endpoint uses POST body authentication with client credentials.
+ */
+export interface BetaManagedAgentsTokenEndpointAuthPostResponse {
+  type: "client_secret_post";
+}
+
+/** Checks a {@link BetaManagedAgentsTokenEndpointAuthPostResponse} as the API sent it. */
+export const checkBetaManagedAgentsTokenEndpointAuthPostResponse: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["type"]);
+  checkEnum(value, path, "type", ["client_secret_post"]);
+};
+
+/**
+ * A `BetaManagedAgentsToolResultContentBlock` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsToolResultContentBlock {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsToolResultContentBlock =
+  | BetaManagedAgentsTextBlock
+  | BetaManagedAgentsImageBlock
+  | BetaManagedAgentsDocumentBlock
+  | BetaManagedAgentsSearchResultBlock
+  | UnknownBetaManagedAgentsToolResultContentBlock;
+
+/** Checks a {@link BetaManagedAgentsToolResultContentBlock} as the API sent it. */
+export const checkBetaManagedAgentsToolResultContentBlock: ResponseCheck = (value, path) => {
+  if (!hasUnknownTag(value, "type", ["text", "image", "document", "search_result"])) {
+    if (typeof value === "object") {
+      checkFirstFit(value, path, [
+        checkBetaManagedAgentsTextBlock,
+        checkBetaManagedAgentsImageBlock,
+        checkBetaManagedAgentsDocumentBlock,
+        checkBetaManagedAgentsSearchResultBlock,
+      ]);
+    }
+  }
+};
+
+/**
+ * A `BetaManagedAgentsTriggerContext` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsTriggerContext {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsTriggerContext =
+  | BetaManagedAgentsScheduleTriggerContext
+  | BetaManagedAgentsManualTriggerContext
+  | UnknownBetaManagedAgentsTriggerContext;
+
+/** Checks a {@link BetaManagedAgentsTriggerContext} as the API sent it. */
+export const checkBetaManagedAgentsTriggerContext: ResponseCheck = (value, path) => {
+  if (!hasUnknownTag(value, "type", ["schedule", "manual"])) {
+    if (typeof value === "object") {
+      checkFirstFit(value, path, [
+        checkBetaManagedAgentsScheduleTriggerContext,
+        checkBetaManagedAgentsManualTriggerContext,
+      ]);
+    }
+  }
+};
+
+/**
+ * An unrecognized error auto-paused the deployment. A fallback variant; matches a run whose `error.type` is `unknown_error`.
+ */
+export interface BetaManagedAgentsUnknownDeploymentPausedReasonError {
+  type: "unknown_error";
+}
+
+/** Checks a {@link BetaManagedAgentsUnknownDeploymentPausedReasonError} as the API sent it. */
+export const checkBetaManagedAgentsUnknownDeploymentPausedReasonError: ResponseCheck = (
+  value,
+  path,
+) => {
+  requireFields(value, path, ["type"]);
+  checkEnum(value, path, "type", ["unknown_error"]);
 };

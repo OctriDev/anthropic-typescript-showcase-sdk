@@ -37,11 +37,11 @@ export interface BetaRequestToolAdditionBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `tool` wire field.
+   * Tool
    */
   tool: BetaRequestToolAdditionBlockTool;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_addition";
 }
@@ -69,11 +69,11 @@ export interface BetaRequestToolReferenceBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required `string` value serialized in the `tool_name` wire field.
+   * Tool Name
    */
   toolName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_reference";
 }
@@ -91,11 +91,11 @@ export interface BetaRequestToolRemovalBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `tool` wire field.
+   * Tool
    */
   tool: BetaRequestToolRemovalBlockTool;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_removal";
 }
@@ -115,7 +115,7 @@ export type BetaRequestToolRemovalBlockTool =
   | UnknownBetaRequestToolRemovalBlockTool;
 
 /**
- * Typed representation of the `BetaRequestToolResultBlock` API schema.
+ * RequestToolResultBlock
  */
 export interface BetaRequestToolResultBlock {
   /**
@@ -123,15 +123,15 @@ export interface BetaRequestToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `content` wire field.
+   * Content
    */
   content?: string | BetaRequestToolResultBlockContentItem[];
   /**
-   * Optional `boolean` value serialized in the `is_error` wire field.
+   * Is Error
    */
   isError?: boolean;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
@@ -139,7 +139,7 @@ export interface BetaRequestToolResultBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_result";
 }
@@ -162,7 +162,7 @@ export type BetaRequestToolResultBlockContentItem =
   | UnknownBetaRequestToolResultBlockContentItem;
 
 /**
- * Typed representation of the `BetaRequestToolSearchToolResultBlock` API schema.
+ * RequestToolSearchToolResultBlock
  */
 export interface BetaRequestToolSearchToolResultBlock {
   /**
@@ -170,15 +170,15 @@ export interface BetaRequestToolSearchToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestToolSearchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result";
 }
@@ -197,39 +197,39 @@ export type BetaRequestToolSearchToolResultBlockContent =
   | UnknownBetaRequestToolSearchToolResultBlockContent;
 
 /**
- * Typed representation of the `BetaRequestToolSearchToolResultError` API schema.
+ * RequestToolSearchToolResultError
  */
 export interface BetaRequestToolSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * ToolSearchToolResultErrorCode
    */
   errorCode: BetaToolSearchToolResultErrorCode;
   /**
-   * Optional `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result_error";
 }
 
 /**
- * Typed representation of the `BetaRequestToolSearchToolSearchResultBlock` API schema.
+ * RequestToolSearchToolSearchResultBlock
  */
 export interface BetaRequestToolSearchToolSearchResultBlock {
   /**
-   * Required array value serialized in the `tool_references` wire field.
+   * Tool References
    */
   toolReferences: BetaRequestToolReferenceBlock[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_search_result";
 }
 
 /**
- * Typed representation of the `BetaRequestToolUseBlock` API schema.
+ * RequestToolUseBlock
  */
 export interface BetaRequestToolUseBlock {
   /**
@@ -237,19 +237,19 @@ export interface BetaRequestToolUseBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaRequestToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
@@ -257,7 +257,7 @@ export interface BetaRequestToolUseBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_use";
 }

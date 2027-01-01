@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `ThinkingConfigAdaptive` API schema.
+ * ThinkingConfigAdaptive
  */
 export interface ThinkingConfigAdaptive {
   /**
@@ -12,23 +12,23 @@ export interface ThinkingConfigAdaptive {
    */
   display?: ThinkingDisplayMode | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "adaptive";
 }
 
 /**
- * Typed representation of the `ThinkingConfigDisabled` API schema.
+ * ThinkingConfigDisabled
  */
 export interface ThinkingConfigDisabled {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "disabled";
 }
 
 /**
- * Typed representation of the `ThinkingConfigEnabled` API schema.
+ * ThinkingConfigEnabled
  */
 export interface ThinkingConfigEnabled {
   /**
@@ -47,7 +47,7 @@ export interface ThinkingConfigEnabled {
    */
   display?: ThinkingDisplayMode | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "enabled";
 }

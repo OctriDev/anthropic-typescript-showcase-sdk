@@ -14,7 +14,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaUser` API schema.
+ * User
  */
 export interface BetaUser {
   /**
@@ -87,7 +87,7 @@ export const checkBetaUserActorSchema: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaUserLocation` API schema.
+ * UserLocation
  */
 export interface BetaUserLocation {
   /**
@@ -107,14 +107,12 @@ export interface BetaUserLocation {
    */
   timezone?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "approximate";
 }
 
 /**
- * Typed representation of the `BetaUserProfile` API schema.
- *
  * @example {
  *   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
  *   "type": "user_profile",
@@ -197,8 +195,6 @@ export const checkBetaUserProfile: ResponseCheck = (value, path) => {
 export type BetaUserProfileAccessType = "application" | "passthrough" | (string & {});
 
 /**
- * Typed representation of the `BetaUserProfileTrustGrant` API schema.
- *
  * @example {"status":"active"}
  */
 export interface BetaUserProfileTrustGrant {

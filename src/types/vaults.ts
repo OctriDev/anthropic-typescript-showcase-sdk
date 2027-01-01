@@ -9,9 +9,6 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  * @example {"type":"vault_deleted","id":"vlt_011CZkZDLs7fYzm1hXNPeRjv"}
  */
 export interface BetaManagedAgentsDeletedVault {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "vault_deleted" | (string & {});
   /**
    * Unique identifier of the deleted vault.
@@ -25,8 +22,6 @@ export const checkBetaManagedAgentsDeletedVault: ResponseCheck = (value, path) =
 };
 
 /**
- * Typed representation of the `BetaManagedAgentsUpdateVaultRequestBody` API schema.
- *
  * @example {"display_name":"Example vault","metadata":{"environment":"production"}}
  */
 export interface BetaManagedAgentsUpdateVaultRequestBody {

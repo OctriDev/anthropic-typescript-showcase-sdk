@@ -6,8 +6,6 @@ import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 import type { BetaUserProfileAccessType } from "./shared-beta-user";
 
 /**
- * Typed representation of the `BetaUpdateUserProfileRequestBody` API schema.
- *
  * @example {"external_id":"user_12345"}
  */
 export interface BetaUpdateUserProfileRequestBody {

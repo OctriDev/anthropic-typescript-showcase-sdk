@@ -21,7 +21,7 @@ import {
 import { checkBetaAnalyticsUserActor } from "./shared-beta-analytics";
 
 /**
- * Typed representation of the `BetaAnalyticsCostUsersItem` API schema.
+ * AnalyticsCostUsersItem
  */
 export interface BetaAnalyticsCostUsersItem {
   /**
@@ -137,7 +137,7 @@ export const checkBetaAnalyticsCostUsersItem: ResponseCheck = (value, path) => {
 export type BetaAnalyticsCostUsersOrderBy = "amount" | "list_amount" | (string & {});
 
 /**
- * Typed representation of the `BetaAnalyticsCostUsersResponse` API schema.
+ * AnalyticsCostUsersResponse
  */
 export interface BetaAnalyticsCostUsersResponse {
   /**

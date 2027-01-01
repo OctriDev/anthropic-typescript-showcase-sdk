@@ -47,7 +47,7 @@ import { checkBetaOutputTokensDetails } from "./shared-beta-output";
 import { checkBetaServerToolUsage } from "./shared-beta-server";
 
 /**
- * Typed representation of the `BetaUsage` API schema.
+ * Usage
  */
 export interface BetaUsage {
   /**

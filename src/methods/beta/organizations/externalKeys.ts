@@ -54,24 +54,7 @@ export function createBetaOrganizationsExternalKeys(
         method: "POST",
         path: `/v1/organizations/external_keys?beta=true`,
         operationId: "createBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -81,17 +64,17 @@ export function createBetaOrganizationsExternalKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaExternalKey),
+              checkResponse(response.data, checkBetaExternalKey),
               "BetaExternalKey",
             ) as BetaExternalKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -110,7 +93,7 @@ function _listBetaOrganizationsExternalKeys(
 ): SdkPromise<SdkResource<BetaExternalKeyListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -118,24 +101,7 @@ function _listBetaOrganizationsExternalKeys(
         method: "GET",
         path: `/v1/organizations/external_keys?beta=true`,
         operationId: "listBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -145,17 +111,17 @@ function _listBetaOrganizationsExternalKeys(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaExternalKeyListResponse),
+              checkResponse(response.data, checkBetaExternalKeyListResponse),
               "BetaExternalKeyListResponse",
             ) as BetaExternalKeyListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -182,8 +148,8 @@ export async function* listBetaOrganizationsExternalKeys(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -202,10 +168,10 @@ export async function* listBetaOrganizationsExternalKeysPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -234,40 +200,23 @@ export function retrieveBetaOrganizationsExternalKeys(
         method: "GET",
         path: `/v1/organizations/external_keys/${encodePathSegment(externalKeyId, "external_key_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaExternalKey),
+              checkResponse(response.data, checkBetaExternalKey),
               "BetaExternalKey",
             ) as BetaExternalKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -301,24 +250,7 @@ export function updateBetaOrganizationsExternalKeys(
         method: "POST",
         path: `/v1/organizations/external_keys/${encodePathSegment(externalKeyId, "external_key_id")}?beta=true`,
         operationId: "updateBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -329,17 +261,17 @@ export function updateBetaOrganizationsExternalKeys(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaExternalKey),
+              checkResponse(response.data, checkBetaExternalKey),
               "BetaExternalKey",
             ) as BetaExternalKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -368,33 +300,16 @@ export function deleteBetaOrganizationsExternalKeys(
         method: "DELETE",
         path: `/v1/organizations/external_keys/${encodePathSegment(externalKeyId, "external_key_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteExternalKeyResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeleteExternalKeyResponse)),
+        response.data,
       ),
   );
 }
@@ -426,33 +341,18 @@ export function validateBetaOrganizationsExternalKeys(
         method: "POST",
         path: `/v1/organizations/external_keys/${encodePathSegment(externalKeyId, "external_key_id")}/validate?beta=true`,
         operationId: "validateBetaOrganizationsExternalKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaValidateExternalKeyResponse)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBetaValidateExternalKeyResponse),
+        ),
+        response.data,
       ),
   );
 }

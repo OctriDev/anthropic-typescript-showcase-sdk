@@ -46,7 +46,7 @@ export interface BetaExternalKey {
    */
   attachment: BetaExternalKeyAttachment;
   /**
-   * Required `date-time`-formatted value serialized in the `created_at` wire field.
+   * Created At
    */
   createdAt: string;
   /**
@@ -66,11 +66,11 @@ export interface BetaExternalKey {
    */
   providerConfig: BetaExternalKeyProviderConfig;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "external_key";
   /**
-   * Required `date-time`-formatted value serialized in the `updated_at` wire field.
+   * Updated At
    */
   updatedAt: string;
   [key: string]: any;

@@ -122,15 +122,15 @@ export const checkContentBlock: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ContentBlockSource` API schema.
+ * ContentBlockSource
  */
 export interface ContentBlockSource {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: string | ContentBlockSourceContentItem[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content";
 }

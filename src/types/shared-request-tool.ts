@@ -28,17 +28,17 @@ export interface RequestToolReferenceBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required `string` value serialized in the `tool_name` wire field.
+   * Tool Name
    */
   toolName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_reference";
 }
 
 /**
- * Typed representation of the `RequestToolResultBlock` API schema.
+ * RequestToolResultBlock
  */
 export interface RequestToolResultBlock {
   /**
@@ -46,15 +46,15 @@ export interface RequestToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `content` wire field.
+   * Content
    */
   content?: string | RequestToolResultBlockContentItem[];
   /**
-   * Optional `boolean` value serialized in the `is_error` wire field.
+   * Is Error
    */
   isError?: boolean;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
@@ -62,7 +62,7 @@ export interface RequestToolResultBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_result";
 }
@@ -85,7 +85,7 @@ export type RequestToolResultBlockContentItem =
   | UnknownRequestToolResultBlockContentItem;
 
 /**
- * Typed representation of the `RequestToolSearchToolResultBlock` API schema.
+ * RequestToolSearchToolResultBlock
  */
 export interface RequestToolSearchToolResultBlock {
   /**
@@ -93,15 +93,15 @@ export interface RequestToolSearchToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestToolSearchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result";
 }
@@ -120,39 +120,39 @@ export type RequestToolSearchToolResultBlockContent =
   | UnknownRequestToolSearchToolResultBlockContent;
 
 /**
- * Typed representation of the `RequestToolSearchToolResultError` API schema.
+ * RequestToolSearchToolResultError
  */
 export interface RequestToolSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * ToolSearchToolResultErrorCode
    */
   errorCode: ToolSearchToolResultErrorCode;
   /**
-   * Optional `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result_error";
 }
 
 /**
- * Typed representation of the `RequestToolSearchToolSearchResultBlock` API schema.
+ * RequestToolSearchToolSearchResultBlock
  */
 export interface RequestToolSearchToolSearchResultBlock {
   /**
-   * Required array value serialized in the `tool_references` wire field.
+   * Tool References
    */
   toolReferences: RequestToolReferenceBlock[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_search_result";
 }
 
 /**
- * Typed representation of the `RequestToolUseBlock` API schema.
+ * RequestToolUseBlock
  */
 export interface RequestToolUseBlock {
   /**
@@ -160,19 +160,19 @@ export interface RequestToolUseBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: RequestToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
@@ -180,7 +180,7 @@ export interface RequestToolUseBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_use";
 }

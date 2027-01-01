@@ -4,11 +4,11 @@
 import type {
   BetaManagedAgentsAgentUnionParams,
   BetaManagedAgentsBudget,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import type { BetaManagedAgentsDeploymentInitialEventParams } from "./shared-beta-managed-agents-credential";
+import type { BetaManagedAgentsDeploymentInitialEventParams } from "./shared-beta-managed-agents-cron-schedule";
 
-import type { BetaManagedAgentsScheduleParams } from "./shared-beta-managed-agents-retry-status-exhausted";
+import type { BetaManagedAgentsScheduleParams } from "./shared-beta-managed-agents-repository-checkout";
 
 import type { BetaManagedAgentsSessionResourceParams } from "./shared-beta-managed-agents-session-agent";
 

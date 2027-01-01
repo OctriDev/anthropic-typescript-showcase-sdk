@@ -2,4 +2,4 @@
 // This file is machine-generated from your OpenAPI spec.
 
 export * from "./shared-browser-shared";
-export * from "./shared-browser-toolset-configs";
+export * from "./shared-browser-triple-click-config";

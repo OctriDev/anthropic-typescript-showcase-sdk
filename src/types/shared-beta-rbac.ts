@@ -4,7 +4,7 @@
 import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaRbacGroup` API schema.
+ * RbacGroup
  */
 export interface BetaRbacGroup {
   /**
@@ -50,15 +50,15 @@ export const checkBetaRbacGroup: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRbacGroupScope` API schema.
+ * RbacGroupScope
  */
 export interface BetaRbacGroupScope {
   /**
-   * Required `string` value serialized in the `rbac_group_id` wire field.
+   * Rbac Group Id
    */
   rbacGroupId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "rbac_group";
 }
@@ -69,7 +69,7 @@ export const checkBetaRbacGroupScope: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRbacRole` API schema.
+ * RbacRole
  */
 export interface BetaRbacRole {
   /**

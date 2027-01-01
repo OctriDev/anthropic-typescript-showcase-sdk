@@ -10,7 +10,7 @@ import type { BetaFileImageSource } from "./shared-beta-file";
 import type { BetaURLImageSource } from "./shared-beta-rate-limit-error";
 
 /**
- * Typed representation of the `BetaRequestImageBlock` API schema.
+ * RequestImageBlock
  */
 export interface BetaRequestImageBlock {
   /**
@@ -18,7 +18,7 @@ export interface BetaRequestImageBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: BetaRequestImageBlockSource;
   /**
@@ -29,7 +29,7 @@ export interface BetaRequestImageBlock {
    */
   transformations?: BetaRequestImageTransformations | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "image";
 }

@@ -8,7 +8,7 @@ import type { CacheControlEphemeral } from "./shared-cache";
 import type { ServerToolCaller, ServerToolCaller_20260120 } from "./shared-server";
 
 /**
- * Typed representation of the `RequestServerToolUseBlock` API schema.
+ * RequestServerToolUseBlock
  */
 export interface RequestServerToolUseBlock {
   /**
@@ -16,19 +16,19 @@ export interface RequestServerToolUseBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: RequestServerToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required enumerated value serialized in the `name` wire field.
+   * Name
    */
   name:
     | "web_search"
@@ -40,7 +40,7 @@ export interface RequestServerToolUseBlock {
     | "tool_search_tool_bm25"
     | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "server_tool_use";
 }

@@ -4,7 +4,7 @@
 import type {
   BetaManagedAgentsAgentToolResultEvent,
   BetaManagedAgentsAgentToolUseEvent,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import type {
   BetaManagedAgentsSessionDeletedEvent,
@@ -22,10 +22,10 @@ import type {
   BetaManagedAgentsSessionThreadStatusRunningEvent,
   BetaManagedAgentsSessionThreadStatusTerminatedEvent,
   BetaManagedAgentsSessionUpdatedEvent,
+  BetaManagedAgentsSessionUsageEvent,
 } from "./shared-beta-managed-agents-session-thread";
 
 import type {
-  BetaManagedAgentsSessionUsageEvent,
   BetaManagedAgentsSpanModelRequestEndEvent,
   BetaManagedAgentsSpanModelRequestStartEvent,
   BetaManagedAgentsSpanOutcomeEvaluationEndEvent,
@@ -33,7 +33,8 @@ import type {
   BetaManagedAgentsSpanOutcomeEvaluationStartEvent,
   BetaManagedAgentsSystemMessageEvent,
   BetaManagedAgentsSystemMessageEventParams,
-} from "./shared-beta-managed-agents-session-usage-event";
+  BetaManagedAgentsToolResultContentBlock,
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import type {
   BetaManagedAgentsAgentCustomToolUseEvent,
@@ -47,7 +48,6 @@ import type {
 } from "./shared-beta-managed-agents-shared";
 
 import type {
-  BetaManagedAgentsToolResultContentBlock,
   BetaManagedAgentsUserCustomToolResultEvent,
   BetaManagedAgentsUserDefineOutcomeEvent,
   BetaManagedAgentsUserDefineOutcomeEventParams,
@@ -56,9 +56,8 @@ import type {
   BetaManagedAgentsUserMessageEventParams,
   BetaManagedAgentsUserToolConfirmationEvent,
   BetaManagedAgentsUserToolConfirmationResult,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
-
-import type { BetaManagedAgentsUserToolResultEvent } from "./shared-beta-managed-agents-user-tool-result-event";
+  BetaManagedAgentsUserToolResultEvent,
+} from "./shared-beta-managed-agents-unknown-error";
 
 import { type ResponseCheck, checkFirstFit, checkItems, hasUnknownTag } from "../response-checks";
 
@@ -76,7 +75,7 @@ import {
 import {
   checkBetaManagedAgentsAgentToolResultEvent,
   checkBetaManagedAgentsAgentToolUseEvent,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import {
   checkBetaManagedAgentsSessionDeletedEvent,
@@ -94,17 +93,17 @@ import {
   checkBetaManagedAgentsSessionThreadStatusRunningEvent,
   checkBetaManagedAgentsSessionThreadStatusTerminatedEvent,
   checkBetaManagedAgentsSessionUpdatedEvent,
+  checkBetaManagedAgentsSessionUsageEvent,
 } from "./shared-beta-managed-agents-session-thread";
 
 import {
-  checkBetaManagedAgentsSessionUsageEvent,
   checkBetaManagedAgentsSpanModelRequestEndEvent,
   checkBetaManagedAgentsSpanModelRequestStartEvent,
   checkBetaManagedAgentsSpanOutcomeEvaluationEndEvent,
   checkBetaManagedAgentsSpanOutcomeEvaluationOngoingEvent,
   checkBetaManagedAgentsSpanOutcomeEvaluationStartEvent,
   checkBetaManagedAgentsSystemMessageEvent,
-} from "./shared-beta-managed-agents-session-usage-event";
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import {
   checkBetaManagedAgentsUserCustomToolResultEvent,
@@ -112,9 +111,8 @@ import {
   checkBetaManagedAgentsUserInterruptEvent,
   checkBetaManagedAgentsUserMessageEvent,
   checkBetaManagedAgentsUserToolConfirmationEvent,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
-
-import { checkBetaManagedAgentsUserToolResultEvent } from "./shared-beta-managed-agents-user-tool-result-event";
+  checkBetaManagedAgentsUserToolResultEvent,
+} from "./shared-beta-managed-agents-unknown-error";
 
 /**
  * A `BetaManagedAgentsEventParams` of a kind this SDK does not know, kept as received.
@@ -405,9 +403,6 @@ export const checkBetaManagedAgentsSessionEvent: ResponseCheck = (value, path) =
  * Parameters for providing the result of a custom tool execution.
  */
 export interface BetaManagedAgentsUserCustomToolResultEventParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "user.custom_tool_result";
   /**
    * The id of the `agent.custom_tool_use` event this result corresponds to, which can be found in
@@ -430,9 +425,6 @@ export interface BetaManagedAgentsUserCustomToolResultEventParams {
  * Parameters for sending an interrupt to pause the agent.
  */
 export interface BetaManagedAgentsUserInterruptEventParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "user.interrupt";
   /**
    * If absent, interrupts every non-archived thread in a multiagent session (or the primary alone in a single-agent session). If present, interrupts only the named thread.
@@ -444,9 +436,6 @@ export interface BetaManagedAgentsUserInterruptEventParams {
  * Parameters for confirming or denying a tool execution request.
  */
 export interface BetaManagedAgentsUserToolConfirmationEventParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "user.tool_confirmation";
   /**
    * The id of the `agent.tool_use` or `agent.mcp_tool_use` event this result corresponds to, which
@@ -471,9 +460,6 @@ export interface BetaManagedAgentsUserToolConfirmationEventParams {
  * server.
  */
 export interface BetaManagedAgentsUserToolResultEventParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "user.tool_result";
   /**
    * The id of the `agent.tool_use` event this result corresponds to, which can be found in the last

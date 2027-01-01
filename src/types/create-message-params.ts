@@ -48,7 +48,7 @@ import type {
 } from "./shared-web";
 
 /**
- * Typed representation of the `CreateMessageParamsWithoutStream` API schema.
+ * CreateMessageParams
  *
  * @example {"max_tokens":1024,"messages":[{"content":"Hello, world","role":"user"}],"model":"claude-opus-5"}
  */

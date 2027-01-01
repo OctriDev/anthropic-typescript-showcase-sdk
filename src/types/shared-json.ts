@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `JsonOutputFormat` API schema.
+ * JsonOutputFormat
  */
 export interface JsonOutputFormat {
   /**
@@ -10,14 +10,11 @@ export interface JsonOutputFormat {
    */
   schema: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "json_schema";
 }
 
-/**
- * Typed representation of the `JsonValue` API schema.
- */
 export interface JsonValue {
   [key: string]: any;
 }

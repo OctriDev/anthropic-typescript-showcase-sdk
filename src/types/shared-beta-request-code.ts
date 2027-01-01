@@ -8,47 +8,47 @@ import type { BetaCodeExecutionToolResultErrorCode } from "./shared-beta-code";
 import type { BetaRequestEncryptedCodeExecutionResultBlock } from "./shared-beta-request";
 
 /**
- * Typed representation of the `BetaRequestCodeExecutionOutputBlock` API schema.
+ * RequestCodeExecutionOutputBlock
  */
 export interface BetaRequestCodeExecutionOutputBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_output";
 }
 
 /**
- * Typed representation of the `BetaRequestCodeExecutionResultBlock` API schema.
+ * Result Block
  */
 export interface BetaRequestCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestCodeExecutionOutputBlock[];
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `stdout` wire field.
+   * Stdout
    */
   stdout: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_result";
 }
 
 /**
- * Typed representation of the `BetaRequestCodeExecutionToolResultBlock` API schema.
+ * RequestCodeExecutionToolResultBlock
  */
 export interface BetaRequestCodeExecutionToolResultBlock {
   /**
@@ -56,15 +56,15 @@ export interface BetaRequestCodeExecutionToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result";
 }
@@ -84,15 +84,15 @@ export type BetaRequestCodeExecutionToolResultBlockContent =
   | UnknownBetaRequestCodeExecutionToolResultBlockContent;
 
 /**
- * Typed representation of the `BetaRequestCodeExecutionToolResultError` API schema.
+ * Error
  */
 export interface BetaRequestCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * CodeExecutionToolResultErrorCode
    */
   errorCode: BetaCodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result_error";
 }

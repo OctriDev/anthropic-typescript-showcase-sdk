@@ -2,208 +2,127 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaWebhookDeploymentArchivedEventData` API schema.
+ * BetaWebhookDeploymentArchivedEventData
  */
 export interface BetaWebhookDeploymentArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.archived";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentCreatedEventData` API schema.
+ * BetaWebhookDeploymentCreatedEventData
  */
 export interface BetaWebhookDeploymentCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.created";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentDeletedEventData` API schema.
+ * BetaWebhookDeploymentDeletedEventData
  */
 export interface BetaWebhookDeploymentDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.deleted";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentPausedEventData` API schema.
+ * BetaWebhookDeploymentPausedEventData
  */
 export interface BetaWebhookDeploymentPausedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.paused";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentRunFailedEventData` API schema.
+ * BetaWebhookDeploymentRunFailedEventData
  */
 export interface BetaWebhookDeploymentRunFailedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment_run.failed";
   /**
    * ID of the deployment run that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentRunStartedEventData` API schema.
+ * BetaWebhookDeploymentRunStartedEventData
  */
 export interface BetaWebhookDeploymentRunStartedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment_run.started";
   /**
    * ID of the deployment run that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentRunSucceededEventData` API schema.
+ * BetaWebhookDeploymentRunSucceededEventData
  */
 export interface BetaWebhookDeploymentRunSucceededEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment_run.succeeded";
   /**
    * ID of the deployment run that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentUnpausedEventData` API schema.
+ * BetaWebhookDeploymentUnpausedEventData
  */
 export interface BetaWebhookDeploymentUnpausedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.unpaused";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookDeploymentUpdatedEventData` API schema.
+ * BetaWebhookDeploymentUpdatedEventData
  */
 export interface BetaWebhookDeploymentUpdatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "deployment.updated";
   /**
    * ID of the deployment that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }

@@ -205,7 +205,7 @@ export interface ComputerToolset_20260801 {
    */
   configs?: ComputerToolsetConfigs | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "computer_toolset_20260801";
 }
@@ -219,73 +219,22 @@ export interface ComputerToolset_20260801 {
  * version's complete member set.
  */
 export interface ComputerToolsetConfigs {
-  /**
-   * Optional API value serialized in the `cursor_position` wire field.
-   */
   cursorPosition?: ComputerCursorPositionConfig | null;
-  /**
-   * Optional API value serialized in the `double_click` wire field.
-   */
   doubleClick?: ComputerDoubleClickConfig | null;
-  /**
-   * Optional API value serialized in the `hold_key` wire field.
-   */
   holdKey?: ComputerHoldKeyConfig | null;
-  /**
-   * Optional API value serialized in the `key` wire field.
-   */
   key?: ComputerKeyConfig | null;
-  /**
-   * Optional API value serialized in the `left_click` wire field.
-   */
   leftClick?: ComputerLeftClickConfig | null;
-  /**
-   * Optional API value serialized in the `left_click_drag` wire field.
-   */
   leftClickDrag?: ComputerLeftClickDragConfig | null;
-  /**
-   * Optional API value serialized in the `left_mouse_down` wire field.
-   */
   leftMouseDown?: ComputerLeftMouseDownConfig | null;
-  /**
-   * Optional API value serialized in the `left_mouse_up` wire field.
-   */
   leftMouseUp?: ComputerLeftMouseUpConfig | null;
-  /**
-   * Optional API value serialized in the `middle_click` wire field.
-   */
   middleClick?: ComputerMiddleClickConfig | null;
-  /**
-   * Optional API value serialized in the `mouse_move` wire field.
-   */
   mouseMove?: ComputerMouseMoveConfig | null;
-  /**
-   * Optional API value serialized in the `right_click` wire field.
-   */
   rightClick?: ComputerRightClickConfig | null;
-  /**
-   * Optional API value serialized in the `screenshot` wire field.
-   */
   screenshot?: ComputerScreenshotConfig | null;
-  /**
-   * Optional API value serialized in the `scroll` wire field.
-   */
   scroll?: ComputerScrollConfig | null;
-  /**
-   * Optional API value serialized in the `triple_click` wire field.
-   */
   tripleClick?: ComputerTripleClickConfig | null;
-  /**
-   * Optional API value serialized in the `type` wire field.
-   */
   type?: ComputerTypeConfig | null;
-  /**
-   * Optional API value serialized in the `wait` wire field.
-   */
   wait?: ComputerWaitConfig | null;
-  /**
-   * Optional API value serialized in the `zoom` wire field.
-   */
   zoom?: ComputerZoomConfig | null;
 }
 

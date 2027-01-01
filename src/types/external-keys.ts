@@ -8,7 +8,7 @@ import type { BetaAwsExternalKeyConfig, BetaGcpExternalKeyConfig } from "./share
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeleteExternalKeyResponse` API schema.
+ * DeleteExternalKeyResponse
  */
 export interface BetaDeleteExternalKeyResponse {
   /**
@@ -16,7 +16,7 @@ export interface BetaDeleteExternalKeyResponse {
    */
   id: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "external_key_deleted";
   [key: string]: any;

@@ -8,15 +8,15 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaSpendLimitIncreaseRequestSchema } from "./shared-beta-spend";
 
 /**
- * Typed representation of the `BetaSpendLimitIncreaseRequestListResponse` API schema.
+ * SpendLimitIncreaseRequestListResponse
  */
 export interface BetaSpendLimitIncreaseRequestListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaSpendLimitIncreaseRequestSchema[];
   /**
-   * Required `string` value serialized in the `next_page` wire field.
+   * Next Page
    */
   nextPage: string | null;
   [key: string]: any;

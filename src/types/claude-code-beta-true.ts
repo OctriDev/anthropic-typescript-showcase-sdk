@@ -13,7 +13,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaApprovalMetrics` API schema.
+ * ApprovalMetrics
  */
 export interface BetaApprovalMetrics {
   /**
@@ -33,7 +33,7 @@ export const checkBetaApprovalMetrics: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaClaudeCodeApiActor` API schema.
+ * ClaudeCodeApiActor
  */
 export interface BetaClaudeCodeApiActor {
   /**
@@ -53,7 +53,7 @@ export const checkBetaClaudeCodeApiActor: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaClaudeCodeUsageReportItem` API schema.
+ * ClaudeCodeUsageReportItem
  */
 export interface BetaClaudeCodeUsageReportItem {
   /**
@@ -145,7 +145,7 @@ export const checkBetaClaudeCodeUsageReportItemActor: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `BetaClaudeCodeUserActor` API schema.
+ * ClaudeCodeUserActor
  */
 export interface BetaClaudeCodeUserActor {
   /**
@@ -165,7 +165,7 @@ export const checkBetaClaudeCodeUserActor: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaCoreMetrics` API schema.
+ * CoreMetrics
  */
 export interface BetaCoreMetrics {
   /**
@@ -201,7 +201,7 @@ export const checkBetaCoreMetrics: ResponseCheck = (value, path) => {
 export type BetaCustomerType = "api" | "subscription" | (string & {});
 
 /**
- * Typed representation of the `BetaEstimatedCost` API schema.
+ * EstimatedCost
  */
 export interface BetaEstimatedCost {
   /**
@@ -221,7 +221,7 @@ export const checkBetaEstimatedCost: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaGetClaudeCodeUsageReportResponse` API schema.
+ * GetClaudeCodeUsageReportResponse
  */
 export interface BetaGetClaudeCodeUsageReportResponse {
   /**
@@ -247,7 +247,7 @@ export const checkBetaGetClaudeCodeUsageReportResponse: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `BetaLinesOfCode` API schema.
+ * LinesOfCode
  */
 export interface BetaLinesOfCode {
   /**
@@ -267,7 +267,7 @@ export const checkBetaLinesOfCode: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaModelBreakdown` API schema.
+ * ModelBreakdown
  */
 export interface BetaModelBreakdown {
   /**
@@ -295,7 +295,7 @@ export const checkBetaModelBreakdown: ResponseCheck = (value, path) => {
 export type BetaSubscriptionType = "enterprise" | "team" | (string & {});
 
 /**
- * Typed representation of the `BetaTokenUsage` API schema.
+ * TokenUsage
  */
 export interface BetaTokenUsage {
   /**

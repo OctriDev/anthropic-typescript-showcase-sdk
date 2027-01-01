@@ -17,15 +17,15 @@ import {
 import { checkResponseEncryptedCodeExecutionResultBlock } from "./shared-response";
 
 /**
- * Typed representation of the `ResponseCodeExecutionOutputBlock` API schema.
+ * ResponseCodeExecutionOutputBlock
  */
 export interface ResponseCodeExecutionOutputBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_output";
   [key: string]: any;
@@ -37,27 +37,27 @@ export const checkResponseCodeExecutionOutputBlock: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `ResponseCodeExecutionResultBlock` API schema.
+ * ResponseCodeExecutionResultBlock
  */
 export interface ResponseCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseCodeExecutionOutputBlock[];
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `stdout` wire field.
+   * Stdout
    */
   stdout: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_result";
   [key: string]: any;
@@ -70,19 +70,19 @@ export const checkResponseCodeExecutionResultBlock: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `ResponseCodeExecutionToolResultBlock` API schema.
+ * ResponseCodeExecutionToolResultBlock
  */
 export interface ResponseCodeExecutionToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result";
   [key: string]: any;
@@ -128,15 +128,15 @@ export const checkResponseCodeExecutionToolResultBlockContent: ResponseCheck = (
 };
 
 /**
- * Typed representation of the `ResponseCodeExecutionToolResultError` API schema.
+ * ResponseCodeExecutionToolResultError
  */
 export interface ResponseCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * CodeExecutionToolResultErrorCode
    */
   errorCode: CodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_tool_result_error";
   [key: string]: any;

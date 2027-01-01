@@ -4,13 +4,13 @@
 import type {
   BetaManagedAgentsFileResource,
   BetaManagedAgentsFileResourceParams,
-} from "./shared-beta-managed-agents-file-resource";
+} from "./shared-beta-managed-agents-effort-high";
 
 import type { BetaManagedAgentsSessionResource } from "./shared-beta-managed-agents-session-agent";
 
 import { type ResponseCheck, checkItems, hasUnknownTag, requireFields } from "../response-checks";
 
-import { checkBetaManagedAgentsFileResource } from "./shared-beta-managed-agents-file-resource";
+import { checkBetaManagedAgentsFileResource } from "./shared-beta-managed-agents-effort-high";
 
 import { checkBetaManagedAgentsSessionResource } from "./shared-beta-managed-agents-session-agent";
 

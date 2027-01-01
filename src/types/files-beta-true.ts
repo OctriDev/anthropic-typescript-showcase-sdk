@@ -8,7 +8,7 @@ import { type ResponseCheck, checkItems, requireFields } from "../response-check
 import { checkBetaFileMetadataSchema } from "./shared-beta-file";
 
 /**
- * Typed representation of the `BetaFileListResponse` API schema.
+ * FileListResponse
  */
 export interface BetaFileListResponse {
   /**

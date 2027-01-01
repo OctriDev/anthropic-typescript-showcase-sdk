@@ -34,7 +34,7 @@ export interface BetaRequestBrowserStateBlock {
    */
   tabs: BetaBrowserStateTabEntry[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "browser_state";
 }

@@ -39,7 +39,7 @@ export interface BetaResponseFallbackBlock {
    */
   trigger: BetaFallbackRefusalTrigger;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "fallback";
   [key: string]: any;

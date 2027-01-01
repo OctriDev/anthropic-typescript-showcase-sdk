@@ -83,24 +83,7 @@ export function createBetaOrganizationsFederationIssuers(
         method: "POST",
         path: `/v1/organizations/federation_issuers?beta=true`,
         operationId: "createBetaOrganizationsFederationIssuers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -117,17 +100,17 @@ export function createBetaOrganizationsFederationIssuers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFederationIssuer),
+              checkResponse(response.data, checkBetaFederationIssuer),
               "BetaFederationIssuer",
             ) as BetaFederationIssuer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,7 +136,7 @@ function _listBetaOrganizationsFederationIssuers(
 ): SdkPromise<SdkResource<BetaFederationIssuerListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 100 });
       }
 
@@ -161,24 +144,7 @@ function _listBetaOrganizationsFederationIssuers(
         method: "GET",
         path: `/v1/organizations/federation_issuers?beta=true`,
         operationId: "listBetaOrganizationsFederationIssuers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -193,17 +159,17 @@ function _listBetaOrganizationsFederationIssuers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFederationIssuerListResponse),
+              checkResponse(response.data, checkBetaFederationIssuerListResponse),
               "BetaFederationIssuerListResponse",
             ) as BetaFederationIssuerListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -236,8 +202,8 @@ export async function* listBetaOrganizationsFederationIssuers(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -256,10 +222,10 @@ export async function* listBetaOrganizationsFederationIssuersPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -292,24 +258,7 @@ export function retrieveBetaOrganizationsFederationIssuers(
         method: "GET",
         path: `/v1/organizations/federation_issuers/${encodePathSegment(federationIssuerId, "federation_issuer_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsFederationIssuers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -318,17 +267,17 @@ export function retrieveBetaOrganizationsFederationIssuers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFederationIssuer),
+              checkResponse(response.data, checkBetaFederationIssuer),
               "BetaFederationIssuer",
             ) as BetaFederationIssuer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -392,24 +341,7 @@ export function updateBetaOrganizationsFederationIssuers(
         method: "POST",
         path: `/v1/organizations/federation_issuers/${encodePathSegment(federationIssuerId, "federation_issuer_id")}?beta=true`,
         operationId: "updateBetaOrganizationsFederationIssuers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -426,17 +358,17 @@ export function updateBetaOrganizationsFederationIssuers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFederationIssuer),
+              checkResponse(response.data, checkBetaFederationIssuer),
               "BetaFederationIssuer",
             ) as BetaFederationIssuer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -472,24 +404,7 @@ export function archiveBetaOrganizationsFederationIssuers(
         method: "POST",
         path: `/v1/organizations/federation_issuers/${encodePathSegment(federationIssuerId, "federation_issuer_id")}/archive?beta=true`,
         operationId: "archiveBetaOrganizationsFederationIssuers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -498,17 +413,17 @@ export function archiveBetaOrganizationsFederationIssuers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFederationIssuer),
+              checkResponse(response.data, checkBetaFederationIssuer),
               "BetaFederationIssuer",
             ) as BetaFederationIssuer,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
