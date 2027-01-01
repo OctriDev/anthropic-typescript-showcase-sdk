@@ -28,7 +28,7 @@ import type { BetaIterationsUsage } from "./shared-beta-shared";
 import type { BetaThinkingDroppedInputTransformation } from "./shared-beta-thinking";
 
 /**
- * Typed representation of the `BetaMessageDelta` API schema.
+ * MessageDelta
  */
 export interface BetaMessageDelta {
   /**
@@ -44,18 +44,18 @@ export interface BetaMessageDelta {
    */
   stopDetails: BetaRefusalStopDetails | null;
   /**
-   * Required API value serialized in the `stop_reason` wire field.
+   * Stop Reason
    */
   stopReason: BetaStopReason | null;
   /**
-   * Required `string` value serialized in the `stop_sequence` wire field.
+   * Stop Sequence
    */
   stopSequence: string | null;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaMessageDeltaEvent` API schema.
+ * MessageDeltaEvent
  */
 export interface BetaMessageDeltaEvent {
   /**
@@ -63,7 +63,7 @@ export interface BetaMessageDeltaEvent {
    */
   contextManagement: BetaResponseContextManagement | null;
   /**
-   * Required object value serialized in the `delta` wire field.
+   * MessageDelta
    */
   delta: BetaMessageDelta;
   /**
@@ -85,7 +85,7 @@ export interface BetaMessageDeltaEvent {
    */
   inputTransformations?: BetaThinkingDroppedInputTransformation[] | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_delta";
   /**
@@ -107,7 +107,7 @@ export interface BetaMessageDeltaEvent {
 }
 
 /**
- * Typed representation of the `BetaMessageDeltaUsage` API schema.
+ * MessageDeltaUsage
  */
 export interface BetaMessageDeltaUsage {
   /**
@@ -172,26 +172,26 @@ export interface BetaMessageDeltaUsage {
 }
 
 /**
- * Typed representation of the `BetaMessageStartEvent` API schema.
+ * MessageStartEvent
  */
 export interface BetaMessageStartEvent {
   /**
-   * Required object value serialized in the `message` wire field.
+   * Message
    */
   message: BetaMessage;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_start";
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaMessageStopEvent` API schema.
+ * MessageStopEvent
  */
 export interface BetaMessageStopEvent {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "message_stop";
   [key: string]: any;

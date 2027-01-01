@@ -52,39 +52,22 @@ export function retrieveBetaOrganizationsSpendLimitIncreaseRequests(
         method: "GET",
         path: `/v1/organizations/spend_limit_increase_requests/${encodePathSegment(spendLimitIncreaseRequestId, "spend_limit_increase_request_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsSpendLimitIncreaseRequests",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSpendLimitIncreaseRequestSchema),
+              checkResponse(response.data, checkBetaSpendLimitIncreaseRequestSchema),
               "BetaSpendLimitIncreaseRequestSchema",
             ) as BetaSpendLimitIncreaseRequestSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -106,8 +89,6 @@ export type DenyBetaOrganizationsSpendLimitIncreaseRequestsParams =
  * `suppress_notification` is set.
  *
  * @param spendLimitIncreaseRequestId - ID of the spend limit increase request.
- * @param suppressNotification - Optional `boolean` value serialized in the
- *   `suppress_notification` wire field.
  */
 export function denyBetaOrganizationsSpendLimitIncreaseRequests(
   config: ClientConfig,
@@ -123,24 +104,7 @@ export function denyBetaOrganizationsSpendLimitIncreaseRequests(
         method: "POST",
         path: `/v1/organizations/spend_limit_increase_requests/${encodePathSegment(spendLimitIncreaseRequestId, "spend_limit_increase_request_id")}/deny?beta=true`,
         operationId: "denyBetaOrganizationsSpendLimitIncreaseRequests",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -148,17 +112,17 @@ export function denyBetaOrganizationsSpendLimitIncreaseRequests(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSpendLimitIncreaseRequestSchema),
+              checkResponse(response.data, checkBetaSpendLimitIncreaseRequestSchema),
               "BetaSpendLimitIncreaseRequestSchema",
             ) as BetaSpendLimitIncreaseRequestSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -183,9 +147,6 @@ export type ApproveBetaOrganizationsSpendLimitIncreaseRequestsParams =
  * @param spendLimitIncreaseRequestId - ID of the spend limit increase request.
  * @param amount - New per-user spend limit as a non-negative integer decimal
  *   string (minor units).
- * @param period - Optional API value serialized in the `period` wire field.
- * @param suppressNotification - Optional `boolean` value serialized in the
- *   `suppress_notification` wire field.
  */
 export function approveBetaOrganizationsSpendLimitIncreaseRequests(
   config: ClientConfig,
@@ -203,24 +164,7 @@ export function approveBetaOrganizationsSpendLimitIncreaseRequests(
         method: "POST",
         path: `/v1/organizations/spend_limit_increase_requests/${encodePathSegment(spendLimitIncreaseRequestId, "spend_limit_increase_request_id")}/approve?beta=true`,
         operationId: "approveBetaOrganizationsSpendLimitIncreaseRequests",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -230,17 +174,17 @@ export function approveBetaOrganizationsSpendLimitIncreaseRequests(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaApproveSpendLimitIncreaseRequestResponse),
+              checkResponse(response.data, checkBetaApproveSpendLimitIncreaseRequestResponse),
               "BetaApproveSpendLimitIncreaseRequestResponse",
             ) as BetaApproveSpendLimitIncreaseRequestResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -261,7 +205,7 @@ function _listBetaOrganizationsSpendLimitIncreaseRequests(
 ): SdkPromise<SdkResource<BetaSpendLimitIncreaseRequestListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -269,24 +213,7 @@ function _listBetaOrganizationsSpendLimitIncreaseRequests(
         method: "GET",
         path: `/v1/organizations/spend_limit_increase_requests?beta=true`,
         operationId: "listBetaOrganizationsSpendLimitIncreaseRequests",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -298,17 +225,17 @@ function _listBetaOrganizationsSpendLimitIncreaseRequests(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaSpendLimitIncreaseRequestListResponse),
+              checkResponse(response.data, checkBetaSpendLimitIncreaseRequestListResponse),
               "BetaSpendLimitIncreaseRequestListResponse",
             ) as BetaSpendLimitIncreaseRequestListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -340,8 +267,8 @@ export async function* listBetaOrganizationsSpendLimitIncreaseRequests(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -362,10 +289,10 @@ export async function* listBetaOrganizationsSpendLimitIncreaseRequestsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

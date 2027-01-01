@@ -10,11 +10,11 @@ import type { BetaInputSchema } from "./shared-beta-input";
 import type { BetaJsonValue } from "./shared-beta-json";
 
 /**
- * Typed representation of the `BetaTool` API schema.
+ * Tool
  */
 export interface BetaTool {
   /**
-   * Optional API value serialized in the `type` wire field.
+   * Type
    */
   type?: null | "custom";
   /**
@@ -54,7 +54,7 @@ export interface BetaTool {
    */
   eagerInputStreaming?: boolean | null;
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -62,7 +62,7 @@ export interface BetaTool {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
 }
@@ -73,15 +73,15 @@ export interface BetaTool {
  */
 export interface BetaToolChangeMCPToolReference {
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
-   * Required `string` value serialized in the `server_name` wire field.
+   * Server Name
    */
   serverName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_tool_reference";
 }
@@ -91,11 +91,11 @@ export interface BetaToolChangeMCPToolReference {
  */
 export interface BetaToolChangeMCPToolsetReference {
   /**
-   * Required `string` value serialized in the `server_name` wire field.
+   * Server Name
    */
   serverName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_toolset_reference";
 }
@@ -108,11 +108,11 @@ export interface BetaToolChangeMCPToolsetReference {
  */
 export interface BetaToolChangeToolReference {
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_reference";
 }
@@ -143,7 +143,7 @@ export interface BetaToolChoiceAny {
    */
   disableParallelToolUse?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "any";
 }
@@ -159,7 +159,7 @@ export interface BetaToolChoiceAuto {
    */
   disableParallelToolUse?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "auto";
 }
@@ -169,7 +169,7 @@ export interface BetaToolChoiceAuto {
  */
 export interface BetaToolChoiceNone {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "none";
 }
@@ -189,17 +189,17 @@ export interface BetaToolChoiceTool {
    */
   name: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool";
 }
 
 /**
- * Typed representation of the `BetaToolSearchToolBM25_20251119` API schema.
+ * ToolSearchToolBM25_20251119
  */
 export interface BetaToolSearchToolBM25_20251119 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -221,17 +221,17 @@ export interface BetaToolSearchToolBM25_20251119 {
    */
   strict?: boolean;
   /**
-   * Required enumerated value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_bm25_20251119" | "tool_search_tool_bm25" | (string & {});
 }
 
 /**
- * Typed representation of the `BetaToolSearchToolRegex_20251119` API schema.
+ * ToolSearchToolRegex_20251119
  */
 export interface BetaToolSearchToolRegex_20251119 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -253,7 +253,7 @@ export interface BetaToolSearchToolRegex_20251119 {
    */
   strict?: boolean;
   /**
-   * Required enumerated value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_regex_20251119" | "tool_search_tool_regex" | (string & {});
 }
@@ -266,29 +266,29 @@ export type BetaToolSearchToolResultErrorCode =
   | (string & {});
 
 /**
- * Typed representation of the `BetaToolUsesKeep` API schema.
+ * ToolUsesKeep
  */
 export interface BetaToolUsesKeep {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_uses";
   /**
-   * Required `integer` value serialized in the `value` wire field.
+   * Value
    */
   value: number;
 }
 
 /**
- * Typed representation of the `BetaToolUsesTrigger` API schema.
+ * ToolUsesTrigger
  */
 export interface BetaToolUsesTrigger {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_uses";
   /**
-   * Required `integer` value serialized in the `value` wire field.
+   * Value
    */
   value: number;
 }

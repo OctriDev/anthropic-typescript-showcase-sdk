@@ -6,15 +6,15 @@ import type { BetaEffortLevel } from "./shared-beta-effort";
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaRateLimitError` API schema.
+ * RateLimitError
  */
 export interface BetaRateLimitError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "rate_limit_error";
   [key: string]: any;
@@ -60,11 +60,11 @@ export interface BetaRuleMatch {
  */
 export interface BetaScopedApiKeyActorSchema {
   /**
-   * Required `string` value serialized in the `scoped_api_key_id` wire field.
+   * Scoped Api Key Id
    */
   scopedApiKeyId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "scoped_api_key_actor";
   [key: string]: any;
@@ -76,15 +76,15 @@ export const checkBetaScopedApiKeyActorSchema: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaSeatTierScope` API schema.
+ * SeatTierScope
  */
 export interface BetaSeatTierScope {
   /**
-   * Required `string` value serialized in the `seat_tier` wire field.
+   * Seat Tier
    */
   seatTier: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "seat_tier";
 }
@@ -155,9 +155,6 @@ export interface BetaSystemMessageOutputConfig {
  * retry. Carried with `x-should-retry: false`.
  */
 export interface BetaTargetStoreHeldError {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "conflict_error";
   /**
    * Human-readable description of the conflict, naming the dream that holds the target store when the server can identify it.
@@ -191,11 +188,11 @@ export interface BetaTokenTaskBudget {
 }
 
 /**
- * Typed representation of the `BetaUnattachedAttachment` API schema.
+ * UnattachedAttachment
  */
 export interface BetaUnattachedAttachment {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "unattached";
   [key: string]: any;
@@ -222,29 +219,29 @@ export const checkBetaUnrestrictedNetwork: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaURLImageSource` API schema.
+ * URLImageSource
  */
 export interface BetaURLImageSource {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "url";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }
 
 /**
- * Typed representation of the `BetaURLPDFSource` API schema.
+ * URLPDFSource
  */
 export interface BetaURLPDFSource {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "url";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
 }

@@ -157,15 +157,15 @@ export const checkBetaContentBlock: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaContentBlockSource` API schema.
+ * ContentBlockSource
  */
 export interface BetaContentBlockSource {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: string | BetaContentBlockSourceContentItem[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content";
 }

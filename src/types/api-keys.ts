@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaApiKeyUpdateParams` API schema.
+ * ApiKeyUpdateParams
  */
 export interface BetaApiKeyUpdateParams {
   /**

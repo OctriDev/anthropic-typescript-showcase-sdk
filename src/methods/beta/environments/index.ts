@@ -78,24 +78,7 @@ export function createBetaEnvironments(
         method: "POST",
         path: `/v1/environments?beta=true`,
         operationId: "createBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -115,17 +98,17 @@ export function createBetaEnvironments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaEnvironment),
+              checkResponse(response.data, checkBetaEnvironment),
               "BetaEnvironment",
             ) as BetaEnvironment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -153,7 +136,7 @@ function _listBetaEnvironments(
 ): SdkPromise<SdkResource<BetaEnvironmentListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -161,24 +144,7 @@ function _listBetaEnvironments(
         method: "GET",
         path: `/v1/environments?beta=true`,
         operationId: "listBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -196,17 +162,17 @@ function _listBetaEnvironments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaEnvironmentListResponse),
+              checkResponse(response.data, checkBetaEnvironmentListResponse),
               "BetaEnvironmentListResponse",
             ) as BetaEnvironmentListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -242,8 +208,8 @@ export async function* listBetaEnvironments(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -258,10 +224,10 @@ export async function* listBetaEnvironmentsPages(
     const _page = await _listBetaEnvironments(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -301,24 +267,7 @@ export function retrieveBetaEnvironments(
         method: "GET",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}?beta=true`,
         operationId: "retrieveBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -330,17 +279,17 @@ export function retrieveBetaEnvironments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaEnvironment),
+              checkResponse(response.data, checkBetaEnvironment),
               "BetaEnvironment",
             ) as BetaEnvironment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -398,24 +347,7 @@ export function updateBetaEnvironments(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}?beta=true`,
         operationId: "updateBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -434,17 +366,17 @@ export function updateBetaEnvironments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaEnvironment),
+              checkResponse(response.data, checkBetaEnvironment),
               "BetaEnvironment",
             ) as BetaEnvironment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -482,24 +414,7 @@ export function deleteBetaEnvironments(
         method: "DELETE",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}?beta=true`,
         operationId: "deleteBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -511,10 +426,10 @@ export function deleteBetaEnvironments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaEnvironmentDeleteResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaEnvironmentDeleteResponse)),
+        response.data,
       ),
   );
 }
@@ -552,24 +467,7 @@ export function archiveBetaEnvironments(
         method: "POST",
         path: `/v1/environments/${encodePathSegment(environmentId, "environment_id")}/archive?beta=true`,
         operationId: "archiveBetaEnvironments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -581,17 +479,17 @@ export function archiveBetaEnvironments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaEnvironment),
+              checkResponse(response.data, checkBetaEnvironment),
               "BetaEnvironment",
             ) as BetaEnvironment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

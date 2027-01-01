@@ -4,22 +4,15 @@
 import type {
   BetaManagedAgentsAlwaysAllowPolicy,
   BetaManagedAgentsAlwaysAskPolicy,
-  BetaManagedAgentsBranchCheckout,
-  BetaManagedAgentsCommitCheckout,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import type {
-  BetaManagedAgentsEffort,
-  BetaManagedAgentsEffortParams,
-} from "./shared-beta-managed-agents-deployment-run";
+import type { BetaManagedAgentsEffort } from "./shared-beta-managed-agents-cron-schedule";
 
-import type {
-  BetaManagedAgentsRetryStatusExhausted,
-  BetaManagedAgentsRetryStatusRetrying,
-  BetaManagedAgentsRetryStatusTerminal,
-} from "./shared-beta-managed-agents-retry-status-exhausted";
+import type { BetaManagedAgentsEffortParams } from "./shared-beta-managed-agents-effort-high";
 
-import type { BetaManagedAgentsSpeed } from "./shared-beta-managed-agents-session-usage-event";
+import type { BetaManagedAgentsRetryStatus } from "./shared-beta-managed-agents-repository-checkout";
+
+import type { BetaManagedAgentsSpeed } from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import type {
   BetaManagedAgentsActor,
@@ -51,17 +44,92 @@ import {
 import {
   checkBetaManagedAgentsAlwaysAllowPolicy,
   checkBetaManagedAgentsAlwaysAskPolicy,
-  checkBetaManagedAgentsBranchCheckout,
-  checkBetaManagedAgentsCommitCheckout,
-} from "./shared-beta-managed-agents-agent-tool";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import { checkBetaManagedAgentsEffort } from "./shared-beta-managed-agents-deployment-run";
+import { checkBetaManagedAgentsEffort } from "./shared-beta-managed-agents-cron-schedule";
 
-import {
-  checkBetaManagedAgentsRetryStatusExhausted,
-  checkBetaManagedAgentsRetryStatusRetrying,
-  checkBetaManagedAgentsRetryStatusTerminal,
-} from "./shared-beta-managed-agents-retry-status-exhausted";
+import { checkBetaManagedAgentsRetryStatus } from "./shared-beta-managed-agents-repository-checkout";
+
+/**
+ * A memory store attached to an agent session.
+ */
+export interface BetaManagedAgentsMemoryStoreResource {
+  type: "memory_store";
+  /**
+   * The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
+   */
+  memoryStoreId: string;
+  /**
+   * Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only filesystem.
+   */
+  access?: BetaManagedAgentsMountMode | null;
+  /**
+   * Display name of the memory store, snapshotted at attach time. Later edits to the store's name do not propagate to this resource.
+   */
+  name?: string | null;
+  /**
+   * Description of the memory store, snapshotted at attach time. Rendered into the agent's system prompt. Empty string when the store has no description.
+   */
+  description?: string;
+  /**
+   * Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system prompt. Max 4096 chars.
+   */
+  instructions?: string | null;
+  /**
+   * Filesystem path where the store is mounted in the session container, e.g. /mnt/memory/user-preferences. Derived from the store's name. Output-only.
+   */
+  mountPath?: string | null;
+}
+
+/** Checks a {@link BetaManagedAgentsMemoryStoreResource} as the API sent it. */
+export const checkBetaManagedAgentsMemoryStoreResource: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["type", "memory_store_id"]);
+  checkEnum(value, path, "type", ["memory_store"]);
+};
+
+/**
+ * A memory store attached to each session created from this deployment.
+ */
+export interface BetaManagedAgentsMemoryStoreResourceConfig {
+  type: "memory_store";
+  /**
+   * The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
+   */
+  memoryStoreId: string;
+  /**
+   * Access mode for the mounted store. Defaults to `read_write`. `read_only` mounts the store as a read-only filesystem.
+   */
+  access?: BetaManagedAgentsMountMode | null;
+  /**
+   * Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system prompt. Max 4096 chars.
+   */
+  instructions?: string | null;
+}
+
+/** Checks a {@link BetaManagedAgentsMemoryStoreResourceConfig} as the API sent it. */
+export const checkBetaManagedAgentsMemoryStoreResourceConfig: ResponseCheck = (value, path) => {
+  requireFields(value, path, ["type", "memory_store_id"]);
+  checkEnum(value, path, "type", ["memory_store"]);
+};
+
+/**
+ * Parameters for attaching a memory store to an agent session.
+ */
+export interface BetaManagedAgentsMemoryStoreResourceParam {
+  type: "memory_store";
+  /**
+   * The memory store ID (memstore_...). Must belong to the caller's organization and workspace.
+   */
+  memoryStoreId: string;
+  /**
+   * Access mode for the mounted store. Defaults to read_write. read_only mounts the store as a read-only filesystem.
+   */
+  access?: BetaManagedAgentsMountMode | null;
+  /**
+   * Per-attachment guidance for the agent on how to use this store. Rendered into the memory section of the system prompt. Max 4096 chars.
+   */
+  instructions?: string | null;
+}
 
 /**
  * A `memory_version` object: one immutable, attributed row in a memory's append-only history. Every
@@ -72,9 +140,6 @@ import {
  * set to `null`; branch on `redacted_at`, not HTTP status.
  */
 export interface BetaManagedAgentsMemoryVersion {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "memory_version" | (string & {});
   /**
    * Unique identifier for this version (a `memver_...` value).
@@ -241,9 +306,6 @@ export interface BetaManagedAgentsModelConfigParams {
  * The model is currently overloaded. Emitted after automatic retries are exhausted.
  */
 export interface BetaManagedAgentsModelOverloadedError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "model_overloaded_error";
   /**
    * Human-readable error description.
@@ -270,9 +332,6 @@ export type BetaManagedAgentsModelParams =
  * The model request was rate-limited.
  */
 export interface BetaManagedAgentsModelRateLimitedError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "model_rate_limited_error";
   /**
    * Human-readable error description.
@@ -295,9 +354,6 @@ export const checkBetaManagedAgentsModelRateLimitedError: ResponseCheck = (value
  * A model request failed for a reason other than overload or rate-limiting.
  */
 export interface BetaManagedAgentsModelRequestFailedError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "model_request_failed_error";
   /**
    * Human-readable error description.
@@ -341,9 +397,6 @@ export const checkBetaManagedAgentsMultiagent: ResponseCheck = (value, path) => 
  * Resolved coordinator topology with a concrete agent roster.
  */
 export interface BetaManagedAgentsMultiagentCoordinator {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "coordinator";
   /**
    * Agents the coordinator may spawn as session threads, each resolved to a specific version.
@@ -364,9 +417,6 @@ export const checkBetaManagedAgentsMultiagentCoordinator: ResponseCheck = (value
  * @example {"type":"coordinator","agents":["agent_011CZkYqphY8vELVzwCUpqiQ",{"type":"self"}]}
  */
 export interface BetaManagedAgentsMultiagentCoordinatorParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "coordinator";
   /**
    * Agents the coordinator may spawn as session threads. 1–20 entries. Each entry is an agent ID
@@ -427,9 +477,6 @@ export type BetaManagedAgentsMultiagentRosterEntryParams =
  * @example {"type":"self"}
  */
 export interface BetaManagedAgentsMultiagentSelfParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "self";
 }
 
@@ -437,9 +484,6 @@ export interface BetaManagedAgentsMultiagentSelfParams {
  * The deployment's organization is disabled.
  */
 export interface BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "organization_disabled_error";
 }
 
@@ -454,9 +498,6 @@ export const checkBetaManagedAgentsOrganizationDisabledDeploymentPausedReasonErr
  * The deployment's organization is disabled.
  */
 export interface BetaManagedAgentsOrganizationDisabledRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "organization_disabled_error";
   /**
    * Human-readable error description.
@@ -484,9 +525,6 @@ export const checkBetaManagedAgentsOrganizationDisabledRunError: ResponseCheck =
  * }
  */
 export interface BetaManagedAgentsOutcomeEvaluationResource {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "outcome_evaluation" | (string & {});
   /**
    * Server-generated outc_ ID for this outcome.
@@ -552,9 +590,6 @@ export const checkBetaManagedAgentsPermissionPolicy: ResponseCheck = (value, pat
  * Plain text document content.
  */
 export interface BetaManagedAgentsPlainTextDocumentSource {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "text";
   /**
    * MIME type of the text content. Must be "text/plain".
@@ -576,17 +611,8 @@ export const checkBetaManagedAgentsPlainTextDocumentSource: ResponseCheck = (val
  * Configuration for the read tool.
  */
 export interface BetaManagedAgentsReadToolConfig {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "read";
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: "read";
-  /**
-   * Required `boolean` value serialized in the `enabled` wire field.
-   */
   enabled: boolean;
   /**
    * Permission policy for tool execution.
@@ -604,9 +630,6 @@ export const checkBetaManagedAgentsReadToolConfig: ResponseCheck = (value, path)
  * Configuration override for the read tool.
  */
 export interface BetaManagedAgentsReadToolConfigParams {
-  /**
-   * Optional `string` value serialized in the `type` wire field.
-   */
   type?: "read";
   /**
    * Must be "read".
@@ -626,9 +649,6 @@ export interface BetaManagedAgentsReadToolConfigParams {
  * Placeholder for content withheld by Anthropic model policy.
  */
 export interface BetaManagedAgentsRedactedBlock {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "redacted";
 }
 
@@ -636,56 +656,4 @@ export interface BetaManagedAgentsRedactedBlock {
 export const checkBetaManagedAgentsRedactedBlock: ResponseCheck = (value, path) => {
   requireFields(value, path, ["type"]);
   checkEnum(value, path, "type", ["redacted"]);
-};
-
-/**
- * A `BetaManagedAgentsRepositoryCheckout` of a kind this SDK does not know, kept as received.
- */
-export interface UnknownBetaManagedAgentsRepositoryCheckout {
-  ["type"]: string & {};
-  [key: string]: any;
-}
-
-export type BetaManagedAgentsRepositoryCheckout =
-  | BetaManagedAgentsBranchCheckout
-  | BetaManagedAgentsCommitCheckout
-  | UnknownBetaManagedAgentsRepositoryCheckout;
-
-/** Checks a {@link BetaManagedAgentsRepositoryCheckout} as the API sent it. */
-export const checkBetaManagedAgentsRepositoryCheckout: ResponseCheck = (value, path) => {
-  if (!hasUnknownTag(value, "type", ["branch", "commit"])) {
-    if (typeof value === "object") {
-      checkFirstFit(value, path, [
-        checkBetaManagedAgentsBranchCheckout,
-        checkBetaManagedAgentsCommitCheckout,
-      ]);
-    }
-  }
-};
-
-/**
- * A `BetaManagedAgentsRetryStatus` of a kind this SDK does not know, kept as received.
- */
-export interface UnknownBetaManagedAgentsRetryStatus {
-  ["type"]: string & {};
-  [key: string]: any;
-}
-
-export type BetaManagedAgentsRetryStatus =
-  | BetaManagedAgentsRetryStatusRetrying
-  | BetaManagedAgentsRetryStatusExhausted
-  | BetaManagedAgentsRetryStatusTerminal
-  | UnknownBetaManagedAgentsRetryStatus;
-
-/** Checks a {@link BetaManagedAgentsRetryStatus} as the API sent it. */
-export const checkBetaManagedAgentsRetryStatus: ResponseCheck = (value, path) => {
-  if (!hasUnknownTag(value, "type", ["retrying", "exhausted", "terminal"])) {
-    if (typeof value === "object") {
-      checkFirstFit(value, path, [
-        checkBetaManagedAgentsRetryStatusRetrying,
-        checkBetaManagedAgentsRetryStatusExhausted,
-        checkBetaManagedAgentsRetryStatusTerminal,
-      ]);
-    }
-  }
 };

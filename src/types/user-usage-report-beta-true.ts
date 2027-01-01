@@ -26,7 +26,7 @@ import { checkBetaCacheCreation } from "./shared-beta-cache";
 import { checkBetaServerToolUse } from "./shared-beta-server";
 
 /**
- * Typed representation of the `BetaAnalyticsUsageUsersItem` API schema.
+ * AnalyticsUsageUsersItem
  */
 export interface BetaAnalyticsUsageUsersItem {
   /**
@@ -157,7 +157,7 @@ export type BetaAnalyticsUsageUsersOrderBy =
   | (string & {});
 
 /**
- * Typed representation of the `BetaAnalyticsUsageUsersResponse` API schema.
+ * AnalyticsUsageUsersResponse
  */
 export interface BetaAnalyticsUsageUsersResponse {
   /**

@@ -32,7 +32,7 @@ import {
 import { checkResponseWebSearchResultLocationCitation } from "./shared-response-web";
 
 /**
- * Typed representation of the `ResponseTextBlock` API schema.
+ * ResponseTextBlock
  */
 export interface ResponseTextBlock {
   /**
@@ -44,11 +44,11 @@ export interface ResponseTextBlock {
    */
   citations: ResponseTextBlockCitationsItem[] | null;
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text";
   [key: string]: any;
@@ -101,15 +101,15 @@ export const checkResponseTextBlockCitationsItem: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `ResponseTextEditorCodeExecutionCreateResultBlock` API schema.
+ * ResponseTextEditorCodeExecutionCreateResultBlock
  */
 export interface ResponseTextEditorCodeExecutionCreateResultBlock {
   /**
-   * Required `boolean` value serialized in the `is_file_update` wire field.
+   * Is File Update
    */
   isFileUpdate: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_create_result";
   [key: string]: any;
@@ -124,31 +124,31 @@ export const checkResponseTextEditorCodeExecutionCreateResultBlock: ResponseChec
 };
 
 /**
- * Typed representation of the `ResponseTextEditorCodeExecutionStrReplaceResultBlock` API schema.
+ * ResponseTextEditorCodeExecutionStrReplaceResultBlock
  */
 export interface ResponseTextEditorCodeExecutionStrReplaceResultBlock {
   /**
-   * Required array value serialized in the `lines` wire field.
+   * Lines
    */
   lines: string[] | null;
   /**
-   * Required `integer` value serialized in the `new_lines` wire field.
+   * New Lines
    */
   newLines: number | null;
   /**
-   * Required `integer` value serialized in the `new_start` wire field.
+   * New Start
    */
   newStart: number | null;
   /**
-   * Required `integer` value serialized in the `old_lines` wire field.
+   * Old Lines
    */
   oldLines: number | null;
   /**
-   * Required `integer` value serialized in the `old_start` wire field.
+   * Old Start
    */
   oldStart: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_str_replace_result";
   [key: string]: any;
@@ -164,19 +164,19 @@ export const checkResponseTextEditorCodeExecutionStrReplaceResultBlock: Response
 };
 
 /**
- * Typed representation of the `ResponseTextEditorCodeExecutionToolResultBlock` API schema.
+ * ResponseTextEditorCodeExecutionToolResultBlock
  */
 export interface ResponseTextEditorCodeExecutionToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseTextEditorCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result";
   [key: string]: any;
@@ -228,19 +228,19 @@ export const checkResponseTextEditorCodeExecutionToolResultBlockContent: Respons
 };
 
 /**
- * Typed representation of the `ResponseTextEditorCodeExecutionToolResultError` API schema.
+ * ResponseTextEditorCodeExecutionToolResultError
  */
 export interface ResponseTextEditorCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * TextEditorCodeExecutionToolResultErrorCode
    */
   errorCode: TextEditorCodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result_error";
   [key: string]: any;
@@ -253,31 +253,31 @@ export const checkResponseTextEditorCodeExecutionToolResultError: ResponseCheck 
 };
 
 /**
- * Typed representation of the `ResponseTextEditorCodeExecutionViewResultBlock` API schema.
+ * ResponseTextEditorCodeExecutionViewResultBlock
  */
 export interface ResponseTextEditorCodeExecutionViewResultBlock {
   /**
-   * Required `string` value serialized in the `content` wire field.
+   * Content
    */
   content: string;
   /**
-   * Required enumerated value serialized in the `file_type` wire field.
+   * File Type
    */
   fileType: "text" | "image" | "pdf" | (string & {});
   /**
-   * Required `integer` value serialized in the `num_lines` wire field.
+   * Num Lines
    */
   numLines: number | null;
   /**
-   * Required `integer` value serialized in the `start_line` wire field.
+   * Start Line
    */
   startLine: number | null;
   /**
-   * Required `integer` value serialized in the `total_lines` wire field.
+   * Total Lines
    */
   totalLines: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_view_result";
   [key: string]: any;

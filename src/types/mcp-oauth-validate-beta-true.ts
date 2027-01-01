@@ -27,9 +27,6 @@ export type BetaManagedAgentsCredentialRefreshStatus =
  * }
  */
 export interface BetaManagedAgentsCredentialValidation {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "vault_credential_validation" | (string & {});
   /**
    * Unique identifier of the credential that was validated.

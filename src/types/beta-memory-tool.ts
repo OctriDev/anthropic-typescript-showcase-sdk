@@ -18,9 +18,6 @@ export type BetaMemoryTool_20250818_Command =
   | BetaMemoryTool_20250818_RenameCommand
   | UnknownBetaMemoryTool_20250818_Command;
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_CreateCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_CreateCommand {
   /**
    * Command type identifier
@@ -41,9 +38,6 @@ export interface BetaMemoryTool_20250818_CreateCommand {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_DeleteCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_DeleteCommand {
   /**
    * Command type identifier
@@ -58,9 +52,6 @@ export interface BetaMemoryTool_20250818_DeleteCommand {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_InsertCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_InsertCommand {
   /**
    * Command type identifier
@@ -87,9 +78,6 @@ export interface BetaMemoryTool_20250818_InsertCommand {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_RenameCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_RenameCommand {
   /**
    * Command type identifier
@@ -110,9 +98,6 @@ export interface BetaMemoryTool_20250818_RenameCommand {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_StrReplaceCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_StrReplaceCommand {
   /**
    * Command type identifier
@@ -139,9 +124,6 @@ export interface BetaMemoryTool_20250818_StrReplaceCommand {
   [key: string]: any;
 }
 
-/**
- * Typed representation of the `BetaMemoryTool_20250818_ViewCommand` API schema.
- */
 export interface BetaMemoryTool_20250818_ViewCommand {
   /**
    * Command type identifier

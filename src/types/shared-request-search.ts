@@ -8,7 +8,7 @@ import type { RequestCitationsConfig } from "./shared-request";
 import type { RequestTextBlock } from "./shared-request-text";
 
 /**
- * Typed representation of the `RequestSearchResultBlock` API schema.
+ * RequestSearchResultBlock
  */
 export interface RequestSearchResultBlock {
   /**
@@ -16,29 +16,29 @@ export interface RequestSearchResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional object value serialized in the `citations` wire field.
+   * RequestCitationsConfig
    */
   citations?: RequestCitationsConfig;
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: RequestTextBlock[];
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result";
 }
 
 /**
- * Typed representation of the `RequestSearchResultLocationCitation` API schema.
+ * RequestSearchResultLocationCitation
  */
 export interface RequestSearchResultLocationCitation {
   /**
@@ -63,7 +63,7 @@ export interface RequestSearchResultLocationCitation {
    */
   searchResultIndex: number;
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
@@ -71,11 +71,11 @@ export interface RequestSearchResultLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result_location";
 }

@@ -12,7 +12,7 @@ import { checkBetaOrganizationTunnelCertificate } from "./shared-beta-organizati
 import { checkBetaTunnelCertificate } from "./shared-beta-tunnel";
 
 /**
- * Typed representation of the `BetaCreateTunnelCertificateParams` API schema.
+ * CreateTunnelCertificateParams
  */
 export interface BetaCreateTunnelCertificateParams {
   /**
@@ -22,9 +22,6 @@ export interface BetaCreateTunnelCertificateParams {
   caCertificatePem: string;
 }
 
-/**
- * Typed representation of the `BetaCreateTunnelCertificateRequestBody` API schema.
- */
 export interface BetaCreateTunnelCertificateRequestBody {
   /**
    * PEM-encoded X.509 CA certificate. Must contain exactly one certificate and no private-key material. Maximum 8KB.
@@ -54,11 +51,11 @@ export const checkBetaListTunnelCertificatesResponse: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `BetaTunnelCertificateListResponse` API schema.
+ * TunnelCertificateListResponse
  */
 export interface BetaTunnelCertificateListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaOrganizationTunnelCertificate[];
   /**

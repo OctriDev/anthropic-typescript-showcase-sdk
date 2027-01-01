@@ -4,7 +4,7 @@
 import { type ResponseCheck, checkField, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaSkill` API schema.
+ * Skill
  */
 export interface BetaSkill {
   /**
@@ -83,7 +83,7 @@ export interface BetaSkillParams {
 }
 
 /**
- * Typed representation of the `BetaSkillSource` API schema.
+ * SkillSource
  */
 export interface BetaSkillSource {
   /**
@@ -105,7 +105,7 @@ export const checkBetaSkillSource: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaSkillVersion` API schema.
+ * SkillVersion
  */
 export interface BetaSkillVersion {
   /**

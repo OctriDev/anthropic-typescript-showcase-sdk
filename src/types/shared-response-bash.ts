@@ -13,15 +13,15 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `ResponseBashCodeExecutionOutputBlock` API schema.
+ * ResponseBashCodeExecutionOutputBlock
  */
 export interface ResponseBashCodeExecutionOutputBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_output";
   [key: string]: any;
@@ -33,27 +33,27 @@ export const checkResponseBashCodeExecutionOutputBlock: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `ResponseBashCodeExecutionResultBlock` API schema.
+ * ResponseBashCodeExecutionResultBlock
  */
 export interface ResponseBashCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseBashCodeExecutionOutputBlock[];
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `stdout` wire field.
+   * Stdout
    */
   stdout: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_result";
   [key: string]: any;
@@ -66,19 +66,19 @@ export const checkResponseBashCodeExecutionResultBlock: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `ResponseBashCodeExecutionToolResultBlock` API schema.
+ * ResponseBashCodeExecutionToolResultBlock
  */
 export interface ResponseBashCodeExecutionToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseBashCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_tool_result";
   [key: string]: any;
@@ -124,15 +124,15 @@ export const checkResponseBashCodeExecutionToolResultBlockContent: ResponseCheck
 };
 
 /**
- * Typed representation of the `ResponseBashCodeExecutionToolResultError` API schema.
+ * ResponseBashCodeExecutionToolResultError
  */
 export interface ResponseBashCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * BashCodeExecutionToolResultErrorCode
    */
   errorCode: BashCodeExecutionToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_code_execution_tool_result_error";
   [key: string]: any;

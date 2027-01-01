@@ -8,41 +8,41 @@ import type { BetaRequestCodeExecutionOutputBlock } from "./shared-beta-request-
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaRequestCharLocationCitation` API schema.
+ * RequestCharLocationCitation
  */
 export interface BetaRequestCharLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required API value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_char_index` wire field.
+   * End Char Index
    */
   endCharIndex: number;
   /**
-   * Required `integer` value serialized in the `start_char_index` wire field.
+   * Start Char Index
    */
   startCharIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "char_location";
 }
 
 /**
- * Typed representation of the `BetaRequestCitationsConfig` API schema.
+ * RequestCitationsConfig
  */
 export interface BetaRequestCitationsConfig {
   /**
-   * Optional `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled?: boolean;
 }
@@ -70,7 +70,7 @@ export interface BetaRequestCompactionBlock {
    */
   encryptedContent?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "compaction";
 }
@@ -85,17 +85,17 @@ export interface BetaRequestContainerUploadBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "container_upload";
 }
 
 /**
- * Typed representation of the `BetaRequestContentBlockLocationCitation` API schema.
+ * RequestContentBlockLocationCitation
  */
 export interface BetaRequestContentBlockLocationCitation {
   /**
@@ -108,11 +108,11 @@ export interface BetaRequestContentBlockLocationCitation {
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required API value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
@@ -126,13 +126,13 @@ export interface BetaRequestContentBlockLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_location";
 }
 
 /**
- * Typed representation of the `BetaRequestCounts` API schema.
+ * RequestCounts
  */
 export interface BetaRequestCounts {
   /**
@@ -176,59 +176,59 @@ export const checkBetaRequestCounts: ResponseCheck = (value, path) => {
  */
 export interface BetaRequestEncryptedCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestCodeExecutionOutputBlock[];
   /**
-   * Required `string` value serialized in the `encrypted_stdout` wire field.
+   * Encrypted Stdout
    */
   encryptedStdout: string;
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "encrypted_code_execution_result";
 }
 
 /**
- * Typed representation of the `BetaRequestPageLocationCitation` API schema.
+ * RequestPageLocationCitation
  */
 export interface BetaRequestPageLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required API value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_page_number` wire field.
+   * End Page Number
    */
   endPageNumber: number;
   /**
-   * Required `integer` value serialized in the `start_page_number` wire field.
+   * Start Page Number
    */
   startPageNumber: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "page_location";
 }
 
 /**
- * Typed representation of the `BetaRequestRedactedThinkingBlock` API schema.
+ * RequestRedactedThinkingBlock
  */
 export interface BetaRequestRedactedThinkingBlock {
   /**
@@ -236,13 +236,13 @@ export interface BetaRequestRedactedThinkingBlock {
    */
   data: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "redacted_thinking";
 }
 
 /**
- * Typed representation of the `BetaRequestThinkingBlock` API schema.
+ * RequestThinkingBlock
  */
 export interface BetaRequestThinkingBlock {
   /**
@@ -256,7 +256,7 @@ export interface BetaRequestThinkingBlock {
    */
   thinking: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking";
 }

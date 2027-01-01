@@ -26,25 +26,25 @@ import { checkBetaCacheCreation } from "./shared-beta-cache";
 import { checkBetaUsageIterationsItem } from "./shared-beta-usage";
 
 /**
- * Typed representation of the `BetaAllThinkingTurns` API schema.
+ * AllThinkingTurns
  */
 export interface BetaAllThinkingTurns {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "all";
 }
 
 /**
- * Typed representation of the `BetaAPIError` API schema.
+ * APIError
  */
 export interface BetaAPIError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "api_error";
   [key: string]: any;
@@ -56,11 +56,11 @@ export const checkBetaAPIError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaAttachedAttachment` API schema.
+ * AttachedAttachment
  */
 export interface BetaAttachedAttachment {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "attached";
   [key: string]: any;
@@ -72,15 +72,15 @@ export const checkBetaAttachedAttachment: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaAuthenticationError` API schema.
+ * AuthenticationError
  */
 export interface BetaAuthenticationError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "authentication_error";
   [key: string]: any;
@@ -92,7 +92,7 @@ export const checkBetaAuthenticationError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaAwsExternalKeyConfig` API schema.
+ * AwsExternalKeyConfig
  */
 export interface BetaAwsExternalKeyConfig {
   /**
@@ -112,7 +112,7 @@ export interface BetaAwsExternalKeyConfig {
    */
   roleArn?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "aws";
 }
@@ -123,15 +123,15 @@ export const checkBetaAwsExternalKeyConfig: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaBillingError` API schema.
+ * BillingError
  */
 export interface BetaBillingError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "billing_error";
   [key: string]: any;
@@ -175,7 +175,7 @@ export interface BetaCompact20260112 {
    */
   trigger?: BetaInputTokensTrigger | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "compact_20260112";
 }
@@ -233,7 +233,7 @@ export type BetaCostReportTokenType =
   | (string & {});
 
 /**
- * Typed representation of the `BetaCreatedBy` API schema.
+ * CreatedBy
  */
 export interface BetaCreatedBy {
   /**
@@ -255,7 +255,7 @@ export const checkBetaCreatedBy: ResponseCheck = (value, path) => {
 export type BetaCurrency = "USD" | (string & {});
 
 /**
- * Typed representation of the `BetaDataResidency` API schema.
+ * DataResidency
  */
 export interface BetaDataResidency {
   /**
@@ -283,7 +283,7 @@ export const checkBetaDataResidency: ResponseCheck = (value, path) => {
  */
 export interface BetaDirectCaller {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "direct";
 }
@@ -294,15 +294,15 @@ export const checkBetaDirectCaller: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaGatewayTimeoutError` API schema.
+ * GatewayTimeoutError
  */
 export interface BetaGatewayTimeoutError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "timeout_error";
   [key: string]: any;
@@ -314,7 +314,7 @@ export const checkBetaGatewayTimeoutError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaGcpExternalKeyConfig` API schema.
+ * GcpExternalKeyConfig
  */
 export interface BetaGcpExternalKeyConfig {
   /**
@@ -322,7 +322,7 @@ export interface BetaGcpExternalKeyConfig {
    */
   keyName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "gcp";
 }
@@ -333,15 +333,15 @@ export const checkBetaGcpExternalKeyConfig: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaInvalidRequestError` API schema.
+ * InvalidRequestError
  */
 export interface BetaInvalidRequestError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "invalid_request_error";
   [key: string]: any;
@@ -412,17 +412,17 @@ export interface BetaMCPToolset {
    */
   mcpServerName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "mcp_toolset";
 }
 
 /**
- * Typed representation of the `BetaMemoryTool_20250818` API schema.
+ * MemoryTool_20250818
  */
 export interface BetaMemoryTool_20250818 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -434,7 +434,7 @@ export interface BetaMemoryTool_20250818 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -448,7 +448,7 @@ export interface BetaMemoryTool_20250818 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "memory_20250818";
 }
@@ -456,7 +456,7 @@ export interface BetaMemoryTool_20250818 {
 export type BetaMessagesUsageReportContextWindow = "0-200k" | "200k-1M" | (string & {});
 
 /**
- * Typed representation of the `BetaMetadata` API schema.
+ * Metadata
  */
 export interface BetaMetadata {
   /**
@@ -500,15 +500,15 @@ export type BetaNoBillingWorkspaceRoleSchema =
   | (string & {});
 
 /**
- * Typed representation of the `BetaNotFoundError` API schema.
+ * NotFoundError
  */
 export interface BetaNotFoundError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "not_found_error";
   [key: string]: any;
@@ -520,15 +520,15 @@ export const checkBetaNotFoundError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaOrgServiceScope` API schema.
+ * OrgServiceScope
  */
 export interface BetaOrgServiceScope {
   /**
-   * Required `string` value serialized in the `service` wire field.
+   * Service
    */
   service: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "organization_service";
 }
@@ -539,15 +539,15 @@ export const checkBetaOrgServiceScope: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaOverloadedError` API schema.
+ * OverloadedError
  */
 export interface BetaOverloadedError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "overloaded_error";
   [key: string]: any;
@@ -559,15 +559,15 @@ export const checkBetaOverloadedError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaPermissionError` API schema.
+ * PermissionError
  */
 export interface BetaPermissionError {
   /**
-   * Required `string` value serialized in the `message` wire field.
+   * Message
    */
   message: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "permission_error";
   [key: string]: any;
@@ -579,19 +579,19 @@ export const checkBetaPermissionError: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaPlainTextSource` API schema.
+ * PlainTextSource
  */
 export interface BetaPlainTextSource {
   /**
-   * Required `string` value serialized in the `data` wire field.
+   * Data
    */
   data: string;
   /**
-   * Required `string` value serialized in the `media_type` wire field.
+   * Media Type
    */
   mediaType: "text/plain";
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text";
 }

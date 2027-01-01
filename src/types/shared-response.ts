@@ -8,35 +8,35 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkResponseCodeExecutionOutputBlock } from "./shared-response-code";
 
 /**
- * Typed representation of the `ResponseCharLocationCitation` API schema.
+ * ResponseCharLocationCitation
  */
 export interface ResponseCharLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_char_index` wire field.
+   * End Char Index
    */
   endCharIndex: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
-   * Required `integer` value serialized in the `start_char_index` wire field.
+   * Start Char Index
    */
   startCharIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "char_location";
   [key: string]: any;
@@ -55,11 +55,11 @@ export const checkResponseCharLocationCitation: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `ResponseCitationsConfig` API schema.
+ * ResponseCitationsConfig
  */
 export interface ResponseCitationsConfig {
   /**
-   * Required `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled: boolean;
   [key: string]: any;
@@ -75,11 +75,11 @@ export const checkResponseCitationsConfig: ResponseCheck = (value, path) => {
  */
 export interface ResponseContainerUploadBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "container_upload";
   [key: string]: any;
@@ -91,7 +91,7 @@ export const checkResponseContainerUploadBlock: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `ResponseContentBlockLocationCitation` API schema.
+ * ResponseContentBlockLocationCitation
  */
 export interface ResponseContentBlockLocationCitation {
   /**
@@ -104,11 +104,11 @@ export interface ResponseContentBlockLocationCitation {
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
@@ -118,7 +118,7 @@ export interface ResponseContentBlockLocationCitation {
    */
   endBlockIndex: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
@@ -126,7 +126,7 @@ export interface ResponseContentBlockLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_location";
   [key: string]: any;
@@ -149,23 +149,23 @@ export const checkResponseContentBlockLocationCitation: ResponseCheck = (value, 
  */
 export interface ResponseEncryptedCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseCodeExecutionOutputBlock[];
   /**
-   * Required `string` value serialized in the `encrypted_stdout` wire field.
+   * Encrypted Stdout
    */
   encryptedStdout: string;
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "encrypted_code_execution_result";
   [key: string]: any;
@@ -178,35 +178,35 @@ export const checkResponseEncryptedCodeExecutionResultBlock: ResponseCheck = (va
 };
 
 /**
- * Typed representation of the `ResponsePageLocationCitation` API schema.
+ * ResponsePageLocationCitation
  */
 export interface ResponsePageLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_page_number` wire field.
+   * End Page Number
    */
   endPageNumber: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
-   * Required `integer` value serialized in the `start_page_number` wire field.
+   * Start Page Number
    */
   startPageNumber: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "page_location";
   [key: string]: any;
@@ -225,7 +225,7 @@ export const checkResponsePageLocationCitation: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `ResponseRedactedThinkingBlock` API schema.
+ * ResponseRedactedThinkingBlock
  */
 export interface ResponseRedactedThinkingBlock {
   /**
@@ -238,7 +238,7 @@ export interface ResponseRedactedThinkingBlock {
    */
   data: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "redacted_thinking";
   [key: string]: any;
@@ -250,7 +250,7 @@ export const checkResponseRedactedThinkingBlock: ResponseCheck = (value, path) =
 };
 
 /**
- * Typed representation of the `ResponseSearchResultLocationCitation` API schema.
+ * ResponseSearchResultLocationCitation
  */
 export interface ResponseSearchResultLocationCitation {
   /**
@@ -275,7 +275,7 @@ export interface ResponseSearchResultLocationCitation {
    */
   searchResultIndex: number;
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
@@ -283,11 +283,11 @@ export interface ResponseSearchResultLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result_location";
   [key: string]: any;
@@ -307,7 +307,7 @@ export const checkResponseSearchResultLocationCitation: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `ResponseThinkingBlock` API schema.
+ * ResponseThinkingBlock
  */
 export interface ResponseThinkingBlock {
   /**
@@ -325,7 +325,7 @@ export interface ResponseThinkingBlock {
    */
   thinking: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking";
   [key: string]: any;

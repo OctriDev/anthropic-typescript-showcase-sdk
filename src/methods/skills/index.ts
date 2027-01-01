@@ -61,24 +61,7 @@ export function createSkills(
         method: "POST",
         path: `/v1/skills`,
         operationId: "createSkills",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -93,10 +76,13 @@ export function createSkills(
         contentType: "multipart/form-data",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkSkill), "Skill") as Skill),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkSkill), "Skill") as Skill,
+        ),
+        response.data,
       ),
   );
 }
@@ -117,7 +103,7 @@ function _listSkills(
 ): SdkPromise<SdkResource<ListSkillsResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -125,24 +111,7 @@ function _listSkills(
         method: "GET",
         path: `/v1/skills`,
         operationId: "listSkills",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -157,17 +126,17 @@ function _listSkills(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListSkillsResponse),
+              checkResponse(response.data, checkListSkillsResponse),
               "ListSkillsResponse",
             ) as ListSkillsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -203,8 +172,8 @@ export async function* listSkills(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -219,10 +188,10 @@ export async function* listSkillsPages(
     const _page = await _listSkills(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -258,24 +227,7 @@ export function retrieveSkills(
         method: "GET",
         path: `/v1/skills/${encodePathSegment(skillId, "skill_id")}`,
         operationId: "retrieveSkills",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -284,10 +236,13 @@ export function retrieveSkills(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => fromWire(checkResponse(_resp.data, checkSkill), "Skill") as Skill),
-        _resp.data,
+        sdkDecode(
+          response,
+          () => fromWire(checkResponse(response.data, checkSkill), "Skill") as Skill,
+        ),
+        response.data,
       ),
   );
 }
@@ -321,24 +276,7 @@ export function deleteSkills(
         method: "DELETE",
         path: `/v1/skills/${encodePathSegment(skillId, "skill_id")}`,
         operationId: "deleteSkills",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -347,10 +285,10 @@ export function deleteSkills(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkDeletedSkill)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkDeletedSkill)),
+        response.data,
       ),
   );
 }

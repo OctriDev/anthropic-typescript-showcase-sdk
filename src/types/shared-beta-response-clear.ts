@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaResponseClearThinking20251015Edit` API schema.
+ * ResponseClearThinking20251015Edit
  */
 export interface BetaResponseClearThinking20251015Edit {
   /**
@@ -28,7 +28,7 @@ export const checkBetaResponseClearThinking20251015Edit: ResponseCheck = (value,
 };
 
 /**
- * Typed representation of the `BetaResponseClearToolUses20250919Edit` API schema.
+ * ResponseClearToolUses20250919Edit
  */
 export interface BetaResponseClearToolUses20250919Edit {
   /**

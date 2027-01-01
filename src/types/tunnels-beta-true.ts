@@ -43,11 +43,11 @@ export const checkBetaListTunnelsResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaTunnelListResponse` API schema.
+ * TunnelListResponse
  */
 export interface BetaTunnelListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaOrganizationTunnel[];
   /**

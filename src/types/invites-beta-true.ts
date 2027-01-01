@@ -8,7 +8,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaInviteSchema } from "./shared-beta-invite";
 
 /**
- * Typed representation of the `BetaCreateInviteParams` API schema.
+ * CreateInviteParams
  */
 export interface BetaCreateInviteParams {
   /**
@@ -32,11 +32,11 @@ export interface BetaCreateInviteParams {
 }
 
 /**
- * Typed representation of the `BetaListResponse_InviteSchema_` API schema.
+ * ListResponse[InviteSchema]
  */
 export interface BetaListResponse_InviteSchema_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaInviteSchema[];
   /**

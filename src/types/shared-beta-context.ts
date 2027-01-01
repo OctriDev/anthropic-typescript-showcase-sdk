@@ -46,7 +46,7 @@ export const checkBetaContextManagementCapability: ResponseCheck = (value, path)
 };
 
 /**
- * Typed representation of the `BetaContextManagementConfig` API schema.
+ * ContextManagementConfig
  */
 export interface BetaContextManagementConfig {
   /**

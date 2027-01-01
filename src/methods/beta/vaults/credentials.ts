@@ -79,23 +79,7 @@ export function createBetaVaultsCredentials(
         method: "POST",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials?beta=true`,
         operationId: "createBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -112,17 +96,17 @@ export function createBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsCredential),
+              checkResponse(response.data, checkBetaManagedAgentsCredential),
               "BetaManagedAgentsCredential",
             ) as BetaManagedAgentsCredential,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -156,23 +140,7 @@ function _listBetaVaultsCredentials(
         method: "GET",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials?beta=true`,
         operationId: "listBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -189,17 +157,17 @@ function _listBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListCredentialsResponse),
+              checkResponse(response.data, checkBetaManagedAgentsListCredentialsResponse),
               "BetaManagedAgentsListCredentialsResponse",
             ) as BetaManagedAgentsListCredentialsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -237,8 +205,8 @@ export async function* listBetaVaultsCredentials(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -257,10 +225,10 @@ export async function* listBetaVaultsCredentialsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -303,23 +271,7 @@ export function retrieveBetaVaultsCredentials(
         method: "GET",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials/${encodePathSegment(credentialId, "credential_id")}?beta=true`,
         operationId: "retrieveBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -331,17 +283,17 @@ export function retrieveBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsCredential),
+              checkResponse(response.data, checkBetaManagedAgentsCredential),
               "BetaManagedAgentsCredential",
             ) as BetaManagedAgentsCredential,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -393,23 +345,7 @@ export function updateBetaVaultsCredentials(
         method: "POST",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials/${encodePathSegment(credentialId, "credential_id")}?beta=true`,
         operationId: "updateBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -426,17 +362,17 @@ export function updateBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsCredential),
+              checkResponse(response.data, checkBetaManagedAgentsCredential),
               "BetaManagedAgentsCredential",
             ) as BetaManagedAgentsCredential,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -474,23 +410,7 @@ export function deleteBetaVaultsCredentials(
         method: "DELETE",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials/${encodePathSegment(credentialId, "credential_id")}?beta=true`,
         operationId: "deleteBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -502,10 +422,12 @@ export function deleteBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaManagedAgentsDeletedCredential)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBetaManagedAgentsDeletedCredential),
+        ),
+        response.data,
       ),
   );
 }
@@ -546,23 +468,7 @@ export function archiveBetaVaultsCredentials(
         method: "POST",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials/${encodePathSegment(credentialId, "credential_id")}/archive?beta=true`,
         operationId: "archiveBetaVaultsCredentials",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -574,17 +480,17 @@ export function archiveBetaVaultsCredentials(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsCredential),
+              checkResponse(response.data, checkBetaManagedAgentsCredential),
               "BetaManagedAgentsCredential",
             ) as BetaManagedAgentsCredential,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -627,23 +533,7 @@ export function validateBetaVaultsCredentialsMcpOauth(
         method: "POST",
         path: `/v1/vaults/${encodePathSegment(vaultId, "vault_id")}/credentials/${encodePathSegment(credentialId, "credential_id")}/mcp_oauth_validate?beta=true`,
         operationId: "validateBetaVaultsCredentialsMcpOauth",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -655,17 +545,17 @@ export function validateBetaVaultsCredentialsMcpOauth(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsCredentialValidation),
+              checkResponse(response.data, checkBetaManagedAgentsCredentialValidation),
               "BetaManagedAgentsCredentialValidation",
             ) as BetaManagedAgentsCredentialValidation,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

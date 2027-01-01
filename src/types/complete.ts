@@ -6,7 +6,7 @@ import type { Metadata, Model } from "./shared";
 import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `CompletionRequest` API schema.
+ * CompletionRequest
  */
 export interface CompletionRequest {
   /**
@@ -84,7 +84,7 @@ export interface CompletionRequest {
 }
 
 /**
- * Typed representation of the `CompletionResponse` API schema.
+ * CompletionResponse
  *
  * @example {
  *   "completion": " Hello! My name is Claude.",

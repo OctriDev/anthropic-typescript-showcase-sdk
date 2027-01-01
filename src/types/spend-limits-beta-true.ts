@@ -4,7 +4,7 @@
 import type { BetaUserScope } from "./shared-beta-user";
 
 /**
- * Typed representation of the `BetaSetSpendLimitParams` API schema.
+ * SetSpendLimitParams
  */
 export interface BetaSetSpendLimitParams {
   /**
@@ -15,7 +15,7 @@ export interface BetaSetSpendLimitParams {
    */
   amount: string | null;
   /**
-   * Optional enumerated value serialized in the `period` wire field.
+   * Period
    */
   period?: "daily" | "monthly" | "weekly" | (string & {});
   /**

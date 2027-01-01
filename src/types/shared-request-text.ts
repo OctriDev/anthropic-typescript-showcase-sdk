@@ -16,7 +16,7 @@ import type { RequestWebSearchResultLocationCitation } from "./shared-request-we
 import type { TextEditorCodeExecutionToolResultErrorCode } from "./shared-text";
 
 /**
- * Typed representation of the `RequestTextBlock` API schema.
+ * RequestTextBlock
  */
 export interface RequestTextBlock {
   /**
@@ -24,15 +24,15 @@ export interface RequestTextBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Optional array value serialized in the `citations` wire field.
+   * Citations
    */
   citations?: RequestTextBlockCitationsItem[] | null;
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text";
 }
@@ -54,51 +54,51 @@ export type RequestTextBlockCitationsItem =
   | UnknownRequestTextBlockCitationsItem;
 
 /**
- * Typed representation of the `RequestTextEditorCodeExecutionCreateResultBlock` API schema.
+ * RequestTextEditorCodeExecutionCreateResultBlock
  */
 export interface RequestTextEditorCodeExecutionCreateResultBlock {
   /**
-   * Required `boolean` value serialized in the `is_file_update` wire field.
+   * Is File Update
    */
   isFileUpdate: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_create_result";
 }
 
 /**
- * Typed representation of the `RequestTextEditorCodeExecutionStrReplaceResultBlock` API schema.
+ * RequestTextEditorCodeExecutionStrReplaceResultBlock
  */
 export interface RequestTextEditorCodeExecutionStrReplaceResultBlock {
   /**
-   * Optional array value serialized in the `lines` wire field.
+   * Lines
    */
   lines?: string[] | null;
   /**
-   * Optional `integer` value serialized in the `new_lines` wire field.
+   * New Lines
    */
   newLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `new_start` wire field.
+   * New Start
    */
   newStart?: number | null;
   /**
-   * Optional `integer` value serialized in the `old_lines` wire field.
+   * Old Lines
    */
   oldLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `old_start` wire field.
+   * Old Start
    */
   oldStart?: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_str_replace_result";
 }
 
 /**
- * Typed representation of the `RequestTextEditorCodeExecutionToolResultBlock` API schema.
+ * RequestTextEditorCodeExecutionToolResultBlock
  */
 export interface RequestTextEditorCodeExecutionToolResultBlock {
   /**
@@ -106,15 +106,15 @@ export interface RequestTextEditorCodeExecutionToolResultBlock {
    */
   cacheControl?: CacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: RequestTextEditorCodeExecutionToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result";
 }
@@ -135,49 +135,49 @@ export type RequestTextEditorCodeExecutionToolResultBlockContent =
   | UnknownRequestTextEditorCodeExecutionToolResultBlockContent;
 
 /**
- * Typed representation of the `RequestTextEditorCodeExecutionToolResultError` API schema.
+ * RequestTextEditorCodeExecutionToolResultError
  */
 export interface RequestTextEditorCodeExecutionToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * TextEditorCodeExecutionToolResultErrorCode
    */
   errorCode: TextEditorCodeExecutionToolResultErrorCode;
   /**
-   * Optional `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_tool_result_error";
 }
 
 /**
- * Typed representation of the `RequestTextEditorCodeExecutionViewResultBlock` API schema.
+ * RequestTextEditorCodeExecutionViewResultBlock
  */
 export interface RequestTextEditorCodeExecutionViewResultBlock {
   /**
-   * Required `string` value serialized in the `content` wire field.
+   * Content
    */
   content: string;
   /**
-   * Required enumerated value serialized in the `file_type` wire field.
+   * File Type
    */
   fileType: "text" | "image" | "pdf" | (string & {});
   /**
-   * Optional `integer` value serialized in the `num_lines` wire field.
+   * Num Lines
    */
   numLines?: number | null;
   /**
-   * Optional `integer` value serialized in the `start_line` wire field.
+   * Start Line
    */
   startLine?: number | null;
   /**
-   * Optional `integer` value serialized in the `total_lines` wire field.
+   * Total Lines
    */
   totalLines?: number | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_editor_code_execution_view_result";
 }

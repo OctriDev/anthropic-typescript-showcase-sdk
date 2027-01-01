@@ -85,23 +85,7 @@ export function createBetaMemoryStoresMemories(
         method: "POST",
         path: `/v1/memory_stores/${encodePathSegment(memoryStoreId, "memory_store_id")}/memories?beta=true`,
         operationId: "createBetaMemoryStoresMemories",
-        errors: {
-          "400": "BetaManagedAgentsErrorResponse",
-          "401": "BetaManagedAgentsErrorResponse",
-          "403": "BetaManagedAgentsErrorResponse",
-          "404": "BetaManagedAgentsErrorResponse",
-          "408": "BetaManagedAgentsErrorResponse",
-          "409": "BetaManagedAgentsErrorResponse",
-          "412": "BetaManagedAgentsErrorResponse",
-          "413": "BetaManagedAgentsErrorResponse",
-          "429": "BetaManagedAgentsErrorResponse",
-          "431": "BetaManagedAgentsErrorResponse",
-          "499": "BetaManagedAgentsErrorResponse",
-          "500": "BetaManagedAgentsErrorResponse",
-          "501": "BetaManagedAgentsErrorResponse",
-          "503": "BetaManagedAgentsErrorResponse",
-          "504": "BetaManagedAgentsErrorResponse",
-        },
+        errors: "BetaManagedAgentsErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -121,17 +105,17 @@ export function createBetaMemoryStoresMemories(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsMemory),
+              checkResponse(response.data, checkBetaManagedAgentsMemory),
               "BetaManagedAgentsMemory",
             ) as BetaManagedAgentsMemory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -169,23 +153,7 @@ function _listBetaMemoryStoresMemories(
         method: "GET",
         path: `/v1/memory_stores/${encodePathSegment(memoryStoreId, "memory_store_id")}/memories?beta=true`,
         operationId: "listBetaMemoryStoresMemories",
-        errors: {
-          "400": "BetaManagedAgentsErrorResponse",
-          "401": "BetaManagedAgentsErrorResponse",
-          "403": "BetaManagedAgentsErrorResponse",
-          "404": "BetaManagedAgentsErrorResponse",
-          "408": "BetaManagedAgentsErrorResponse",
-          "409": "BetaManagedAgentsErrorResponse",
-          "412": "BetaManagedAgentsErrorResponse",
-          "413": "BetaManagedAgentsErrorResponse",
-          "429": "BetaManagedAgentsErrorResponse",
-          "431": "BetaManagedAgentsErrorResponse",
-          "499": "BetaManagedAgentsErrorResponse",
-          "500": "BetaManagedAgentsErrorResponse",
-          "501": "BetaManagedAgentsErrorResponse",
-          "503": "BetaManagedAgentsErrorResponse",
-          "504": "BetaManagedAgentsErrorResponse",
-        },
+        errors: "BetaManagedAgentsErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -204,17 +172,17 @@ function _listBetaMemoryStoresMemories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListMemoriesResult),
+              checkResponse(response.data, checkBetaManagedAgentsListMemoriesResult),
               "BetaManagedAgentsListMemoriesResult",
             ) as BetaManagedAgentsListMemoriesResult,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -263,8 +231,8 @@ export async function* listBetaMemoryStoresMemories(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -283,10 +251,10 @@ export async function* listBetaMemoryStoresMemoriesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -332,23 +300,7 @@ export function retrieveBetaMemoryStoresMemories(
         method: "GET",
         path: `/v1/memory_stores/${encodePathSegment(memoryStoreId, "memory_store_id")}/memories/${encodePathSegment(memoryId, "memory_id")}?beta=true`,
         operationId: "retrieveBetaMemoryStoresMemories",
-        errors: {
-          "400": "BetaManagedAgentsErrorResponse",
-          "401": "BetaManagedAgentsErrorResponse",
-          "403": "BetaManagedAgentsErrorResponse",
-          "404": "BetaManagedAgentsErrorResponse",
-          "408": "BetaManagedAgentsErrorResponse",
-          "409": "BetaManagedAgentsErrorResponse",
-          "412": "BetaManagedAgentsErrorResponse",
-          "413": "BetaManagedAgentsErrorResponse",
-          "429": "BetaManagedAgentsErrorResponse",
-          "431": "BetaManagedAgentsErrorResponse",
-          "499": "BetaManagedAgentsErrorResponse",
-          "500": "BetaManagedAgentsErrorResponse",
-          "501": "BetaManagedAgentsErrorResponse",
-          "503": "BetaManagedAgentsErrorResponse",
-          "504": "BetaManagedAgentsErrorResponse",
-        },
+        errors: "BetaManagedAgentsErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -363,17 +315,17 @@ export function retrieveBetaMemoryStoresMemories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsMemory),
+              checkResponse(response.data, checkBetaManagedAgentsMemory),
               "BetaManagedAgentsMemory",
             ) as BetaManagedAgentsMemory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -435,23 +387,7 @@ export function updateBetaMemoryStoresMemories(
         method: "POST",
         path: `/v1/memory_stores/${encodePathSegment(memoryStoreId, "memory_store_id")}/memories/${encodePathSegment(memoryId, "memory_id")}?beta=true`,
         operationId: "updateBetaMemoryStoresMemories",
-        errors: {
-          "400": "BetaManagedAgentsErrorResponse",
-          "401": "BetaManagedAgentsErrorResponse",
-          "403": "BetaManagedAgentsErrorResponse",
-          "404": "BetaManagedAgentsErrorResponse",
-          "408": "BetaManagedAgentsErrorResponse",
-          "409": "BetaManagedAgentsErrorResponse",
-          "412": "BetaManagedAgentsErrorResponse",
-          "413": "BetaManagedAgentsErrorResponse",
-          "429": "BetaManagedAgentsErrorResponse",
-          "431": "BetaManagedAgentsErrorResponse",
-          "499": "BetaManagedAgentsErrorResponse",
-          "500": "BetaManagedAgentsErrorResponse",
-          "501": "BetaManagedAgentsErrorResponse",
-          "503": "BetaManagedAgentsErrorResponse",
-          "504": "BetaManagedAgentsErrorResponse",
-        },
+        errors: "BetaManagedAgentsErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -471,17 +407,17 @@ export function updateBetaMemoryStoresMemories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsMemory),
+              checkResponse(response.data, checkBetaManagedAgentsMemory),
               "BetaManagedAgentsMemory",
             ) as BetaManagedAgentsMemory,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -527,23 +463,7 @@ export function deleteBetaMemoryStoresMemories(
         method: "DELETE",
         path: `/v1/memory_stores/${encodePathSegment(memoryStoreId, "memory_store_id")}/memories/${encodePathSegment(memoryId, "memory_id")}?beta=true`,
         operationId: "deleteBetaMemoryStoresMemories",
-        errors: {
-          "400": "BetaManagedAgentsErrorResponse",
-          "401": "BetaManagedAgentsErrorResponse",
-          "403": "BetaManagedAgentsErrorResponse",
-          "404": "BetaManagedAgentsErrorResponse",
-          "408": "BetaManagedAgentsErrorResponse",
-          "409": "BetaManagedAgentsErrorResponse",
-          "412": "BetaManagedAgentsErrorResponse",
-          "413": "BetaManagedAgentsErrorResponse",
-          "429": "BetaManagedAgentsErrorResponse",
-          "431": "BetaManagedAgentsErrorResponse",
-          "499": "BetaManagedAgentsErrorResponse",
-          "500": "BetaManagedAgentsErrorResponse",
-          "501": "BetaManagedAgentsErrorResponse",
-          "503": "BetaManagedAgentsErrorResponse",
-          "504": "BetaManagedAgentsErrorResponse",
-        },
+        errors: "BetaManagedAgentsErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -563,10 +483,12 @@ export function deleteBetaMemoryStoresMemories(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaManagedAgentsDeletedMemory)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBetaManagedAgentsDeletedMemory),
+        ),
+        response.data,
       ),
   );
 }

@@ -4,7 +4,7 @@
 import { type ResponseCheck, checkItems, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaFileDeleteResponse` API schema.
+ * FileDeleteResponse
  */
 export interface BetaFileDeleteResponse {
   /**
@@ -26,7 +26,7 @@ export const checkBetaFileDeleteResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `FileDeleteResponse` API schema.
+ * FileDeleteResponse
  */
 export interface FileDeleteResponse {
   /**
@@ -48,7 +48,7 @@ export const checkFileDeleteResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `FileListResponse` API schema.
+ * FileListResponse
  */
 export interface FileListResponse {
   /**
@@ -69,7 +69,7 @@ export const checkFileListResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `FileMetadataSchema` API schema.
+ * FileMetadataSchema
  */
 export interface FileMetadataSchema {
   /**

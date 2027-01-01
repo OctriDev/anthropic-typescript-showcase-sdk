@@ -4,9 +4,9 @@
 import type {
   BetaManagedAgentsFileResource,
   BetaManagedAgentsGitHubRepositoryResource,
-} from "./shared-beta-managed-agents-file-resource";
+} from "./shared-beta-managed-agents-effort-high";
 
-import type { BetaManagedAgentsMemoryStoreResource } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import type { BetaManagedAgentsMemoryStoreResource } from "./shared-beta-managed-agents-memory-store-resource";
 
 import {
   type ResponseCheck,
@@ -18,9 +18,9 @@ import {
 import {
   checkBetaManagedAgentsFileResource,
   checkBetaManagedAgentsGitHubRepositoryResource,
-} from "./shared-beta-managed-agents-file-resource";
+} from "./shared-beta-managed-agents-effort-high";
 
-import { checkBetaManagedAgentsMemoryStoreResource } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import { checkBetaManagedAgentsMemoryStoreResource } from "./shared-beta-managed-agents-memory-store-resource";
 
 /**
  * Confirmation of resource deletion.
@@ -28,13 +28,7 @@ import { checkBetaManagedAgentsMemoryStoreResource } from "./shared-beta-managed
  * @example {"type":"session_resource_deleted","id":"sesrsc_011CZkZBJq5dWxk9fVLNcPht"}
  */
 export interface BetaManagedAgentsDeleteSessionResource {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_resource_deleted" | (string & {});
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
 }
 

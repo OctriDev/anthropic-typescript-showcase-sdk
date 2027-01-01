@@ -10,7 +10,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaServiceAccount } from "./shared-beta-service";
 
 /**
- * Typed representation of the `BetaServiceAccountCreateParams` API schema.
+ * ServiceAccountCreateParams
  */
 export interface BetaServiceAccountCreateParams {
   /**
@@ -28,11 +28,11 @@ export interface BetaServiceAccountCreateParams {
 }
 
 /**
- * Typed representation of the `BetaServiceAccountListResponse` API schema.
+ * ServiceAccountListResponse
  */
 export interface BetaServiceAccountListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaServiceAccount[];
   /**
@@ -50,7 +50,7 @@ export const checkBetaServiceAccountListResponse: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberCreateParams` API schema.
+ * ServiceAccountWorkspaceMemberCreateParams
  */
 export interface BetaServiceAccountWorkspaceMemberCreateParams {
   /**

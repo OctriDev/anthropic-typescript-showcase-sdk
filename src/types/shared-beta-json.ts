@@ -2,7 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaJsonOutputFormat` API schema.
+ * JsonOutputFormat
  */
 export interface BetaJsonOutputFormat {
   /**
@@ -10,14 +10,11 @@ export interface BetaJsonOutputFormat {
    */
   schema: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "json_schema";
 }
 
-/**
- * Typed representation of the `BetaJsonValue` API schema.
- */
 export interface BetaJsonValue {
   [key: string]: any;
 }

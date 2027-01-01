@@ -16,11 +16,11 @@ export type BashCodeExecutionToolResultErrorCode =
   | (string & {});
 
 /**
- * Typed representation of the `BashTool_20250124` API schema.
+ * BashTool_20250124
  */
 export interface BashTool_20250124 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: AllowedCaller[];
   /**
@@ -32,7 +32,7 @@ export interface BashTool_20250124 {
    */
   deferLoading?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: JsonValue }[];
   /**
@@ -46,7 +46,7 @@ export interface BashTool_20250124 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "bash_20250124";
 }

@@ -47,7 +47,7 @@ export interface BetaServiceAccount {
    */
   organizationRole: "admin" | "developer" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "service_account";
   /**
@@ -93,7 +93,7 @@ export interface BetaServiceAccountTarget {
    */
   serviceAccountName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "service_account";
 }
@@ -104,7 +104,7 @@ export const checkBetaServiceAccountTarget: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMember` API schema.
+ * ServiceAccountWorkspaceMember
  */
 export interface BetaServiceAccountWorkspaceMember {
   /**
@@ -122,7 +122,7 @@ export interface BetaServiceAccountWorkspaceMember {
    */
   serviceAccountId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "service_account_workspace_member";
   /**
@@ -143,7 +143,7 @@ export const checkBetaServiceAccountWorkspaceMember: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberDeleteResponse` API schema.
+ * ServiceAccountWorkspaceMemberDeleteResponse
  */
 export interface BetaServiceAccountWorkspaceMemberDeleteResponse {
   /**
@@ -151,7 +151,7 @@ export interface BetaServiceAccountWorkspaceMemberDeleteResponse {
    */
   serviceAccountId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "service_account_workspace_member_deleted";
   /**
@@ -170,11 +170,11 @@ export const checkBetaServiceAccountWorkspaceMemberDeleteResponse: ResponseCheck
 };
 
 /**
- * Typed representation of the `BetaServiceAccountWorkspaceMemberListResponse` API schema.
+ * ServiceAccountWorkspaceMemberListResponse
  */
 export interface BetaServiceAccountWorkspaceMemberListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaServiceAccountWorkspaceMember[];
   /**

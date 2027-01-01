@@ -6,7 +6,7 @@ import type { BetaOrganizationRoleSchema } from "./shared-beta-organization";
 import { type ResponseCheck, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaInviteSchema` API schema.
+ * InviteSchema
  */
 export interface BetaInviteSchema {
   /**

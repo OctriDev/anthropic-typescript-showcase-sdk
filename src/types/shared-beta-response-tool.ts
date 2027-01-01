@@ -25,15 +25,15 @@ import {
 } from "./shared-beta-server";
 
 /**
- * Typed representation of the `BetaResponseToolReferenceBlock` API schema.
+ * ResponseToolReferenceBlock
  */
 export interface BetaResponseToolReferenceBlock {
   /**
-   * Required `string` value serialized in the `tool_name` wire field.
+   * Tool Name
    */
   toolName: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_reference";
   [key: string]: any;
@@ -45,19 +45,19 @@ export const checkBetaResponseToolReferenceBlock: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `BetaResponseToolSearchToolResultBlock` API schema.
+ * ResponseToolSearchToolResultBlock
  */
 export interface BetaResponseToolSearchToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaResponseToolSearchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result";
   [key: string]: any;
@@ -100,19 +100,19 @@ export const checkBetaResponseToolSearchToolResultBlockContent: ResponseCheck = 
 };
 
 /**
- * Typed representation of the `BetaResponseToolSearchToolResultError` API schema.
+ * ResponseToolSearchToolResultError
  */
 export interface BetaResponseToolSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * ToolSearchToolResultErrorCode
    */
   errorCode: BetaToolSearchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `error_message` wire field.
+   * Error Message
    */
   errorMessage: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_result_error";
   [key: string]: any;
@@ -125,15 +125,15 @@ export const checkBetaResponseToolSearchToolResultError: ResponseCheck = (value,
 };
 
 /**
- * Typed representation of the `BetaResponseToolSearchToolSearchResultBlock` API schema.
+ * ResponseToolSearchToolSearchResultBlock
  */
 export interface BetaResponseToolSearchToolSearchResultBlock {
   /**
-   * Required array value serialized in the `tool_references` wire field.
+   * Tool References
    */
   toolReferences: BetaResponseToolReferenceBlock[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_search_tool_search_result";
   [key: string]: any;
@@ -146,23 +146,23 @@ export const checkBetaResponseToolSearchToolSearchResultBlock: ResponseCheck = (
 };
 
 /**
- * Typed representation of the `BetaResponseToolUseBlock` API schema.
+ * ResponseToolUseBlock
  */
 export interface BetaResponseToolUseBlock {
   /**
-   * Optional API value serialized in the `caller` wire field.
+   * Caller
    */
   caller?: BetaResponseToolUseBlockCaller;
   /**
-   * Required `string` value serialized in the `id` wire field.
+   * Id
    */
   id: string;
   /**
-   * Required object value serialized in the `input` wire field.
+   * Input
    */
   input: { [key: string]: unknown };
   /**
-   * Required `string` value serialized in the `name` wire field.
+   * Name
    */
   name: string;
   /**
@@ -170,7 +170,7 @@ export interface BetaResponseToolUseBlock {
    */
   toolsetName?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "tool_use";
   [key: string]: any;

@@ -58,7 +58,7 @@ export function listModels(
 ): SdkPromise<SdkResource<ListResponse_ModelInfo_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -66,24 +66,7 @@ export function listModels(
         method: "GET",
         path: `/v1/models`,
         operationId: "listModels",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -101,17 +84,17 @@ export function listModels(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListResponse_ModelInfo_),
+              checkResponse(response.data, checkListResponse_ModelInfo_),
               "ListResponse_ModelInfo_",
             ) as ListResponse_ModelInfo_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -148,24 +131,7 @@ export function retrieveModels(
         method: "GET",
         path: `/v1/models/${encodePathSegment(modelId, "model_id")}`,
         operationId: "retrieveModels",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -177,13 +143,13 @@ export function retrieveModels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkModelInfo), "ModelInfo") as ModelInfo,
+          response,
+          () => fromWire(checkResponse(response.data, checkModelInfo), "ModelInfo") as ModelInfo,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

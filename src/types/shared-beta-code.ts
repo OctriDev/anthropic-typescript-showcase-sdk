@@ -6,11 +6,11 @@ import type { BetaAllowedCaller } from "./shared-beta-allowed";
 import type { BetaCacheControlEphemeral } from "./shared-beta-cache";
 
 /**
- * Typed representation of the `BetaCodeExecutionTool_20250522` API schema.
+ * CodeExecutionTool_20250522
  */
 export interface BetaCodeExecutionTool_20250522 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -32,17 +32,17 @@ export interface BetaCodeExecutionTool_20250522 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20250522";
 }
 
 /**
- * Typed representation of the `BetaCodeExecutionTool_20250825` API schema.
+ * CodeExecutionTool_20250825
  */
 export interface BetaCodeExecutionTool_20250825 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -64,7 +64,7 @@ export interface BetaCodeExecutionTool_20250825 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20250825";
 }
@@ -74,7 +74,7 @@ export interface BetaCodeExecutionTool_20250825 {
  */
 export interface BetaCodeExecutionTool_20260120 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -96,7 +96,7 @@ export interface BetaCodeExecutionTool_20260120 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20260120";
 }
@@ -106,7 +106,7 @@ export interface BetaCodeExecutionTool_20260120 {
  */
 export interface BetaCodeExecutionTool_20260521 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -128,7 +128,7 @@ export interface BetaCodeExecutionTool_20260521 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20260521";
 }

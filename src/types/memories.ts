@@ -11,9 +11,6 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  * `content` and `path`, the server returns 200 instead of 409.
  */
 export interface BetaManagedAgentsContentSha256Precondition {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "content_sha256";
   /**
    * Expected `content_sha256` of the stored memory (64 lowercase hexadecimal characters). Typically
@@ -31,9 +28,6 @@ export interface BetaManagedAgentsContentSha256Precondition {
  * deleted).
  */
 export interface BetaManagedAgentsDeletedMemory {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "memory_deleted" | (string & {});
   /**
    * ID of the deleted memory (a `mem_...` value).

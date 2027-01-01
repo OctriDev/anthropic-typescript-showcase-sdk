@@ -66,7 +66,7 @@ export function uploadBetaFiles(
 ): SdkPromise<SdkResource<BetaFileMetadataSchema>> {
   return sdkPromise(
     async () => {
-      if (expiresInSeconds != null) {
+      if (expiresInSeconds !== undefined) {
         validateRange("expires_in_seconds", expiresInSeconds, { min: 3600, max: 7776000 });
       }
 
@@ -74,24 +74,7 @@ export function uploadBetaFiles(
         method: "POST",
         path: `/v1/files?beta=true`,
         operationId: "uploadBetaFiles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -110,17 +93,17 @@ export function uploadBetaFiles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFileMetadataSchema),
+              checkResponse(response.data, checkBetaFileMetadataSchema),
               "BetaFileMetadataSchema",
             ) as BetaFileMetadataSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -143,7 +126,7 @@ function _listBetaFiles(
 ): SdkPromise<SdkResource<BetaFileListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -151,24 +134,7 @@ function _listBetaFiles(
         method: "GET",
         path: `/v1/files?beta=true`,
         operationId: "listBetaFiles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -187,17 +153,17 @@ function _listBetaFiles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFileListResponse),
+              checkResponse(response.data, checkBetaFileListResponse),
               "BetaFileListResponse",
             ) as BetaFileListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -238,8 +204,8 @@ export async function* listBetaFiles(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -254,10 +220,10 @@ export async function* listBetaFilesPages(
     const _page = await _listBetaFiles(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -296,24 +262,7 @@ export function retrieveBetaFiles(
         method: "GET",
         path: `/v1/files/${encodePathSegment(fileId, "file_id")}?beta=true`,
         operationId: "retrieveBetaFiles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -325,17 +274,17 @@ export function retrieveBetaFiles(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaFileMetadataSchema),
+              checkResponse(response.data, checkBetaFileMetadataSchema),
               "BetaFileMetadataSchema",
             ) as BetaFileMetadataSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -372,24 +321,7 @@ export function deleteBetaFiles(
         method: "DELETE",
         path: `/v1/files/${encodePathSegment(fileId, "file_id")}?beta=true`,
         operationId: "deleteBetaFiles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -401,10 +333,10 @@ export function deleteBetaFiles(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaFileDeleteResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaFileDeleteResponse)),
+        response.data,
       ),
   );
 }

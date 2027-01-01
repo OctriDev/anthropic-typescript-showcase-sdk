@@ -12,7 +12,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaAllConnectorsPermissionResource` API schema.
+ * AllConnectorsPermissionResource
  */
 export interface BetaAllConnectorsPermissionResource {
   /**
@@ -28,7 +28,7 @@ export const checkBetaAllConnectorsPermissionResource: ResponseCheck = (value, p
 };
 
 /**
- * Typed representation of the `BetaConnectorPermissionResource` API schema.
+ * ConnectorPermissionResource
  */
 export interface BetaConnectorPermissionResource {
   /**
@@ -48,7 +48,7 @@ export const checkBetaConnectorPermissionResource: ResponseCheck = (value, path)
 };
 
 /**
- * Typed representation of the `BetaConnectorScopePermissionResource` API schema.
+ * ConnectorScopePermissionResource
  */
 export interface BetaConnectorScopePermissionResource {
   /**
@@ -78,7 +78,7 @@ export const checkBetaConnectorScopePermissionResource: ResponseCheck = (value, 
 };
 
 /**
- * Typed representation of the `BetaConnectorToolPermissionResource` API schema.
+ * ConnectorToolPermissionResource
  */
 export interface BetaConnectorToolPermissionResource {
   /**
@@ -107,7 +107,7 @@ export const checkBetaConnectorToolPermissionResource: ResponseCheck = (value, p
 };
 
 /**
- * Typed representation of the `BetaOrganizationPermissionResource` API schema.
+ * OrganizationPermissionResource
  */
 export interface BetaOrganizationPermissionResource {
   /**
@@ -127,7 +127,7 @@ export const checkBetaOrganizationPermissionResource: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `BetaRbacRolePermission` API schema.
+ * RbacRolePermission
  */
 export interface BetaRbacRolePermission {
   /**
@@ -172,11 +172,11 @@ export const checkBetaRbacRolePermission: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaRbacRolePermissionList` API schema.
+ * RbacRolePermissionList
  */
 export interface BetaRbacRolePermissionList {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaRbacRolePermission[];
   /**

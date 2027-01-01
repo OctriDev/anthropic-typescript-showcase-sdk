@@ -10,11 +10,11 @@ export type BetaClaudeEnterpriseOrganizationRole =
   | (string & {});
 
 /**
- * Typed representation of the `BetaCompactionContentBlockDelta` API schema.
+ * CompactionContentBlockDelta
  */
 export interface BetaCompactionContentBlockDelta {
   /**
-   * Required `string` value serialized in the `content` wire field.
+   * Content
    */
   content: string | null;
   /**
@@ -22,7 +22,7 @@ export interface BetaCompactionContentBlockDelta {
    */
   encryptedContent: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "compaction_delta";
   [key: string]: any;
@@ -41,15 +41,15 @@ export type BetaErrorType =
   | (string & {});
 
 /**
- * Typed representation of the `BetaInputJsonContentBlockDelta` API schema.
+ * InputJsonContentBlockDelta
  */
 export interface BetaInputJsonContentBlockDelta {
   /**
-   * Required `string` value serialized in the `partial_json` wire field.
+   * Partial Json
    */
   partialJson: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "input_json_delta";
   [key: string]: any;
@@ -64,7 +64,7 @@ export type BetaRoleSchema =
   | (string & {});
 
 /**
- * Typed representation of the `BetaSignatureContentBlockDelta` API schema.
+ * SignatureContentBlockDelta
  */
 export interface BetaSignatureContentBlockDelta {
   /**
@@ -74,29 +74,29 @@ export interface BetaSignatureContentBlockDelta {
    */
   signature: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "signature_delta";
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaTextContentBlockDelta` API schema.
+ * TextContentBlockDelta
  */
 export interface BetaTextContentBlockDelta {
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "text_delta";
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaThinkingContentBlockDelta` API schema.
+ * ThinkingContentBlockDelta
  */
 export interface BetaThinkingContentBlockDelta {
   /**
@@ -114,7 +114,7 @@ export interface BetaThinkingContentBlockDelta {
    */
   thinking: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking_delta";
   [key: string]: any;

@@ -42,7 +42,7 @@ export const checkBetaAnalyticsUser: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaAnalyticsUserActor` API schema.
+ * AnalyticsUserActor
  */
 export interface BetaAnalyticsUserActor {
   /**

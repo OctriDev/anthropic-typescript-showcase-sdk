@@ -69,24 +69,7 @@ export function createBetaSkills(
         method: "POST",
         path: `/v1/skills?beta=true`,
         operationId: "createBetaSkills",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -104,13 +87,13 @@ export function createBetaSkills(
         contentType: "multipart/form-data",
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaSkill), "BetaSkill") as BetaSkill,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaSkill), "BetaSkill") as BetaSkill,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -132,7 +115,7 @@ function _listBetaSkills(
 ): SdkPromise<SdkResource<BetaListSkillsResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -140,24 +123,7 @@ function _listBetaSkills(
         method: "GET",
         path: `/v1/skills?beta=true`,
         operationId: "listBetaSkills",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -175,17 +141,17 @@ function _listBetaSkills(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListSkillsResponse),
+              checkResponse(response.data, checkBetaListSkillsResponse),
               "BetaListSkillsResponse",
             ) as BetaListSkillsResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -223,8 +189,8 @@ export async function* listBetaSkills(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -239,10 +205,10 @@ export async function* listBetaSkillsPages(
     const _page = await _listBetaSkills(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -280,24 +246,7 @@ export function retrieveBetaSkills(
         method: "GET",
         path: `/v1/skills/${encodePathSegment(skillId, "skill_id")}?beta=true`,
         operationId: "retrieveBetaSkills",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -309,13 +258,13 @@ export function retrieveBetaSkills(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaSkill), "BetaSkill") as BetaSkill,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaSkill), "BetaSkill") as BetaSkill,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -353,24 +302,7 @@ export function deleteBetaSkills(
         method: "DELETE",
         path: `/v1/skills/${encodePathSegment(skillId, "skill_id")}?beta=true`,
         operationId: "deleteBetaSkills",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -382,10 +314,10 @@ export function deleteBetaSkills(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeletedSkill)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkBetaDeletedSkill)),
+        response.data,
       ),
   );
 }

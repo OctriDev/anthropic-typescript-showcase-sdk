@@ -35,19 +35,19 @@ import {
 } from "./shared";
 
 /**
- * Typed representation of the `ErrorResponse` API schema.
+ * ErrorResponse
  */
 export interface ErrorResponse {
   /**
-   * Required API value serialized in the `error` wire field.
+   * Error
    */
   error: ErrorResponseError;
   /**
-   * Required `string` value serialized in the `request_id` wire field.
+   * Request Id
    */
   requestId: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "error";
   [key: string]: any;

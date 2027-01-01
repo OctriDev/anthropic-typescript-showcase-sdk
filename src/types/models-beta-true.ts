@@ -8,11 +8,11 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaModelInfo } from "./shared-beta-model";
 
 /**
- * Typed representation of the `BetaListResponse_ModelInfo_` API schema.
+ * ListResponse[ModelInfo]
  */
 export interface BetaListResponse_ModelInfo_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaModelInfo[];
   /**

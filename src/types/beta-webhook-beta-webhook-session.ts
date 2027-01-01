@@ -2,122 +2,77 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaWebhookSessionArchivedEventData` API schema.
+ * BetaWebhookSessionArchivedEventData
  */
 export interface BetaWebhookSessionArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.archived";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionBudgetReachedEventData` API schema.
+ * BetaWebhookSessionBudgetReachedEventData
  */
 export interface BetaWebhookSessionBudgetReachedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.budget_reached";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionCreatedEventData` API schema.
+ * BetaWebhookSessionCreatedEventData
  */
 export interface BetaWebhookSessionCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.created";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionDeletedEventData` API schema.
+ * BetaWebhookSessionDeletedEventData
  */
 export interface BetaWebhookSessionDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.deleted";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionIdledEventData` API schema.
+ * BetaWebhookSessionIdledEventData
  */
 export interface BetaWebhookSessionIdledEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.idled";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionOutcomeEvaluationEndedEventData` API schema.
+ * BetaWebhookSessionOutcomeEvaluationEndedEventData
  *
  * @example {
  *   "type": "session.outcome_evaluation_ended",
@@ -127,96 +82,60 @@ export interface BetaWebhookSessionIdledEventData {
  * }
  */
 export interface BetaWebhookSessionOutcomeEvaluationEndedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.outcome_evaluation_ended";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionPendingEventData` API schema.
+ * BetaWebhookSessionPendingEventData
  */
 export interface BetaWebhookSessionPendingEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.pending";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionRequiresActionEventData` API schema.
+ * BetaWebhookSessionRequiresActionEventData
  */
 export interface BetaWebhookSessionRequiresActionEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.requires_action";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionRunningEventData` API schema.
+ * BetaWebhookSessionRunningEventData
  */
 export interface BetaWebhookSessionRunningEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.running";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionStatusIdledEventData` API schema.
+ * BetaWebhookSessionStatusIdledEventData
  *
  * @example {
  *   "type": "session.status_idled",
@@ -226,113 +145,68 @@ export interface BetaWebhookSessionRunningEventData {
  * }
  */
 export interface BetaWebhookSessionStatusIdledEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.status_idled";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionStatusRescheduledEventData` API schema.
+ * BetaWebhookSessionStatusRescheduledEventData
  */
 export interface BetaWebhookSessionStatusRescheduledEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.status_rescheduled";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionStatusRunStartedEventData` API schema.
+ * BetaWebhookSessionStatusRunStartedEventData
  */
 export interface BetaWebhookSessionStatusRunStartedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.status_run_started";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionStatusTerminatedEventData` API schema.
+ * BetaWebhookSessionStatusTerminatedEventData
  */
 export interface BetaWebhookSessionStatusTerminatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.status_terminated";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionThreadCreatedEventData` API schema.
+ * BetaWebhookSessionThreadCreatedEventData
  */
 export interface BetaWebhookSessionThreadCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.thread_created";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the session thread this event refers to.
@@ -342,24 +216,15 @@ export interface BetaWebhookSessionThreadCreatedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionThreadIdledEventData` API schema.
+ * BetaWebhookSessionThreadIdledEventData
  */
 export interface BetaWebhookSessionThreadIdledEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.thread_idled";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the session thread this event refers to.
@@ -369,24 +234,15 @@ export interface BetaWebhookSessionThreadIdledEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionThreadTerminatedEventData` API schema.
+ * BetaWebhookSessionThreadTerminatedEventData
  */
 export interface BetaWebhookSessionThreadTerminatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.thread_terminated";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   /**
    * ID of the session thread this event refers to.
@@ -396,24 +252,15 @@ export interface BetaWebhookSessionThreadTerminatedEventData {
 }
 
 /**
- * Typed representation of the `BetaWebhookSessionUpdatedEventData` API schema.
+ * BetaWebhookSessionUpdatedEventData
  */
 export interface BetaWebhookSessionUpdatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "session.updated";
   /**
    * ID of the session that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }

@@ -53,39 +53,22 @@ export function deleteBetaOrganizationsRbacGroupsMembers(
         method: "DELETE",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}/members/${encodePathSegment(userId, "user_id")}?beta=true`,
         operationId: "deleteBetaOrganizationsRbacGroupsMembers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaDeleteRbacGroupMemberResponse),
+              checkResponse(response.data, checkBetaDeleteRbacGroupMemberResponse),
               "BetaDeleteRbacGroupMemberResponse",
             ) as BetaDeleteRbacGroupMemberResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -105,7 +88,7 @@ function _listBetaOrganizationsRbacGroupsMembers(
 ): SdkPromise<SdkResource<BetaRbacGroupMemberList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -113,24 +96,7 @@ function _listBetaOrganizationsRbacGroupsMembers(
         method: "GET",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}/members?beta=true`,
         operationId: "listBetaOrganizationsRbacGroupsMembers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -140,17 +106,17 @@ function _listBetaOrganizationsRbacGroupsMembers(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroupMemberList),
+              checkResponse(response.data, checkBetaRbacGroupMemberList),
               "BetaRbacGroupMemberList",
             ) as BetaRbacGroupMemberList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -181,8 +147,8 @@ export async function* listBetaOrganizationsRbacGroupsMembers(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -201,10 +167,10 @@ export async function* listBetaOrganizationsRbacGroupsMembersPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -234,24 +200,7 @@ export function createBetaOrganizationsRbacGroupsMembers(
         method: "POST",
         path: `/v1/organizations/rbac_groups/${encodePathSegment(groupId, "group_id")}/members?beta=true`,
         operationId: "createBetaOrganizationsRbacGroupsMembers",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -259,17 +208,17 @@ export function createBetaOrganizationsRbacGroupsMembers(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacGroupMember),
+              checkResponse(response.data, checkBetaRbacGroupMember),
               "BetaRbacGroupMember",
             ) as BetaRbacGroupMember,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

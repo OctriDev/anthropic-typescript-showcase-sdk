@@ -132,7 +132,7 @@ export const checkBetaAnalyticsPluginCoworkMetrics: ResponseCheck = (value) => {
  */
 export interface BetaAnalyticsPluginsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsPluginActivity[];
   /**

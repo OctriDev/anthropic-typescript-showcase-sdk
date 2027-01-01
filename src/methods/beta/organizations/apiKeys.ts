@@ -45,35 +45,18 @@ export function retrieveBetaOrganizationsApiKeys(
         method: "GET",
         path: `/v1/organizations/api_keys/${encodePathSegment(apiKeyId, "api_key_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsApiKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaApiKey), "BetaApiKey") as BetaApiKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaApiKey), "BetaApiKey") as BetaApiKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -104,24 +87,7 @@ export function updateBetaOrganizationsApiKeys(
         method: "POST",
         path: `/v1/organizations/api_keys/${encodePathSegment(apiKeyId, "api_key_id")}?beta=true`,
         operationId: "updateBetaOrganizationsApiKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         body: {
@@ -130,13 +96,13 @@ export function updateBetaOrganizationsApiKeys(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
-          () => fromWire(checkResponse(_resp.data, checkBetaApiKey), "BetaApiKey") as BetaApiKey,
+          response,
+          () => fromWire(checkResponse(response.data, checkBetaApiKey), "BetaApiKey") as BetaApiKey,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -181,7 +147,7 @@ export function listBetaOrganizationsApiKeys(
 ): SdkPromise<SdkResource<BetaListResponse_ApiKey_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -189,24 +155,7 @@ export function listBetaOrganizationsApiKeys(
         method: "GET",
         path: `/v1/organizations/api_keys?beta=true`,
         operationId: "listBetaOrganizationsApiKeys",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -220,17 +169,17 @@ export function listBetaOrganizationsApiKeys(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListResponse_ApiKey_),
+              checkResponse(response.data, checkBetaListResponse_ApiKey_),
               "BetaListResponse_ApiKey_",
             ) as BetaListResponse_ApiKey_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

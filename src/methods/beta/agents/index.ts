@@ -44,9 +44,9 @@ export type CreateBetaAgentsParams = BetaManagedAgentsCreateAgentParams & {
  *
  * @param name - Human-readable name for the agent.
  * @param model - Model identifier. Accepts the [model
- *   string](https://platform.claude.com/docs/en/about-claude/models/overview#lates
- *   t-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
- *   additional configuration control
+ *   string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+ *   e.g. `claude-opus-5`, or a `model_config` object for additional configuration
+ *   control
  * @param anthropicWorkspaceId - Optional header to select the Workspace for this
  *   request. The value is a Workspace ID (for example,
  *   `wrkspc_011CZkZaBF1tNoB5wlCeusgy`). Only needed for credentials that can act
@@ -92,23 +92,7 @@ export function createBetaAgents(
         method: "POST",
         path: `/v1/agents?beta=true`,
         operationId: "createBetaAgents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -132,17 +116,17 @@ export function createBetaAgents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsAgent),
+              checkResponse(response.data, checkBetaManagedAgentsAgent),
               "BetaManagedAgentsAgent",
             ) as BetaManagedAgentsAgent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -174,11 +158,11 @@ function _listBetaAgents(
 ): SdkPromise<SdkResource<BetaManagedAgentsListAgents>> {
   return sdkPromise(
     async () => {
-      if (createdAtGte != null) {
+      if (createdAtGte !== undefined) {
         validateDateTime("created_at[gte]", createdAtGte);
       }
 
-      if (createdAtLte != null) {
+      if (createdAtLte !== undefined) {
         validateDateTime("created_at[lte]", createdAtLte);
       }
 
@@ -186,23 +170,7 @@ function _listBetaAgents(
         method: "GET",
         path: `/v1/agents?beta=true`,
         operationId: "listBetaAgents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -222,17 +190,17 @@ function _listBetaAgents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListAgents),
+              checkResponse(response.data, checkBetaManagedAgentsListAgents),
               "BetaManagedAgentsListAgents",
             ) as BetaManagedAgentsListAgents,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -266,8 +234,8 @@ export async function* listBetaAgents(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -282,10 +250,10 @@ export async function* listBetaAgentsPages(
     const _page = await _listBetaAgents(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -323,23 +291,7 @@ export function retrieveBetaAgents(
         method: "GET",
         path: `/v1/agents/${encodePathSegment(agentId, "agent_id")}?beta=true`,
         operationId: "retrieveBetaAgents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -354,17 +306,17 @@ export function retrieveBetaAgents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsAgent),
+              checkResponse(response.data, checkBetaManagedAgentsAgent),
               "BetaManagedAgentsAgent",
             ) as BetaManagedAgentsAgent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -397,9 +349,9 @@ export type UpdateBetaAgentsParams = BetaManagedAgentsUpdateAgentParams & {
  * @param description - Description. Omit to preserve; send empty string or null
  *   to clear.
  * @param model - Model identifier. Accepts the [model
- *   string](https://platform.claude.com/docs/en/about-claude/models/overview#lates
- *   t-models-comparison), e.g. `claude-opus-5`, or a `model_config` object for
- *   additional configuration control. Omit to preserve. Cannot be cleared.
+ *   string](https://platform.claude.com/docs/en/about-claude/models/overview#latest-models-comparison),
+ *   e.g. `claude-opus-5`, or a `model_config` object for additional configuration
+ *   control. Omit to preserve. Cannot be cleared.
  * @param system - System prompt. Omit to preserve; send empty string or null to
  *   clear.
  * @param tools - Tool configurations available to the agent. Full replacement.
@@ -439,7 +391,7 @@ export function updateBetaAgents(
 ): SdkPromise<SdkResource<BetaManagedAgentsAgent>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
@@ -447,23 +399,7 @@ export function updateBetaAgents(
         method: "POST",
         path: `/v1/agents/${encodePathSegment(agentId, "agent_id")}?beta=true`,
         operationId: "updateBetaAgents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -488,17 +424,17 @@ export function updateBetaAgents(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsAgent),
+              checkResponse(response.data, checkBetaManagedAgentsAgent),
               "BetaManagedAgentsAgent",
             ) as BetaManagedAgentsAgent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -533,23 +469,7 @@ export function archiveBetaAgents(
         method: "POST",
         path: `/v1/agents/${encodePathSegment(agentId, "agent_id")}/archive?beta=true`,
         operationId: "archiveBetaAgents",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -561,17 +481,17 @@ export function archiveBetaAgents(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsAgent),
+              checkResponse(response.data, checkBetaManagedAgentsAgent),
               "BetaManagedAgentsAgent",
             ) as BetaManagedAgentsAgent,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

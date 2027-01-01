@@ -4,17 +4,15 @@
 import type {
   BetaManagedAgentsCredential,
   BetaManagedAgentsCredentialNetworkingParams,
-} from "./shared-beta-managed-agents-credential";
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 
 import { type ResponseCheck, checkItems } from "../response-checks";
 
-import { checkBetaManagedAgentsCredential } from "./shared-beta-managed-agents-credential";
+import { checkBetaManagedAgentsCredential } from "./shared-beta-managed-agents-agent-tool-result-event";
 
 /**
- * Typed representation of the `BetaManagedAgentsCreateCredentialRequestBody` API schema.
- *
  * @example {
  *   "auth": {
  *     "type": "static_bearer",
@@ -60,9 +58,6 @@ export type BetaManagedAgentsCredentialCreateAuth =
  * Parameters for creating an environment variable credential.
  */
 export interface BetaManagedAgentsEnvironmentVariableCreateParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "environment_variable";
   /**
    * Name of the environment variable. Immutable after create.
@@ -141,9 +136,6 @@ export const checkBetaManagedAgentsListCredentialsResponse: ResponseCheck = (val
  * Parameters for creating an MCP OAuth credential.
  */
 export interface BetaManagedAgentsMcpOauthCreateParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "mcp_oauth";
   /**
    * URL of the MCP server this credential authenticates against.
@@ -153,9 +145,6 @@ export interface BetaManagedAgentsMcpOauthCreateParams {
    * OAuth access token.
    */
   accessToken: string;
-  /**
-   * Optional API value serialized in the `expires_at` wire field.
-   */
   expiresAt?: BetaTimestamp | null;
   /**
    * Refresh token configuration, if the credential supports token refresh.
@@ -187,9 +176,6 @@ export interface BetaManagedAgentsMcpOauthRefreshParams {
    * OAuth resource indicator.
    */
   resource?: string | null;
-  /**
-   * Required object value serialized in the `token_endpoint_auth` wire field.
-   */
   tokenEndpointAuth: BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth;
 }
 
@@ -217,9 +203,6 @@ export type BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth =
  * }
  */
 export interface BetaManagedAgentsStaticBearerCreateParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "static_bearer";
   /**
    * Static bearer token value.
@@ -235,9 +218,6 @@ export interface BetaManagedAgentsStaticBearerCreateParams {
  * Token endpoint uses HTTP Basic authentication with client credentials.
  */
 export interface BetaManagedAgentsTokenEndpointAuthBasicParam {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "client_secret_basic";
   /**
    * OAuth client secret.
@@ -249,9 +229,6 @@ export interface BetaManagedAgentsTokenEndpointAuthBasicParam {
  * Token endpoint requires no client authentication.
  */
 export interface BetaManagedAgentsTokenEndpointAuthNoneParam {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "none";
 }
 
@@ -259,9 +236,6 @@ export interface BetaManagedAgentsTokenEndpointAuthNoneParam {
  * Token endpoint uses POST body authentication with client credentials.
  */
 export interface BetaManagedAgentsTokenEndpointAuthPostParam {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "client_secret_post";
   /**
    * OAuth client secret.

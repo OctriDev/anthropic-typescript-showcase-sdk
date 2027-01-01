@@ -26,21 +26,9 @@ import { checkBetaOutputBehavior } from "./shared-beta-output";
  * applies to generally-available endpoints.
  */
 export interface BetaDream {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "dream" | (string & {});
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required array value serialized in the `inputs` wire field.
-   */
   inputs: BetaDreamInput[];
-  /**
-   * Required array value serialized in the `outputs` wire field.
-   */
   outputs: BetaDreamOutput[];
   /**
    * Lifecycle status of a Dream.
@@ -50,37 +38,19 @@ export interface BetaDream {
    * A timestamp in RFC 3339 format
    */
   createdAt: BetaTimestamp;
-  /**
-   * Required API value serialized in the `ended_at` wire field.
-   */
   endedAt: BetaTimestamp | null;
-  /**
-   * Required API value serialized in the `archived_at` wire field.
-   */
   archivedAt: BetaTimestamp | null;
-  /**
-   * Required API value serialized in the `error` wire field.
-   */
   error: BetaDreamError | null;
   /**
    * Model identifier and configuration applied to every pipeline stage. Same wire shape as the Agents API ModelConfig.
    */
   model: BetaDreamModelConfig;
-  /**
-   * Required `string` value serialized in the `instructions` wire field.
-   */
   instructions: string | null;
-  /**
-   * Required `string` value serialized in the `session_id` wire field.
-   */
   sessionId: string | null;
   /**
    * Cumulative token usage for the dream across every pipeline stage.
    */
   usage: BetaDreamUsage;
-  /**
-   * Required object value serialized in the `output_behavior` wire field.
-   */
   outputBehavior: BetaOutputBehavior;
 }
 
@@ -110,13 +80,7 @@ export const checkBetaDream: ResponseCheck = (value, path) => {
  * Failure detail for a Dream whose `status` is `failed`.
  */
 export interface BetaDreamError {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: string;
-  /**
-   * Required `string` value serialized in the `message` wire field.
-   */
   message: string;
 }
 
@@ -153,13 +117,7 @@ export const checkBetaDreamInput: ResponseCheck = (value, path) => {
  * in place.
  */
 export interface BetaDreamMemoryStoreInput {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "memory_store";
-  /**
-   * Required `string` value serialized in the `memory_store_id` wire field.
-   */
   memoryStoreId: string;
 }
 
@@ -173,13 +131,7 @@ export const checkBetaDreamMemoryStoreInput: ResponseCheck = (value, path) => {
  * An output memory store the dream writes consolidated memories into.
  */
 export interface BetaDreamMemoryStoreOutput {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "memory_store";
-  /**
-   * Required `string` value serialized in the `memory_store_id` wire field.
-   */
   memoryStoreId: string;
 }
 
@@ -229,13 +181,7 @@ export const checkBetaDreamOutput: ResponseCheck = (value, path) => {
  * Input session transcripts the dream reads.
  */
 export interface BetaDreamSessionsInput {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "sessions";
-  /**
-   * Required array value serialized in the `session_ids` wire field.
-   */
   sessionIds: string[];
 }
 

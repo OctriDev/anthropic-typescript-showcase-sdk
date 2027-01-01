@@ -13,7 +13,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaResponseAdvisorRedactedResultBlock` API schema.
+ * ResponseAdvisorRedactedResultBlock
  */
 export interface BetaResponseAdvisorRedactedResultBlock {
   /**
@@ -25,7 +25,7 @@ export interface BetaResponseAdvisorRedactedResultBlock {
    */
   stopReason: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_redacted_result";
   [key: string]: any;
@@ -38,7 +38,7 @@ export const checkBetaResponseAdvisorRedactedResultBlock: ResponseCheck = (value
 };
 
 /**
- * Typed representation of the `BetaResponseAdvisorResultBlock` API schema.
+ * ResponseAdvisorResultBlock
  */
 export interface BetaResponseAdvisorResultBlock {
   /**
@@ -48,11 +48,11 @@ export interface BetaResponseAdvisorResultBlock {
    */
   stopReason: string | null;
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_result";
   [key: string]: any;
@@ -65,19 +65,19 @@ export const checkBetaResponseAdvisorResultBlock: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `BetaResponseAdvisorToolResultBlock` API schema.
+ * ResponseAdvisorToolResultBlock
  */
 export interface BetaResponseAdvisorToolResultBlock {
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaResponseAdvisorToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_tool_result";
   [key: string]: any;
@@ -123,15 +123,15 @@ export const checkBetaResponseAdvisorToolResultBlockContent: ResponseCheck = (va
 };
 
 /**
- * Typed representation of the `BetaResponseAdvisorToolResultError` API schema.
+ * ResponseAdvisorToolResultError
  */
 export interface BetaResponseAdvisorToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * AdvisorToolResultErrorCode
    */
   errorCode: BetaAdvisorToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_tool_result_error";
   [key: string]: any;

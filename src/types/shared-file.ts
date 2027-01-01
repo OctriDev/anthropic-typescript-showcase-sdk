@@ -2,29 +2,29 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `FileDocumentSource` API schema.
+ * FileDocumentSource
  */
 export interface FileDocumentSource {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "file";
 }
 
 /**
- * Typed representation of the `FileImageSource` API schema.
+ * FileImageSource
  */
 export interface FileImageSource {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "file";
 }

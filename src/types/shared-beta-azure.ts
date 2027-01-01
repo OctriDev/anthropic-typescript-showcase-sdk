@@ -4,7 +4,7 @@
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaAzureExternalKeyConfig` API schema.
+ * AzureExternalKeyConfig
  */
 export interface BetaAzureExternalKeyConfig {
   /**
@@ -20,7 +20,7 @@ export interface BetaAzureExternalKeyConfig {
    */
   tenantId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "azure";
   /**
@@ -51,7 +51,7 @@ export interface BetaAzureExternalKeyConfigParams {
    */
   tenantId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "azure";
   /**

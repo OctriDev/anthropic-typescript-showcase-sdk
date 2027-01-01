@@ -12,7 +12,7 @@ import { checkBetaManagedAgentsAgent } from "./shared-beta-managed-agents-shared
 import { checkBetaSkillVersion } from "./shared-beta-skill";
 
 /**
- * Typed representation of the `BetaBody_create_skill_version_v1_skills__skill_id__versions_post` API schema.
+ * Body_create_skill_version_v1_skills__skill_id__versions_post
  */
 export interface BetaBody_create_skill_version_v1_skills__skill_id__versions_post {
   /**
@@ -25,7 +25,7 @@ export interface BetaBody_create_skill_version_v1_skills__skill_id__versions_pos
 }
 
 /**
- * Typed representation of the `BetaListSkillVersionsResponse` API schema.
+ * ListSkillVersionsResponse
  */
 export interface BetaListSkillVersionsResponse {
   /**

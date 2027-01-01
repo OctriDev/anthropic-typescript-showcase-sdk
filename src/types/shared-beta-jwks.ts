@@ -16,7 +16,7 @@ export interface BetaJwksDiscovery {
    */
   discoveryBase?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "discovery";
 }
@@ -35,7 +35,7 @@ export interface BetaJwksExplicitUrl {
    */
   caCertPem?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "explicit_url";
   /**
@@ -58,7 +58,7 @@ export interface BetaJwksInline {
    */
   keys: { [key: string]: unknown }[];
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "inline";
 }

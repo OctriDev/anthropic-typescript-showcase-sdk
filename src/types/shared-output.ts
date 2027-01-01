@@ -8,7 +8,7 @@ import type { JsonOutputFormat } from "./shared-json";
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `OutputConfig` API schema.
+ * OutputConfig
  */
 export interface OutputConfig {
   /**
@@ -24,7 +24,7 @@ export interface OutputConfig {
 }
 
 /**
- * Typed representation of the `OutputTokensDetails` API schema.
+ * OutputTokensDetails
  */
 export interface OutputTokensDetails {
   /**

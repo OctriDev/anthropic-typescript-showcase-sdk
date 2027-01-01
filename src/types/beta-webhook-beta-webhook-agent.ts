@@ -2,93 +2,57 @@
 // This file is machine-generated from your OpenAPI spec.
 
 /**
- * Typed representation of the `BetaWebhookAgentArchivedEventData` API schema.
+ * BetaWebhookAgentArchivedEventData
  */
 export interface BetaWebhookAgentArchivedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "agent.archived";
   /**
    * ID of the agent that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookAgentCreatedEventData` API schema.
+ * BetaWebhookAgentCreatedEventData
  */
 export interface BetaWebhookAgentCreatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "agent.created";
   /**
    * ID of the agent that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookAgentDeletedEventData` API schema.
+ * BetaWebhookAgentDeletedEventData
  */
 export interface BetaWebhookAgentDeletedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "agent.deleted";
   /**
    * ID of the agent that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }
 
 /**
- * Typed representation of the `BetaWebhookAgentUpdatedEventData` API schema.
+ * BetaWebhookAgentUpdatedEventData
  */
 export interface BetaWebhookAgentUpdatedEventData {
-  /**
-   * Required `string` value serialized in the `type` wire field.
-   */
   type: "agent.updated";
   /**
    * ID of the agent that triggered the event.
    */
   id: string;
-  /**
-   * Required `string` value serialized in the `organization_id` wire field.
-   */
   organizationId: string;
-  /**
-   * Required `string` value serialized in the `workspace_id` wire field.
-   */
   workspaceId: string;
   [key: string]: any;
 }

@@ -12,7 +12,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaExternalKey } from "./shared-beta-external";
 
 /**
- * Typed representation of the `BetaExternalKeyCreateParams` API schema.
+ * ExternalKeyCreateParams
  */
 export interface BetaExternalKeyCreateParams {
   /**
@@ -48,7 +48,7 @@ export type BetaExternalKeyCreateParamsProviderConfig =
  */
 export interface BetaExternalKeyListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaExternalKey[];
   /**

@@ -26,11 +26,11 @@ import { checkResponseDocumentBlock } from "./shared-response-document";
 import { checkServerToolCaller, checkServerToolCaller_20260120 } from "./shared-server";
 
 /**
- * Typed representation of the `ResponseWebFetchResultBlock` API schema.
+ * ResponseWebFetchResultBlock
  */
 export interface ResponseWebFetchResultBlock {
   /**
-   * Required object value serialized in the `content` wire field.
+   * ResponseDocumentBlock
    */
   content: ResponseDocumentBlock;
   /**
@@ -38,7 +38,7 @@ export interface ResponseWebFetchResultBlock {
    */
   retrievedAt: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_result";
   /**
@@ -56,23 +56,23 @@ export const checkResponseWebFetchResultBlock: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `ResponseWebFetchToolResultBlock` API schema.
+ * ResponseWebFetchToolResultBlock
  */
 export interface ResponseWebFetchToolResultBlock {
   /**
-   * Required API value serialized in the `caller` wire field.
+   * Caller
    */
   caller: ResponseWebFetchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseWebFetchToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result";
   [key: string]: any;
@@ -140,15 +140,15 @@ export const checkResponseWebFetchToolResultBlockContent: ResponseCheck = (value
 };
 
 /**
- * Typed representation of the `ResponseWebFetchToolResultError` API schema.
+ * ResponseWebFetchToolResultError
  */
 export interface ResponseWebFetchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebFetchToolResultErrorCode
    */
   errorCode: WebFetchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_tool_result_error";
   [key: string]: any;
@@ -160,27 +160,27 @@ export const checkResponseWebFetchToolResultError: ResponseCheck = (value, path)
 };
 
 /**
- * Typed representation of the `ResponseWebSearchResultBlock` API schema.
+ * ResponseWebSearchResultBlock
  */
 export interface ResponseWebSearchResultBlock {
   /**
-   * Required `string` value serialized in the `encrypted_content` wire field.
+   * Encrypted Content
    */
   encryptedContent: string;
   /**
-   * Required `string` value serialized in the `page_age` wire field.
+   * Page Age
    */
   pageAge: string | null;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
   [key: string]: any;
@@ -193,27 +193,27 @@ export const checkResponseWebSearchResultBlock: ResponseCheck = (value, path) =>
 };
 
 /**
- * Typed representation of the `ResponseWebSearchResultLocationCitation` API schema.
+ * ResponseWebSearchResultLocationCitation
  */
 export interface ResponseWebSearchResultLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `string` value serialized in the `encrypted_index` wire field.
+   * Encrypted Index
    */
   encryptedIndex: string;
   /**
-   * Required API value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_result_location";
   /**
-   * Required `string` value serialized in the `url` wire field.
+   * Url
    */
   url: string;
   [key: string]: any;
@@ -226,23 +226,23 @@ export const checkResponseWebSearchResultLocationCitation: ResponseCheck = (valu
 };
 
 /**
- * Typed representation of the `ResponseWebSearchToolResultBlock` API schema.
+ * ResponseWebSearchToolResultBlock
  */
 export interface ResponseWebSearchToolResultBlock {
   /**
-   * Required API value serialized in the `caller` wire field.
+   * Caller
    */
   caller: ResponseWebSearchToolResultBlockCaller;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: ResponseWebSearchToolResultError | ResponseWebSearchResultBlock[];
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result";
   [key: string]: any;
@@ -288,15 +288,15 @@ export const checkResponseWebSearchToolResultBlockCaller: ResponseCheck = (value
 };
 
 /**
- * Typed representation of the `ResponseWebSearchToolResultError` API schema.
+ * ResponseWebSearchToolResultError
  */
 export interface ResponseWebSearchToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * WebSearchToolResultErrorCode
    */
   errorCode: WebSearchToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_tool_result_error";
   [key: string]: any;

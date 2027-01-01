@@ -13,7 +13,7 @@ import type {
 import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaAnalyticsCostBucketedResponse` API schema.
+ * AnalyticsCostBucketedResponse
  */
 export interface BetaAnalyticsCostBucketedResponse {
   /**
@@ -55,7 +55,7 @@ export const checkBetaAnalyticsCostBucketedResponse: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaAnalyticsCostBucketedResult` API schema.
+ * AnalyticsCostBucketedResult
  */
 export interface BetaAnalyticsCostBucketedResult {
   /**
@@ -153,7 +153,7 @@ export const checkBetaAnalyticsCostBucketedResult: ResponseCheck = (value, path)
 };
 
 /**
- * Typed representation of the `BetaAnalyticsCostReportTimeBucket` API schema.
+ * AnalyticsCostReportTimeBucket
  */
 export interface BetaAnalyticsCostReportTimeBucket {
   /**
@@ -182,7 +182,7 @@ export const checkBetaAnalyticsCostReportTimeBucket: ResponseCheck = (value, pat
 export type BetaCostReportGroupBy = "description" | "workspace_id" | (string & {});
 
 /**
- * Typed representation of the `BetaCostReportItem` API schema.
+ * CostReportItem
  */
 export interface BetaCostReportItem {
   /**
@@ -247,7 +247,7 @@ export const checkBetaCostReportItem: ResponseCheck = (value, path) => {
 export type BetaCostReportServiceTier = "batch" | "standard" | (string & {});
 
 /**
- * Typed representation of the `BetaCostReportTimeBucket` API schema.
+ * CostReportTimeBucket
  */
 export interface BetaCostReportTimeBucket {
   /**
@@ -281,7 +281,7 @@ export type BetaCostType =
   | (string & {});
 
 /**
- * Typed representation of the `BetaGetCostReportResponse` API schema.
+ * GetCostReportResponse
  */
 export interface BetaGetCostReportResponse {
   /**

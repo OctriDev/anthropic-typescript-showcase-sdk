@@ -19,7 +19,7 @@ export interface BetaValidateExternalKeyResponse {
    */
   status: "failure" | "success" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "external_key_validation";
   [key: string]: any;

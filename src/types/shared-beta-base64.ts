@@ -4,37 +4,37 @@
 import { type ResponseCheck, checkBase64, checkField, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaBase64ImageSource` API schema.
+ * Base64ImageSource
  */
 export interface BetaBase64ImageSource {
   /**
-   * Required `byte`-formatted value serialized in the `data` wire field.
+   * Data
    */
   data: string;
   /**
-   * Required enumerated value serialized in the `media_type` wire field.
+   * Media Type
    */
   mediaType: "image/jpeg" | "image/png" | "image/gif" | "image/webp" | (string & {});
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "base64";
 }
 
 /**
- * Typed representation of the `BetaBase64PDFSource` API schema.
+ * Base64PDFSource
  */
 export interface BetaBase64PDFSource {
   /**
-   * Required `byte`-formatted value serialized in the `data` wire field.
+   * Data
    */
   data: string;
   /**
-   * Required `string` value serialized in the `media_type` wire field.
+   * Media Type
    */
   mediaType: "application/pdf";
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "base64";
 }

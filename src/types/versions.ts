@@ -4,7 +4,7 @@
 import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeletedSkillVersion` API schema.
+ * DeletedSkillVersion
  */
 export interface BetaDeletedSkillVersion {
   /**
@@ -27,7 +27,7 @@ export const checkBetaDeletedSkillVersion: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `Body_create_skill_version_v1_skills__skill_id__versions_post` API schema.
+ * Body_create_skill_version_v1_skills__skill_id__versions_post
  */
 export interface Body_create_skill_version_v1_skills__skill_id__versions_post {
   /**
@@ -40,7 +40,7 @@ export interface Body_create_skill_version_v1_skills__skill_id__versions_post {
 }
 
 /**
- * Typed representation of the `DeletedSkillVersion` API schema.
+ * DeletedSkillVersion
  */
 export interface DeletedSkillVersion {
   /**
@@ -63,7 +63,7 @@ export const checkDeletedSkillVersion: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ListSkillVersionsResponse` API schema.
+ * ListSkillVersionsResponse
  */
 export interface ListSkillVersionsResponse {
   /**
@@ -87,7 +87,7 @@ export const checkListSkillVersionsResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `SkillVersion` API schema.
+ * SkillVersion
  */
 export interface SkillVersion {
   /**

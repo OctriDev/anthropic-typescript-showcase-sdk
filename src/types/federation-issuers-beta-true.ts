@@ -10,7 +10,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaFederationIssuer } from "./shared-beta-federation";
 
 /**
- * Typed representation of the `BetaFederationIssuerCreateParams` API schema.
+ * FederationIssuerCreateParams
  */
 export interface BetaFederationIssuerCreateParams {
   /**
@@ -54,11 +54,11 @@ export type BetaFederationIssuerCreateParamsJwks =
   | UnknownBetaFederationIssuerCreateParamsJwks;
 
 /**
- * Typed representation of the `BetaFederationIssuerListResponse` API schema.
+ * FederationIssuerListResponse
  */
 export interface BetaFederationIssuerListResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaFederationIssuer[];
   /**

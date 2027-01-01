@@ -57,7 +57,7 @@ export function listBetaModels(
 ): SdkPromise<SdkResource<BetaListResponse_ModelInfo_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -65,24 +65,7 @@ export function listBetaModels(
         method: "GET",
         path: `/v1/models?beta=true`,
         operationId: "listBetaModels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -100,17 +83,17 @@ export function listBetaModels(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListResponse_ModelInfo_),
+              checkResponse(response.data, checkBetaListResponse_ModelInfo_),
               "BetaListResponse_ModelInfo_",
             ) as BetaListResponse_ModelInfo_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -147,24 +130,7 @@ export function retrieveBetaModels(
         method: "GET",
         path: `/v1/models/${encodePathSegment(modelId, "model_id")}?beta=true`,
         operationId: "retrieveBetaModels",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -176,17 +142,17 @@ export function retrieveBetaModels(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaModelInfo),
+              checkResponse(response.data, checkBetaModelInfo),
               "BetaModelInfo",
             ) as BetaModelInfo,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

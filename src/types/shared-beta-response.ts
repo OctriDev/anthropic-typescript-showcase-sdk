@@ -8,35 +8,35 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaResponseCodeExecutionOutputBlock } from "./shared-beta-response-code";
 
 /**
- * Typed representation of the `BetaResponseCharLocationCitation` API schema.
+ * ResponseCharLocationCitation
  */
 export interface BetaResponseCharLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_char_index` wire field.
+   * End Char Index
    */
   endCharIndex: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
-   * Required `integer` value serialized in the `start_char_index` wire field.
+   * Start Char Index
    */
   startCharIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "char_location";
   [key: string]: any;
@@ -55,11 +55,11 @@ export const checkBetaResponseCharLocationCitation: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `BetaResponseCitationsConfig` API schema.
+ * ResponseCitationsConfig
  */
 export interface BetaResponseCitationsConfig {
   /**
-   * Required `boolean` value serialized in the `enabled` wire field.
+   * Enabled
    */
   enabled: boolean;
   [key: string]: any;
@@ -87,7 +87,7 @@ export interface BetaResponseCompactionBlock {
    */
   encryptedContent: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "compaction";
   [key: string]: any;
@@ -104,11 +104,11 @@ export const checkBetaResponseCompactionBlock: ResponseCheck = (value, path) => 
  */
 export interface BetaResponseContainerUploadBlock {
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "container_upload";
   [key: string]: any;
@@ -120,7 +120,7 @@ export const checkBetaResponseContainerUploadBlock: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `BetaResponseContentBlockLocationCitation` API schema.
+ * ResponseContentBlockLocationCitation
  */
 export interface BetaResponseContentBlockLocationCitation {
   /**
@@ -133,11 +133,11 @@ export interface BetaResponseContentBlockLocationCitation {
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
@@ -147,7 +147,7 @@ export interface BetaResponseContentBlockLocationCitation {
    */
   endBlockIndex: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
@@ -155,7 +155,7 @@ export interface BetaResponseContentBlockLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_location";
   [key: string]: any;
@@ -178,23 +178,23 @@ export const checkBetaResponseContentBlockLocationCitation: ResponseCheck = (val
  */
 export interface BetaResponseEncryptedCodeExecutionResultBlock {
   /**
-   * Required array value serialized in the `content` wire field.
+   * Content
    */
   content: BetaResponseCodeExecutionOutputBlock[];
   /**
-   * Required `string` value serialized in the `encrypted_stdout` wire field.
+   * Encrypted Stdout
    */
   encryptedStdout: string;
   /**
-   * Required `integer` value serialized in the `return_code` wire field.
+   * Return Code
    */
   returnCode: number;
   /**
-   * Required `string` value serialized in the `stderr` wire field.
+   * Stderr
    */
   stderr: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "encrypted_code_execution_result";
   [key: string]: any;
@@ -207,35 +207,35 @@ export const checkBetaResponseEncryptedCodeExecutionResultBlock: ResponseCheck =
 };
 
 /**
- * Typed representation of the `BetaResponsePageLocationCitation` API schema.
+ * ResponsePageLocationCitation
  */
 export interface BetaResponsePageLocationCitation {
   /**
-   * Required `string` value serialized in the `cited_text` wire field.
+   * Cited Text
    */
   citedText: string;
   /**
-   * Required `integer` value serialized in the `document_index` wire field.
+   * Document Index
    */
   documentIndex: number;
   /**
-   * Required `string` value serialized in the `document_title` wire field.
+   * Document Title
    */
   documentTitle: string | null;
   /**
-   * Required `integer` value serialized in the `end_page_number` wire field.
+   * End Page Number
    */
   endPageNumber: number;
   /**
-   * Required `string` value serialized in the `file_id` wire field.
+   * File Id
    */
   fileId: string | null;
   /**
-   * Required `integer` value serialized in the `start_page_number` wire field.
+   * Start Page Number
    */
   startPageNumber: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "page_location";
   [key: string]: any;
@@ -254,7 +254,7 @@ export const checkBetaResponsePageLocationCitation: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `BetaResponseRedactedThinkingBlock` API schema.
+ * ResponseRedactedThinkingBlock
  */
 export interface BetaResponseRedactedThinkingBlock {
   /**
@@ -267,7 +267,7 @@ export interface BetaResponseRedactedThinkingBlock {
    */
   data: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "redacted_thinking";
   [key: string]: any;
@@ -279,7 +279,7 @@ export const checkBetaResponseRedactedThinkingBlock: ResponseCheck = (value, pat
 };
 
 /**
- * Typed representation of the `BetaResponseSearchResultLocationCitation` API schema.
+ * ResponseSearchResultLocationCitation
  */
 export interface BetaResponseSearchResultLocationCitation {
   /**
@@ -304,7 +304,7 @@ export interface BetaResponseSearchResultLocationCitation {
    */
   searchResultIndex: number;
   /**
-   * Required `string` value serialized in the `source` wire field.
+   * Source
    */
   source: string;
   /**
@@ -312,11 +312,11 @@ export interface BetaResponseSearchResultLocationCitation {
    */
   startBlockIndex: number;
   /**
-   * Required `string` value serialized in the `title` wire field.
+   * Title
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "search_result_location";
   [key: string]: any;
@@ -336,7 +336,7 @@ export const checkBetaResponseSearchResultLocationCitation: ResponseCheck = (val
 };
 
 /**
- * Typed representation of the `BetaResponseThinkingBlock` API schema.
+ * ResponseThinkingBlock
  */
 export interface BetaResponseThinkingBlock {
   /**
@@ -354,7 +354,7 @@ export interface BetaResponseThinkingBlock {
    */
   thinking: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "thinking";
   [key: string]: any;

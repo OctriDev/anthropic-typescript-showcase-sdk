@@ -64,7 +64,7 @@ import type {
 } from "./beta-webhook-beta-webhook-vault";
 
 /**
- * Typed representation of the `BetaWebhookEvent` API schema.
+ * BetaWebhookEvent
  *
  * @example {
  *   "type": "event",
@@ -92,7 +92,7 @@ export interface BetaWebhookEvent {
    */
   createdAt: string;
   /**
-   * Required API value serialized in the `data` wire field.
+   * BetaWebhookEventData
    */
   data: BetaWebhookEventData;
   [key: string]: any;

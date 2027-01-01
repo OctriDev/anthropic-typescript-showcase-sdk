@@ -11,25 +11,10 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 
 import { checkBetaDream } from "./shared-beta-dream";
 
-/**
- * Typed representation of the `BetaCreateDreamRequest` API schema.
- */
 export interface BetaCreateDreamRequest {
-  /**
-   * Required array value serialized in the `inputs` wire field.
-   */
   inputs: BetaDreamInput[];
-  /**
-   * Required API value serialized in the `model` wire field.
-   */
   model: BetaDreamModelParams;
-  /**
-   * Optional API value serialized in the `instructions` wire field.
-   */
   instructions?: string | null;
-  /**
-   * Optional object value serialized in the `output_behavior` wire field.
-   */
   outputBehavior?: BetaOutputBehavior;
 }
 
@@ -49,17 +34,8 @@ export interface BetaDreamModelConfigParams {
 
 export type BetaDreamModelParams = string | BetaDreamModelConfigParams;
 
-/**
- * Typed representation of the `BetaListDreamsResponse` API schema.
- */
 export interface BetaListDreamsResponse {
-  /**
-   * Required array value serialized in the `data` wire field.
-   */
   data: BetaDream[];
-  /**
-   * Required `string` value serialized in the `next_page` wire field.
-   */
   nextPage: string | null;
 }
 

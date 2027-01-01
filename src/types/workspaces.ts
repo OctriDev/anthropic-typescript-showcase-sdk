@@ -8,7 +8,7 @@ import type { BetaInferenceGeo } from "./shared-beta-inference";
 import { type ResponseCheck, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDataResidencyUpdateParams` API schema.
+ * DataResidencyUpdateParams
  */
 export interface BetaDataResidencyUpdateParams {
   /**
@@ -22,7 +22,7 @@ export interface BetaDataResidencyUpdateParams {
 }
 
 /**
- * Typed representation of the `BetaRemoveFederationRuleWorkspaceResponse` API schema.
+ * RemoveFederationRuleWorkspaceResponse
  */
 export interface BetaRemoveFederationRuleWorkspaceResponse {
   /**
@@ -30,7 +30,7 @@ export interface BetaRemoveFederationRuleWorkspaceResponse {
    */
   federationRuleId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "federation_rule_workspace_deleted";
   /**

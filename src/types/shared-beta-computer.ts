@@ -209,7 +209,7 @@ export interface BetaComputerToolset_20260801 {
    */
   configs?: BetaComputerToolsetConfigs | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "computer_toolset_20260801";
 }
@@ -223,73 +223,22 @@ export interface BetaComputerToolset_20260801 {
  * version's complete member set.
  */
 export interface BetaComputerToolsetConfigs {
-  /**
-   * Optional API value serialized in the `cursor_position` wire field.
-   */
   cursorPosition?: BetaComputerCursorPositionConfig | null;
-  /**
-   * Optional API value serialized in the `double_click` wire field.
-   */
   doubleClick?: BetaComputerDoubleClickConfig | null;
-  /**
-   * Optional API value serialized in the `hold_key` wire field.
-   */
   holdKey?: BetaComputerHoldKeyConfig | null;
-  /**
-   * Optional API value serialized in the `key` wire field.
-   */
   key?: BetaComputerKeyConfig | null;
-  /**
-   * Optional API value serialized in the `left_click` wire field.
-   */
   leftClick?: BetaComputerLeftClickConfig | null;
-  /**
-   * Optional API value serialized in the `left_click_drag` wire field.
-   */
   leftClickDrag?: BetaComputerLeftClickDragConfig | null;
-  /**
-   * Optional API value serialized in the `left_mouse_down` wire field.
-   */
   leftMouseDown?: BetaComputerLeftMouseDownConfig | null;
-  /**
-   * Optional API value serialized in the `left_mouse_up` wire field.
-   */
   leftMouseUp?: BetaComputerLeftMouseUpConfig | null;
-  /**
-   * Optional API value serialized in the `middle_click` wire field.
-   */
   middleClick?: BetaComputerMiddleClickConfig | null;
-  /**
-   * Optional API value serialized in the `mouse_move` wire field.
-   */
   mouseMove?: BetaComputerMouseMoveConfig | null;
-  /**
-   * Optional API value serialized in the `right_click` wire field.
-   */
   rightClick?: BetaComputerRightClickConfig | null;
-  /**
-   * Optional API value serialized in the `screenshot` wire field.
-   */
   screenshot?: BetaComputerScreenshotConfig | null;
-  /**
-   * Optional API value serialized in the `scroll` wire field.
-   */
   scroll?: BetaComputerScrollConfig | null;
-  /**
-   * Optional API value serialized in the `triple_click` wire field.
-   */
   tripleClick?: BetaComputerTripleClickConfig | null;
-  /**
-   * Optional API value serialized in the `type` wire field.
-   */
   type?: BetaComputerTypeConfig | null;
-  /**
-   * Optional API value serialized in the `wait` wire field.
-   */
   wait?: BetaComputerWaitConfig | null;
-  /**
-   * Optional API value serialized in the `zoom` wire field.
-   */
   zoom?: BetaComputerZoomConfig | null;
 }
 
@@ -322,11 +271,11 @@ export interface BetaComputerTypeConfig {
 }
 
 /**
- * Typed representation of the `BetaComputerUseTool_20241022` API schema.
+ * ComputerUseTool_20241022
  */
 export interface BetaComputerUseTool_20241022 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -350,7 +299,7 @@ export interface BetaComputerUseTool_20241022 {
    */
   displayWidthPx: number;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -364,17 +313,17 @@ export interface BetaComputerUseTool_20241022 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "computer_20241022";
 }
 
 /**
- * Typed representation of the `BetaComputerUseTool_20250124` API schema.
+ * ComputerUseTool_20250124
  */
 export interface BetaComputerUseTool_20250124 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -398,7 +347,7 @@ export interface BetaComputerUseTool_20250124 {
    */
   displayWidthPx: number;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -412,17 +361,17 @@ export interface BetaComputerUseTool_20250124 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "computer_20250124";
 }
 
 /**
- * Typed representation of the `BetaComputerUseTool_20251124` API schema.
+ * ComputerUseTool_20251124
  */
 export interface BetaComputerUseTool_20251124 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -450,7 +399,7 @@ export interface BetaComputerUseTool_20251124 {
    */
   enableZoom?: boolean;
   /**
-   * Optional array value serialized in the `input_examples` wire field.
+   * Input Examples
    */
   inputExamples?: { [key: string]: BetaJsonValue }[];
   /**
@@ -464,7 +413,7 @@ export interface BetaComputerUseTool_20251124 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "computer_20251124";
 }

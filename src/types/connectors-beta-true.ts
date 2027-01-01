@@ -259,7 +259,7 @@ export const checkBetaAnalyticsConnectorOfficeProductMetrics: ResponseCheck = (v
  */
 export interface BetaAnalyticsConnectorsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsConnectorActivity[];
   /**

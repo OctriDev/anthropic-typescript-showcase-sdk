@@ -10,7 +10,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaDeletedSkill` API schema.
+ * DeletedSkill
  */
 export interface BetaDeletedSkill {
   /**
@@ -34,7 +34,7 @@ export const checkBetaDeletedSkill: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `Body_create_skill_v1_skills_post` API schema.
+ * Body_create_skill_v1_skills_post
  */
 export interface Body_create_skill_v1_skills_post {
   /**
@@ -53,7 +53,7 @@ export interface Body_create_skill_v1_skills_post {
 }
 
 /**
- * Typed representation of the `DeletedSkill` API schema.
+ * DeletedSkill
  */
 export interface DeletedSkill {
   /**
@@ -77,7 +77,7 @@ export const checkDeletedSkill: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ListSkillsResponse` API schema.
+ * ListSkillsResponse
  */
 export interface ListSkillsResponse {
   /**
@@ -101,7 +101,7 @@ export const checkListSkillsResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `Skill` API schema.
+ * Skill
  */
 export interface Skill {
   /**
@@ -162,7 +162,7 @@ export const checkSkill: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `SkillSource` API schema.
+ * SkillSource
  */
 export interface SkillSource {
   /**

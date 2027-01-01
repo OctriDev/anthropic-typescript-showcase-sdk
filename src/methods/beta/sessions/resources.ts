@@ -57,23 +57,7 @@ function _listBetaSessionsResources(
         method: "GET",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/resources?beta=true`,
         operationId: "listBetaSessionsResources",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -89,17 +73,17 @@ function _listBetaSessionsResources(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListSessionResources),
+              checkResponse(response.data, checkBetaManagedAgentsListSessionResources),
               "BetaManagedAgentsListSessionResources",
             ) as BetaManagedAgentsListSessionResources,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -134,8 +118,8 @@ export async function* listBetaSessionsResources(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -156,10 +140,10 @@ export async function* listBetaSessionsResourcesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -195,23 +179,7 @@ export function createBetaSessionsResources(
         method: "POST",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/resources?beta=true`,
         operationId: "createBetaSessionsResources",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -224,12 +192,12 @@ export function createBetaSessionsResources(
         body: toWire(body, "BetaManagedAgentsAddSessionResourceParams"),
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkBetaManagedAgentsAddSessionResource),
+            checkResponse(response.data, checkBetaManagedAgentsAddSessionResource),
             "BetaManagedAgentsAddSessionResource",
           ) as BetaManagedAgentsAddSessionResource,
       ),
@@ -274,23 +242,7 @@ export function retrieveBetaSessionsResources(
         method: "GET",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/resources/${encodePathSegment(resourceId, "resource_id")}?beta=true`,
         operationId: "retrieveBetaSessionsResources",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -302,12 +254,12 @@ export function retrieveBetaSessionsResources(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkBetaManagedAgentsGetSessionResource),
+            checkResponse(response.data, checkBetaManagedAgentsGetSessionResource),
             "BetaManagedAgentsGetSessionResource",
           ) as BetaManagedAgentsGetSessionResource,
       ),
@@ -345,23 +297,7 @@ export function deleteBetaSessionsResources(
         method: "DELETE",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/resources/${encodePathSegment(resourceId, "resource_id")}?beta=true`,
         operationId: "deleteBetaSessionsResources",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -373,12 +309,12 @@ export function deleteBetaSessionsResources(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () =>
-          checkResponse(_resp.data, checkBetaManagedAgentsDeleteSessionResource),
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBetaManagedAgentsDeleteSessionResource),
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -426,23 +362,7 @@ export function updateBetaSessionsResources(
         method: "POST",
         path: `/v1/sessions/${encodePathSegment(sessionId, "session_id")}/resources/${encodePathSegment(resourceId, "resource_id")}?beta=true`,
         operationId: "updateBetaSessionsResources",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -458,12 +378,12 @@ export function updateBetaSessionsResources(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkDecode(
-        _resp,
+        response,
         () =>
           fromWire(
-            checkResponse(_resp.data, checkBetaManagedAgentsUpdateSessionResource),
+            checkResponse(response.data, checkBetaManagedAgentsUpdateSessionResource),
             "BetaManagedAgentsUpdateSessionResource",
           ) as BetaManagedAgentsUpdateSessionResource,
       ),

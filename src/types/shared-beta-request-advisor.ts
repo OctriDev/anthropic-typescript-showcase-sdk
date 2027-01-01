@@ -6,7 +6,7 @@ import type { BetaAdvisorToolResultErrorCode } from "./shared-beta-advisor";
 import type { BetaCacheControlEphemeral } from "./shared-beta-cache";
 
 /**
- * Typed representation of the `BetaRequestAdvisorRedactedResultBlock` API schema.
+ * RequestAdvisorRedactedResultBlock
  */
 export interface BetaRequestAdvisorRedactedResultBlock {
   /**
@@ -14,35 +14,35 @@ export interface BetaRequestAdvisorRedactedResultBlock {
    */
   encryptedContent: string;
   /**
-   * Optional `string` value serialized in the `stop_reason` wire field.
+   * Stop Reason
    */
   stopReason?: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_redacted_result";
 }
 
 /**
- * Typed representation of the `BetaRequestAdvisorResultBlock` API schema.
+ * RequestAdvisorResultBlock
  */
 export interface BetaRequestAdvisorResultBlock {
   /**
-   * Optional `string` value serialized in the `stop_reason` wire field.
+   * Stop Reason
    */
   stopReason?: string | null;
   /**
-   * Required `string` value serialized in the `text` wire field.
+   * Text
    */
   text: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_result";
 }
 
 /**
- * Typed representation of the `BetaRequestAdvisorToolResultBlock` API schema.
+ * RequestAdvisorToolResultBlock
  */
 export interface BetaRequestAdvisorToolResultBlock {
   /**
@@ -50,15 +50,15 @@ export interface BetaRequestAdvisorToolResultBlock {
    */
   cacheControl?: BetaCacheControlEphemeral | null;
   /**
-   * Required API value serialized in the `content` wire field.
+   * Content
    */
   content: BetaRequestAdvisorToolResultBlockContent;
   /**
-   * Required `string` value serialized in the `tool_use_id` wire field.
+   * Tool Use Id
    */
   toolUseId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_tool_result";
 }
@@ -78,15 +78,15 @@ export type BetaRequestAdvisorToolResultBlockContent =
   | UnknownBetaRequestAdvisorToolResultBlockContent;
 
 /**
- * Typed representation of the `BetaRequestAdvisorToolResultError` API schema.
+ * RequestAdvisorToolResultError
  */
 export interface BetaRequestAdvisorToolResultError {
   /**
-   * Required enumerated value serialized in the `error_code` wire field.
+   * AdvisorToolResultErrorCode
    */
   errorCode: BetaAdvisorToolResultErrorCode;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "advisor_tool_result_error";
 }

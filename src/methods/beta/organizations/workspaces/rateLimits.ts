@@ -48,24 +48,7 @@ function _listBetaOrganizationsWorkspacesRateLimits(
         method: "GET",
         path: `/v1/organizations/workspaces/${encodePathSegment(workspaceId, "workspace_id")}/rate_limits?beta=true`,
         operationId: "listBetaOrganizationsWorkspacesRateLimits",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -75,17 +58,17 @@ function _listBetaOrganizationsWorkspacesRateLimits(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaWorkspaceRateLimitListResponse),
+              checkResponse(response.data, checkBetaWorkspaceRateLimitListResponse),
               "BetaWorkspaceRateLimitListResponse",
             ) as BetaWorkspaceRateLimitListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -119,8 +102,8 @@ export async function* listBetaOrganizationsWorkspacesRateLimits(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -139,10 +122,10 @@ export async function* listBetaOrganizationsWorkspacesRateLimitsPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

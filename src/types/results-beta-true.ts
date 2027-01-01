@@ -18,11 +18,11 @@ import { checkBetaErrorResponse } from "./shared-beta-error";
 import { checkBetaMessage } from "./shared-beta-message";
 
 /**
- * Typed representation of the `BetaCanceledResult` API schema.
+ * CanceledResult
  */
 export interface BetaCanceledResult {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "canceled";
   [key: string]: any;
@@ -34,15 +34,15 @@ export const checkBetaCanceledResult: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaErroredResult` API schema.
+ * ErroredResult
  */
 export interface BetaErroredResult {
   /**
-   * Required object value serialized in the `error` wire field.
+   * ErrorResponse
    */
   error: BetaErrorResponse;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "errored";
   [key: string]: any;
@@ -55,11 +55,11 @@ export const checkBetaErroredResult: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaExpiredResult` API schema.
+ * ExpiredResult
  */
 export interface BetaExpiredResult {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "expired";
   [key: string]: any;
@@ -126,15 +126,15 @@ export const checkBetaMessageBatchIndividualResponseResult: ResponseCheck = (val
 };
 
 /**
- * Typed representation of the `BetaSucceededResult` API schema.
+ * SucceededResult
  */
 export interface BetaSucceededResult {
   /**
-   * Required object value serialized in the `message` wire field.
+   * Message
    */
   message: BetaMessage;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "succeeded";
   [key: string]: any;

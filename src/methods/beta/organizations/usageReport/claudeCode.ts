@@ -43,7 +43,7 @@ function _retrieveBetaOrganizationsUsageReportClaudeCode(
       );
       validateDate("starting_at", startingAt);
 
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -51,24 +51,7 @@ function _retrieveBetaOrganizationsUsageReportClaudeCode(
         method: "GET",
         path: `/v1/organizations/usage_report/claude_code?beta=true`,
         operationId: "retrieveBetaOrganizationsUsageReportClaudeCode",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -79,17 +62,17 @@ function _retrieveBetaOrganizationsUsageReportClaudeCode(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaGetClaudeCodeUsageReportResponse),
+              checkResponse(response.data, checkBetaGetClaudeCodeUsageReportResponse),
               "BetaGetClaudeCodeUsageReportResponse",
             ) as BetaGetClaudeCodeUsageReportResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -119,8 +102,8 @@ export async function* retrieveBetaOrganizationsUsageReportClaudeCode(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -139,10 +122,10 @@ export async function* retrieveBetaOrganizationsUsageReportClaudeCodePages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

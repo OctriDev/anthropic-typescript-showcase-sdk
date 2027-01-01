@@ -60,7 +60,7 @@ export function uploadFiles(
 ): SdkPromise<SdkResource<FileMetadataSchema>> {
   return sdkPromise(
     async () => {
-      if (expiresInSeconds != null) {
+      if (expiresInSeconds !== undefined) {
         validateRange("expires_in_seconds", expiresInSeconds, { min: 3600, max: 7776000 });
       }
 
@@ -68,24 +68,7 @@ export function uploadFiles(
         method: "POST",
         path: `/v1/files`,
         operationId: "uploadFiles",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -101,17 +84,17 @@ export function uploadFiles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFileMetadataSchema),
+              checkResponse(response.data, checkFileMetadataSchema),
               "FileMetadataSchema",
             ) as FileMetadataSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -132,7 +115,7 @@ function _listFiles(
 ): SdkPromise<SdkResource<FileListResponse>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -140,24 +123,7 @@ function _listFiles(
         method: "GET",
         path: `/v1/files`,
         operationId: "listFiles",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -172,17 +138,17 @@ function _listFiles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFileListResponse),
+              checkResponse(response.data, checkFileListResponse),
               "FileListResponse",
             ) as FileListResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -219,8 +185,8 @@ export async function* listFiles(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -235,10 +201,10 @@ export async function* listFilesPages(
     const _page = await _listFiles(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -273,24 +239,7 @@ export function retrieveFiles(
         method: "GET",
         path: `/v1/files/${encodePathSegment(fileId, "file_id")}`,
         operationId: "retrieveFiles",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -299,17 +248,17 @@ export function retrieveFiles(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkFileMetadataSchema),
+              checkResponse(response.data, checkFileMetadataSchema),
               "FileMetadataSchema",
             ) as FileMetadataSchema,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -342,24 +291,7 @@ export function deleteFiles(
         method: "DELETE",
         path: `/v1/files/${encodePathSegment(fileId, "file_id")}`,
         operationId: "deleteFiles",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -368,10 +300,10 @@ export function deleteFiles(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkFileDeleteResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkFileDeleteResponse)),
+        response.data,
       ),
   );
 }

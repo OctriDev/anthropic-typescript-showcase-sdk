@@ -15,7 +15,7 @@ import {
 import { checkBetaCreatedBy } from "./shared-beta-shared";
 
 /**
- * Typed representation of the `BetaApiKey` API schema.
+ * ApiKey
  */
 export interface BetaApiKey {
   /**
@@ -90,7 +90,7 @@ export const checkBetaApiKey: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaApiKeyOrganizationScope` API schema.
+ * ApiKeyOrganizationScope
  */
 export interface BetaApiKeyOrganizationScope {
   /**
@@ -151,7 +151,7 @@ export const checkBetaApiKeyScope: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaApiKeyServiceAccountActor` API schema.
+ * ApiKeyServiceAccountActor
  */
 export interface BetaApiKeyServiceAccountActor {
   /**
@@ -171,7 +171,7 @@ export const checkBetaApiKeyServiceAccountActor: ResponseCheck = (value, path) =
 };
 
 /**
- * Typed representation of the `BetaApiKeyUserActor` API schema.
+ * ApiKeyUserActor
  */
 export interface BetaApiKeyUserActor {
   /**
@@ -191,7 +191,7 @@ export const checkBetaApiKeyUserActor: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `BetaApiKeyWorkspaceScope` API schema.
+ * ApiKeyWorkspaceScope
  */
 export interface BetaApiKeyWorkspaceScope {
   /**

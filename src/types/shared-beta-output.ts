@@ -45,9 +45,6 @@ export const checkBetaOutputBehavior: ResponseCheck = (value, path) => {
  * input and writes the consolidated memories into it. The input store is never mutated.
  */
 export interface BetaOutputBehaviorCreateNew {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "create_new";
 }
 
@@ -63,13 +60,7 @@ export const checkBetaOutputBehaviorCreateNew: ResponseCheck = (value, path) => 
  * place.
  */
 export interface BetaOutputBehaviorUpdateExisting {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "update_existing";
-  /**
-   * Required `string` value serialized in the `memory_store_id` wire field.
-   */
   memoryStoreId: string;
 }
 
@@ -80,7 +71,7 @@ export const checkBetaOutputBehaviorUpdateExisting: ResponseCheck = (value, path
 };
 
 /**
- * Typed representation of the `BetaOutputConfig` API schema.
+ * OutputConfig
  */
 export interface BetaOutputConfig {
   /**
@@ -100,7 +91,7 @@ export interface BetaOutputConfig {
 }
 
 /**
- * Typed representation of the `BetaOutputTokensDetails` API schema.
+ * OutputTokensDetails
  */
 export interface BetaOutputTokensDetails {
   /**

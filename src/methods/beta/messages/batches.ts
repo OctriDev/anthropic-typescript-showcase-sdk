@@ -80,24 +80,7 @@ export function createBetaMessagesBatches(
         method: "POST",
         path: `/v1/messages/batches?beta=true`,
         operationId: "createBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -114,17 +97,17 @@ export function createBetaMessagesBatches(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaMessageBatch),
+              checkResponse(response.data, checkBetaMessageBatch),
               "BetaMessageBatch",
             ) as BetaMessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -172,7 +155,7 @@ export function listBetaMessagesBatches(
 ): SdkPromise<SdkResource<BetaListResponse_MessageBatch_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -180,24 +163,7 @@ export function listBetaMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches?beta=true`,
         operationId: "listBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -215,17 +181,17 @@ export function listBetaMessagesBatches(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaListResponse_MessageBatch_),
+              checkResponse(response.data, checkBetaListResponse_MessageBatch_),
               "BetaListResponse_MessageBatch_",
             ) as BetaListResponse_MessageBatch_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -265,24 +231,7 @@ export function retrieveBetaMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}?beta=true`,
         operationId: "retrieveBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -294,17 +243,17 @@ export function retrieveBetaMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaMessageBatch),
+              checkResponse(response.data, checkBetaMessageBatch),
               "BetaMessageBatch",
             ) as BetaMessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -344,24 +293,7 @@ export function deleteBetaMessagesBatches(
         method: "DELETE",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}?beta=true`,
         operationId: "deleteBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -373,10 +305,12 @@ export function deleteBetaMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkBetaDeleteMessageBatchResponse)),
-        _resp.data,
+        sdkDecode(response, () =>
+          checkResponse(response.data, checkBetaDeleteMessageBatchResponse),
+        ),
+        response.data,
       ),
   );
 }
@@ -419,24 +353,7 @@ export function cancelBetaMessagesBatches(
         method: "POST",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}/cancel?beta=true`,
         operationId: "cancelBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -448,17 +365,17 @@ export function cancelBetaMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaMessageBatch),
+              checkResponse(response.data, checkBetaMessageBatch),
               "BetaMessageBatch",
             ) as BetaMessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -499,24 +416,7 @@ export function resultsBetaMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}/results?beta=true`,
         operationId: "resultsBetaMessagesBatches",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -528,17 +428,17 @@ export function resultsBetaMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaMessageBatchIndividualResponse),
+              checkResponse(response.data, checkBetaMessageBatchIndividualResponse),
               "BetaMessageBatchIndividualResponse",
             ) as BetaMessageBatchIndividualResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

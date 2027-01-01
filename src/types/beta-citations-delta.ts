@@ -11,15 +11,15 @@ import type {
 import type { BetaResponseWebSearchResultLocationCitation } from "./shared-beta-response-web";
 
 /**
- * Typed representation of the `BetaCitationsDelta` API schema.
+ * CitationsDelta
  */
 export interface BetaCitationsDelta {
   /**
-   * Required API value serialized in the `citation` wire field.
+   * Citation
    */
   citation: BetaCitationsDeltaCitation;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "citations_delta";
   [key: string]: any;

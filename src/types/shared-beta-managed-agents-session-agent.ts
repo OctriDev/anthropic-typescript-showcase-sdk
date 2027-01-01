@@ -2,11 +2,9 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import type {
-  BetaManagedAgentsAgentTool,
   BetaManagedAgentsBillingError,
-} from "./shared-beta-managed-agents-agent-tool";
-
-import type { BetaManagedAgentsCredentialHostUnreachableError } from "./shared-beta-managed-agents-credential";
+  BetaManagedAgentsCredentialHostUnreachableError,
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import type {
   BetaManagedAgentsFileResource,
@@ -15,31 +13,34 @@ import type {
   BetaManagedAgentsGitHubRepositoryResource,
   BetaManagedAgentsGitHubRepositoryResourceConfig,
   BetaManagedAgentsGitHubRepositoryResourceParams,
-  BetaManagedAgentsMcpAuthenticationFailedError,
-  BetaManagedAgentsMcpConnectionFailedError,
-} from "./shared-beta-managed-agents-file-resource";
+} from "./shared-beta-managed-agents-effort-high";
 
 import type {
   BetaManagedAgentsMCPServer,
+  BetaManagedAgentsMcpAuthenticationFailedError,
+  BetaManagedAgentsMcpConnectionFailedError,
+} from "./shared-beta-managed-agents-image-source";
+
+import type {
   BetaManagedAgentsMemoryStoreResource,
   BetaManagedAgentsMemoryStoreResourceConfig,
   BetaManagedAgentsMemoryStoreResourceParam,
-} from "./shared-beta-managed-agents-mcp-oauth-auth-response";
-
-import type {
   BetaManagedAgentsModelConfig,
   BetaManagedAgentsModelOverloadedError,
   BetaManagedAgentsModelRateLimitedError,
   BetaManagedAgentsModelRequestFailedError,
-} from "./shared-beta-managed-agents-memory-version";
+} from "./shared-beta-managed-agents-memory-store-resource";
 
 import type { BetaManagedAgentsSessionThreadAgent } from "./shared-beta-managed-agents-session-thread";
 
-import type { BetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-event";
+import type { BetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-snapshot";
 
-import type { BetaManagedAgentsAdvisor } from "./shared-beta-managed-agents-shared";
+import type {
+  BetaManagedAgentsAdvisor,
+  BetaManagedAgentsAgentTool,
+} from "./shared-beta-managed-agents-shared";
 
-import type { BetaManagedAgentsUnknownError } from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
+import type { BetaManagedAgentsUnknownError } from "./shared-beta-managed-agents-unknown-error";
 
 import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 
@@ -54,42 +55,43 @@ import {
   requireFields,
 } from "../response-checks";
 
-import { checkBetaManagedAgentsAdvisor } from "./shared-beta-managed-agents-shared";
+import {
+  checkBetaManagedAgentsAdvisor,
+  checkBetaManagedAgentsAgentTool,
+} from "./shared-beta-managed-agents-shared";
 
 import {
-  checkBetaManagedAgentsAgentTool,
   checkBetaManagedAgentsBillingError,
-} from "./shared-beta-managed-agents-agent-tool";
-
-import { checkBetaManagedAgentsCredentialHostUnreachableError } from "./shared-beta-managed-agents-credential";
+  checkBetaManagedAgentsCredentialHostUnreachableError,
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
 import {
   checkBetaManagedAgentsFileResource,
   checkBetaManagedAgentsFileResourceConfig,
   checkBetaManagedAgentsGitHubRepositoryResource,
   checkBetaManagedAgentsGitHubRepositoryResourceConfig,
-  checkBetaManagedAgentsMcpAuthenticationFailedError,
-  checkBetaManagedAgentsMcpConnectionFailedError,
-} from "./shared-beta-managed-agents-file-resource";
+} from "./shared-beta-managed-agents-effort-high";
 
 import {
   checkBetaManagedAgentsMCPServer,
-  checkBetaManagedAgentsMemoryStoreResource,
-  checkBetaManagedAgentsMemoryStoreResourceConfig,
-} from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+  checkBetaManagedAgentsMcpAuthenticationFailedError,
+  checkBetaManagedAgentsMcpConnectionFailedError,
+} from "./shared-beta-managed-agents-image-source";
 
 import {
+  checkBetaManagedAgentsMemoryStoreResource,
+  checkBetaManagedAgentsMemoryStoreResourceConfig,
   checkBetaManagedAgentsModelConfig,
   checkBetaManagedAgentsModelOverloadedError,
   checkBetaManagedAgentsModelRateLimitedError,
   checkBetaManagedAgentsModelRequestFailedError,
-} from "./shared-beta-managed-agents-memory-version";
+} from "./shared-beta-managed-agents-memory-store-resource";
 
 import { checkBetaManagedAgentsSessionThreadAgent } from "./shared-beta-managed-agents-session-thread";
 
-import { checkBetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-event";
+import { checkBetaManagedAgentsSkill } from "./shared-beta-managed-agents-session-usage-snapshot";
 
-import { checkBetaManagedAgentsUnknownError } from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
+import { checkBetaManagedAgentsUnknownError } from "./shared-beta-managed-agents-unknown-error";
 
 /**
  * Resolved `agent` definition for a `session`. Snapshot of the `agent` at `session` creation time.
@@ -140,25 +142,10 @@ import { checkBetaManagedAgentsUnknownError } from "./shared-beta-managed-agents
  * }
  */
 export interface BetaManagedAgentsSessionAgent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent" | (string & {});
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required `int32`-formatted value serialized in the `version` wire field.
-   */
   version: number;
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
   /**
    * Model identifier and configuration.
@@ -166,21 +153,9 @@ export interface BetaManagedAgentsSessionAgent {
    * @example {"id":"claude-opus-5","speed":"standard"}
    */
   model: BetaManagedAgentsModelConfig;
-  /**
-   * Required `string` value serialized in the `system` wire field.
-   */
   system: string | null;
-  /**
-   * Required array value serialized in the `tools` wire field.
-   */
   tools: BetaManagedAgentsAgentTool[];
-  /**
-   * Required array value serialized in the `mcp_servers` wire field.
-   */
   mcpServers: BetaManagedAgentsMCPServer[];
-  /**
-   * Required array value serialized in the `skills` wire field.
-   */
   skills: BetaManagedAgentsSkill[];
   /**
    * Resolved multiagent orchestration configuration. Null when the agent is single-threaded.
@@ -214,9 +189,6 @@ export const checkBetaManagedAgentsSessionAgent: ResponseCheck = (value, path) =
  * continue — or, if raising is rejected because a model has no list price, remove the budget.
  */
 export interface BetaManagedAgentsSessionBudgetReached {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "budget_reached";
 }
 
@@ -230,9 +202,6 @@ export const checkBetaManagedAgentsSessionBudgetReached: ResponseCheck = (value,
  * The session create request was rejected with a non-retryable validation error.
  */
 export interface BetaManagedAgentsSessionCreationRejectedRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_creation_rejected_error";
   /**
    * Human-readable error description.
@@ -253,9 +222,6 @@ export const checkBetaManagedAgentsSessionCreationRejectedRunError: ResponseChec
  * Emitted when a session has been deleted. Terminates any active event stream — no further events will be emitted for this session.
  */
 export interface BetaManagedAgentsSessionDeletedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.deleted";
   /**
    * Unique identifier for this event.
@@ -277,9 +243,6 @@ export const checkBetaManagedAgentsSessionDeletedEvent: ResponseCheck = (value, 
  * The agent completed its turn naturally and is ready for the next user message.
  */
 export interface BetaManagedAgentsSessionEndTurn {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "end_turn";
 }
 
@@ -293,9 +256,6 @@ export const checkBetaManagedAgentsSessionEndTurn: ResponseCheck = (value, path)
  * An error event indicating a problem occurred during session execution.
  */
 export interface BetaManagedAgentsSessionErrorEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.error";
   /**
    * Unique identifier for this event.
@@ -305,9 +265,6 @@ export interface BetaManagedAgentsSessionErrorEvent {
    * Timestamp when the error occurred.
    */
   processedAt: BetaTimestamp;
-  /**
-   * Required object value serialized in the `error` wire field.
-   */
   error: BetaManagedAgentsSessionErrorEventError;
 }
 
@@ -389,9 +346,6 @@ export const checkBetaManagedAgentsSessionMultiagent: ResponseCheck = (value, pa
  * Resolved coordinator topology with full agent definitions for each roster member.
  */
 export interface BetaManagedAgentsSessionMultiagentCoordinator {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "coordinator";
   /**
    * Full `agent` definitions the coordinator may spawn as session threads.
@@ -410,9 +364,6 @@ export const checkBetaManagedAgentsSessionMultiagentCoordinator: ResponseCheck =
  * Session creation was rejected due to rate limiting. The schedule keeps firing; subsequent runs may succeed.
  */
 export interface BetaManagedAgentsSessionRateLimitedRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_rate_limited_error";
   /**
    * Human-readable error description.
@@ -430,9 +381,6 @@ export const checkBetaManagedAgentsSessionRateLimitedRunError: ResponseCheck = (
  * The agent is idle waiting on one or more blocking user-input events (tool confirmation, custom tool result, etc.). Resolving all of them transitions the session back to running.
  */
 export interface BetaManagedAgentsSessionRequiresAction {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "requires_action";
   /**
    * The ids of events the agent is blocked on. Resolving fewer than all re-emits `session.status_idle` with the remainder.
@@ -504,9 +452,6 @@ export const checkBetaManagedAgentsSessionResourceConfig: ResponseCheck = (value
  * A referenced resource no longer exists and its kind was not reported.
  */
 export interface BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_resource_not_found_error";
 }
 
@@ -521,9 +466,6 @@ export const checkBetaManagedAgentsSessionResourceNotFoundDeploymentPausedReason
  * A referenced resource no longer exists and its kind was not reported.
  */
 export interface BetaManagedAgentsSessionResourceNotFoundRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session_resource_not_found_error";
   /**
    * Human-readable error description.
@@ -558,9 +500,6 @@ export type BetaManagedAgentsSessionResourceParams =
  * The turn ended because repeated errors exhausted the retry budget or an error escalated to `retry_status: 'exhausted'`.
  */
 export interface BetaManagedAgentsSessionRetriesExhausted {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "retries_exhausted";
 }
 
@@ -620,9 +559,6 @@ export type BetaManagedAgentsSessionStatus =
  * Indicates the agent has paused and is awaiting user input.
  */
 export interface BetaManagedAgentsSessionStatusIdleEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.status_idle";
   /**
    * Unique identifier for this event.
@@ -632,9 +568,6 @@ export interface BetaManagedAgentsSessionStatusIdleEvent {
    * Timestamp of status change.
    */
   processedAt: BetaTimestamp;
-  /**
-   * Required object value serialized in the `stop_reason` wire field.
-   */
   stopReason: BetaManagedAgentsSessionStatusIdleEventStopReason;
 }
 
@@ -688,9 +621,6 @@ export const checkBetaManagedAgentsSessionStatusIdleEventStopReason: ResponseChe
  * Indicates the session is recovering from an error state and is rescheduled for execution.
  */
 export interface BetaManagedAgentsSessionStatusRescheduledEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.status_rescheduled";
   /**
    * Unique identifier for this event.
@@ -712,9 +642,6 @@ export const checkBetaManagedAgentsSessionStatusRescheduledEvent: ResponseCheck 
  * Indicates the session is actively running and the agent is working.
  */
 export interface BetaManagedAgentsSessionStatusRunningEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.status_running";
   /**
    * Unique identifier for this event.
@@ -736,9 +663,6 @@ export const checkBetaManagedAgentsSessionStatusRunningEvent: ResponseCheck = (v
  * Indicates the session has terminated, either due to an error or completion.
  */
 export interface BetaManagedAgentsSessionStatusTerminatedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "session.status_terminated";
   /**
    * Unique identifier for this event.

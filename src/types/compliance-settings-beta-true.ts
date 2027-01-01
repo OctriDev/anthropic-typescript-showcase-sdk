@@ -10,7 +10,7 @@ import {
 } from "../response-checks";
 
 /**
- * Typed representation of the `BetaComplianceSettings` API schema.
+ * ComplianceSettings
  */
 export interface BetaComplianceSettings {
   /**
@@ -18,7 +18,7 @@ export interface BetaComplianceSettings {
    */
   state: BetaComplianceSettingsState;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "compliance_settings";
   [key: string]: any;
@@ -56,11 +56,11 @@ export const checkBetaComplianceSettingsState: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaComplianceSettingsStateDisabled` API schema.
+ * ComplianceSettingsStateDisabled
  */
 export interface BetaComplianceSettingsStateDisabled {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "disabled";
   [key: string]: any;
@@ -72,21 +72,21 @@ export const checkBetaComplianceSettingsStateDisabled: ResponseCheck = (value, p
 };
 
 /**
- * Typed representation of the `BetaComplianceSettingsStateDisabledParams` API schema.
+ * ComplianceSettingsStateDisabledParams
  */
 export interface BetaComplianceSettingsStateDisabledParams {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "disabled";
 }
 
 /**
- * Typed representation of the `BetaComplianceSettingsStateEnabled` API schema.
+ * ComplianceSettingsStateEnabled
  */
 export interface BetaComplianceSettingsStateEnabled {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "enabled";
   [key: string]: any;
@@ -98,17 +98,17 @@ export const checkBetaComplianceSettingsStateEnabled: ResponseCheck = (value, pa
 };
 
 /**
- * Typed representation of the `BetaComplianceSettingsStateEnabledParams` API schema.
+ * ComplianceSettingsStateEnabledParams
  */
 export interface BetaComplianceSettingsStateEnabledParams {
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "enabled";
 }
 
 /**
- * Typed representation of the `BetaComplianceSettingsUpdateParams` API schema.
+ * ComplianceSettingsUpdateParams
  */
 export interface BetaComplianceSettingsUpdateParams {
   /**

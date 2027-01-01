@@ -8,11 +8,11 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaApiKey } from "./shared-beta-api";
 
 /**
- * Typed representation of the `BetaListResponse_ApiKey_` API schema.
+ * ListResponse[ApiKey]
  */
 export interface BetaListResponse_ApiKey_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaApiKey[];
   /**

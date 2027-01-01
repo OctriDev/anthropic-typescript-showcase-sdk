@@ -2,34 +2,66 @@
 // This file is machine-generated from your OpenAPI spec.
 
 import type {
-  BetaManagedAgentsAgentTool,
+  BetaManagedAgentsAgentToolset20260401,
+  BetaManagedAgentsAgentToolset20260401Params,
   BetaManagedAgentsApiActor,
-} from "./shared-beta-managed-agents-agent-tool";
+  BetaManagedAgentsBashToolConfig,
+  BetaManagedAgentsBashToolConfigParams,
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import type { BetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import type {
+  BetaManagedAgentsCustomTool,
+  BetaManagedAgentsCustomToolParams,
+  BetaManagedAgentsEditToolConfig,
+  BetaManagedAgentsEditToolConfigParams,
+} from "./shared-beta-managed-agents-cron-schedule";
+
+import type {
+  BetaManagedAgentsGlobToolConfig,
+  BetaManagedAgentsGlobToolConfigParams,
+  BetaManagedAgentsGrepToolConfig,
+  BetaManagedAgentsGrepToolConfigParams,
+} from "./shared-beta-managed-agents-effort-high";
+
+import type {
+  BetaManagedAgentsMCPServer,
+  BetaManagedAgentsMCPToolset,
+  BetaManagedAgentsMCPToolsetParams,
+} from "./shared-beta-managed-agents-image-source";
 
 import type {
   BetaManagedAgentsModelConfig,
   BetaManagedAgentsMultiagent,
+  BetaManagedAgentsReadToolConfig,
+  BetaManagedAgentsReadToolConfigParams,
   BetaManagedAgentsRedactedBlock,
-} from "./shared-beta-managed-agents-memory-version";
+} from "./shared-beta-managed-agents-memory-store-resource";
 
 import type {
   BetaManagedAgentsServiceAccountActor,
   BetaManagedAgentsSessionActor,
-} from "./shared-beta-managed-agents-retry-status-exhausted";
+} from "./shared-beta-managed-agents-repository-checkout";
 
 import type {
   BetaManagedAgentsSkill,
   BetaManagedAgentsStruct,
   BetaManagedAgentsTextBlock,
-} from "./shared-beta-managed-agents-session-usage-event";
+  BetaManagedAgentsToolResultContentBlock,
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import type {
-  BetaManagedAgentsToolResultContentBlock,
   BetaManagedAgentsUserActor,
   BetaManagedAgentsUserContentBlock,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
+} from "./shared-beta-managed-agents-unknown-error";
+
+import type {
+  BetaManagedAgentsWebFetchToolConfig,
+  BetaManagedAgentsWebFetchToolConfigParams,
+  BetaManagedAgentsWebSearchToolConfig,
+  BetaManagedAgentsWebSearchToolConfigParams,
+  BetaManagedAgentsWriteToolConfig,
+  BetaManagedAgentsWriteToolConfigParams,
+} from "./shared-beta-managed-agents-web-fetch-tool-config";
 
 import type { BetaTimestamp } from "./shared-beta-rate-limit-error";
 
@@ -45,33 +77,54 @@ import {
 } from "../response-checks";
 
 import {
-  checkBetaManagedAgentsAgentTool,
+  checkBetaManagedAgentsAgentToolset20260401,
   checkBetaManagedAgentsApiActor,
-} from "./shared-beta-managed-agents-agent-tool";
+  checkBetaManagedAgentsBashToolConfig,
+} from "./shared-beta-managed-agents-agent-tool-result-event";
 
-import { checkBetaManagedAgentsMCPServer } from "./shared-beta-managed-agents-mcp-oauth-auth-response";
+import {
+  checkBetaManagedAgentsCustomTool,
+  checkBetaManagedAgentsEditToolConfig,
+} from "./shared-beta-managed-agents-cron-schedule";
+
+import {
+  checkBetaManagedAgentsGlobToolConfig,
+  checkBetaManagedAgentsGrepToolConfig,
+} from "./shared-beta-managed-agents-effort-high";
+
+import {
+  checkBetaManagedAgentsMCPServer,
+  checkBetaManagedAgentsMCPToolset,
+} from "./shared-beta-managed-agents-image-source";
 
 import {
   checkBetaManagedAgentsModelConfig,
   checkBetaManagedAgentsMultiagent,
+  checkBetaManagedAgentsReadToolConfig,
   checkBetaManagedAgentsRedactedBlock,
-} from "./shared-beta-managed-agents-memory-version";
+} from "./shared-beta-managed-agents-memory-store-resource";
 
 import {
   checkBetaManagedAgentsServiceAccountActor,
   checkBetaManagedAgentsSessionActor,
-} from "./shared-beta-managed-agents-retry-status-exhausted";
+} from "./shared-beta-managed-agents-repository-checkout";
 
 import {
   checkBetaManagedAgentsSkill,
   checkBetaManagedAgentsTextBlock,
-} from "./shared-beta-managed-agents-session-usage-event";
+  checkBetaManagedAgentsToolResultContentBlock,
+} from "./shared-beta-managed-agents-session-usage-snapshot";
 
 import {
-  checkBetaManagedAgentsToolResultContentBlock,
   checkBetaManagedAgentsUserActor,
   checkBetaManagedAgentsUserContentBlock,
-} from "./shared-beta-managed-agents-token-endpoint-auth-post-response";
+} from "./shared-beta-managed-agents-unknown-error";
+
+import {
+  checkBetaManagedAgentsWebFetchToolConfig,
+  checkBetaManagedAgentsWebSearchToolConfig,
+  checkBetaManagedAgentsWriteToolConfig,
+} from "./shared-beta-managed-agents-web-fetch-tool-config";
 
 /**
  * A `BetaManagedAgentsActor` of a kind this SDK does not know, kept as received.
@@ -113,9 +166,6 @@ export const checkBetaManagedAgentsActor: ResponseCheck = (value, path) => {
  * Platform advisor roster entry: a model the session's primary thread may consult mid-turn.
  */
 export interface BetaManagedAgentsAdvisor {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "advisor";
   /**
    * The advisor model id.
@@ -135,9 +185,6 @@ export const checkBetaManagedAgentsAdvisor: ResponseCheck = (value, path) => {
  * @example {"type":"advisor","model":"claude-fable-5"}
  */
 export interface BetaManagedAgentsAdvisorParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "advisor";
   /**
    * A Claude model id. The model must be permitted as an advisor for this agent's model — see the sessions/threads/advisor spec.
@@ -200,25 +247,13 @@ export interface BetaManagedAgentsAdvisorParams {
  * }
  */
 export interface BetaManagedAgentsAgent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent" | (string & {});
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
   /**
    * The agent's current version. Starts at 1 and increments when the agent is modified.
    */
   version: number;
-  /**
-   * Required `string` value serialized in the `name` wire field.
-   */
   name: string;
-  /**
-   * Required `string` value serialized in the `description` wire field.
-   */
   description: string | null;
   /**
    * Model identifier and configuration.
@@ -226,25 +261,10 @@ export interface BetaManagedAgentsAgent {
    * @example {"id":"claude-opus-5","speed":"standard"}
    */
   model: BetaManagedAgentsModelConfig;
-  /**
-   * Required `string` value serialized in the `system` wire field.
-   */
   system: string | null;
-  /**
-   * Required array value serialized in the `tools` wire field.
-   */
   tools: BetaManagedAgentsAgentTool[];
-  /**
-   * Required array value serialized in the `mcp_servers` wire field.
-   */
   mcpServers: BetaManagedAgentsMCPServer[];
-  /**
-   * Required array value serialized in the `skills` wire field.
-   */
   skills: BetaManagedAgentsSkill[];
-  /**
-   * Required object value serialized in the `metadata` wire field.
-   */
   metadata: { [key: string]: string };
   /**
    * A timestamp in RFC 3339 format
@@ -291,9 +311,6 @@ export const checkBetaManagedAgentsAgent: ResponseCheck = (value, path) => {
  * The deployment's agent was archived.
  */
 export interface BetaManagedAgentsAgentArchivedDeploymentPausedReasonError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent_archived_error";
 }
 
@@ -310,9 +327,6 @@ export const checkBetaManagedAgentsAgentArchivedDeploymentPausedReasonError: Res
  * The deployment's agent was archived.
  */
 export interface BetaManagedAgentsAgentArchivedRunError {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent_archived_error";
   /**
    * Human-readable error description.
@@ -330,9 +344,6 @@ export const checkBetaManagedAgentsAgentArchivedRunError: ResponseCheck = (value
  * Event emitted when the agent calls a custom tool. The session goes idle until the client sends a `user.custom_tool_result` event with the result.
  */
 export interface BetaManagedAgentsAgentCustomToolUseEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.custom_tool_use";
   /**
    * Unique identifier for this event.
@@ -370,9 +381,6 @@ export type BetaManagedAgentsAgentEvaluatedPermission = "allow" | "ask" | "deny"
  * Event representing the result of an MCP tool execution.
  */
 export interface BetaManagedAgentsAgentMcpToolResultEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.mcp_tool_result";
   /**
    * Unique identifier for this event.
@@ -407,9 +415,6 @@ export const checkBetaManagedAgentsAgentMcpToolResultEvent: ResponseCheck = (val
  * Event emitted when the agent invokes a tool provided by an MCP server.
  */
 export interface BetaManagedAgentsAgentMcpToolUseEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.mcp_tool_use";
   /**
    * Unique identifier for this event.
@@ -490,9 +495,6 @@ export const checkBetaManagedAgentsAgentMessageContentBlock: ResponseCheck = (va
  * }
  */
 export interface BetaManagedAgentsAgentMessageEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.message";
   /**
    * Unique identifier for this event.
@@ -519,9 +521,6 @@ export const checkBetaManagedAgentsAgentMessageEvent: ResponseCheck = (value, pa
  * Specification for an Agent. Provide a specific `version` or use the short-form `agent="agent_id"` for the most recent version
  */
 export interface BetaManagedAgentsAgentParams {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent";
   /**
    * The `agent` ID.
@@ -539,17 +538,8 @@ export interface BetaManagedAgentsAgentParams {
  * @example {"type":"agent","id":"agent_011CZkYqphY8vELVzwCUpqiQ","version":1}
  */
 export interface BetaManagedAgentsAgentReference {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent";
-  /**
-   * Required `string` value serialized in the `id` wire field.
-   */
   id: string;
-  /**
-   * Required `int32`-formatted value serialized in the `version` wire field.
-   */
   version: number;
 }
 
@@ -563,9 +553,6 @@ export const checkBetaManagedAgentsAgentReference: ResponseCheck = (value, path)
  * Indicates the agent is making forward progress via extended thinking. A progress signal, not a content carrier.
  */
 export interface BetaManagedAgentsAgentThinkingEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.thinking";
   /**
    * Unique identifier for this event.
@@ -587,9 +574,6 @@ export const checkBetaManagedAgentsAgentThinkingEvent: ResponseCheck = (value, p
  * Indicates that context compaction (summarization) occurred during the session.
  */
 export interface BetaManagedAgentsAgentThreadContextCompactedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.thread_context_compacted";
   /**
    * Unique identifier for this event.
@@ -614,9 +598,6 @@ export const checkBetaManagedAgentsAgentThreadContextCompactedEvent: ResponseChe
  * Delivery event written to the target thread's input stream when an agent-to-agent message arrives.
  */
 export interface BetaManagedAgentsAgentThreadMessageReceivedEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.thread_message_received";
   /**
    * Unique identifier for this event.
@@ -654,9 +635,6 @@ export const checkBetaManagedAgentsAgentThreadMessageReceivedEvent: ResponseChec
  * Observability event emitted to the sender's output stream when an agent-to-agent message is sent.
  */
 export interface BetaManagedAgentsAgentThreadMessageSentEvent {
-  /**
-   * Required enumerated value serialized in the `type` wire field.
-   */
   type: "agent.thread_message_sent";
   /**
    * Unique identifier for this event.
@@ -686,3 +664,111 @@ export const checkBetaManagedAgentsAgentThreadMessageSentEvent: ResponseCheck = 
   checkEnum(value, path, "type", ["agent.thread_message_sent"]);
   checkItems(value, path, "content", checkBetaManagedAgentsUserContentBlock);
 };
+
+/**
+ * A `BetaManagedAgentsAgentTool` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsAgentTool {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsAgentTool =
+  | BetaManagedAgentsAgentToolset20260401
+  | BetaManagedAgentsMCPToolset
+  | BetaManagedAgentsCustomTool
+  | UnknownBetaManagedAgentsAgentTool;
+
+/** Checks a {@link BetaManagedAgentsAgentTool} as the API sent it. */
+export const checkBetaManagedAgentsAgentTool: ResponseCheck = (value, path) => {
+  if (!hasUnknownTag(value, "type", ["agent_toolset_20260401", "mcp_toolset", "custom"])) {
+    if (typeof value === "object") {
+      checkFirstFit(value, path, [
+        checkBetaManagedAgentsAgentToolset20260401,
+        checkBetaManagedAgentsMCPToolset,
+        checkBetaManagedAgentsCustomTool,
+      ]);
+    }
+  }
+};
+
+/**
+ * A `BetaManagedAgentsAgentToolConfigUnion` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsAgentToolConfigUnion {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsAgentToolConfigUnion =
+  | BetaManagedAgentsBashToolConfig
+  | BetaManagedAgentsEditToolConfig
+  | BetaManagedAgentsReadToolConfig
+  | BetaManagedAgentsWriteToolConfig
+  | BetaManagedAgentsGlobToolConfig
+  | BetaManagedAgentsGrepToolConfig
+  | BetaManagedAgentsWebFetchToolConfig
+  | BetaManagedAgentsWebSearchToolConfig
+  | UnknownBetaManagedAgentsAgentToolConfigUnion;
+
+/** Checks a {@link BetaManagedAgentsAgentToolConfigUnion} as the API sent it. */
+export const checkBetaManagedAgentsAgentToolConfigUnion: ResponseCheck = (value, path) => {
+  if (
+    !hasUnknownTag(value, "type", [
+      "bash",
+      "edit",
+      "read",
+      "write",
+      "glob",
+      "grep",
+      "web_fetch",
+      "web_search",
+    ])
+  ) {
+    if (typeof value === "object") {
+      checkFirstFit(value, path, [
+        checkBetaManagedAgentsBashToolConfig,
+        checkBetaManagedAgentsEditToolConfig,
+        checkBetaManagedAgentsReadToolConfig,
+        checkBetaManagedAgentsWriteToolConfig,
+        checkBetaManagedAgentsGlobToolConfig,
+        checkBetaManagedAgentsGrepToolConfig,
+        checkBetaManagedAgentsWebFetchToolConfig,
+        checkBetaManagedAgentsWebSearchToolConfig,
+      ]);
+    }
+  }
+};
+
+/**
+ * A `BetaManagedAgentsAgentToolConfigUnionParams` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsAgentToolConfigUnionParams {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsAgentToolConfigUnionParams =
+  | BetaManagedAgentsBashToolConfigParams
+  | BetaManagedAgentsEditToolConfigParams
+  | BetaManagedAgentsReadToolConfigParams
+  | BetaManagedAgentsWriteToolConfigParams
+  | BetaManagedAgentsGlobToolConfigParams
+  | BetaManagedAgentsGrepToolConfigParams
+  | BetaManagedAgentsWebFetchToolConfigParams
+  | BetaManagedAgentsWebSearchToolConfigParams
+  | UnknownBetaManagedAgentsAgentToolConfigUnionParams;
+
+/**
+ * A `BetaManagedAgentsAgentToolParams` of a kind this SDK does not know, kept as received.
+ */
+export interface UnknownBetaManagedAgentsAgentToolParams {
+  ["type"]: string & {};
+  [key: string]: any;
+}
+
+export type BetaManagedAgentsAgentToolParams =
+  | BetaManagedAgentsAgentToolset20260401Params
+  | BetaManagedAgentsMCPToolsetParams
+  | BetaManagedAgentsCustomToolParams
+  | UnknownBetaManagedAgentsAgentToolParams;

@@ -63,7 +63,7 @@ export function listBetaOrganizationsAnalyticsSummaries(
     async () => {
       validateDate("starting_date", startingDate);
 
-      if (filter != null) {
+      if (filter !== undefined && filter !== null) {
         validateItems("filter[]", filter, { max: 100 });
       }
 
@@ -71,24 +71,7 @@ export function listBetaOrganizationsAnalyticsSummaries(
         method: "GET",
         path: `/v1/organizations/analytics/summaries?beta=true`,
         operationId: "listBetaOrganizationsAnalyticsSummaries",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -99,17 +82,17 @@ export function listBetaOrganizationsAnalyticsSummaries(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaAnalyticsActivitySummaryResponse),
+              checkResponse(response.data, checkBetaAnalyticsActivitySummaryResponse),
               "BetaAnalyticsActivitySummaryResponse",
             ) as BetaAnalyticsActivitySummaryResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

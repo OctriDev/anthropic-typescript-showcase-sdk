@@ -23,7 +23,7 @@ import { checkPlainTextSource } from "./shared";
 import { checkResponseCitationsConfig } from "./shared-response";
 
 /**
- * Typed representation of the `ResponseDocumentBlock` API schema.
+ * ResponseDocumentBlock
  */
 export interface ResponseDocumentBlock {
   /**
@@ -31,7 +31,7 @@ export interface ResponseDocumentBlock {
    */
   citations: ResponseCitationsConfig | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: ResponseDocumentBlockSource;
   /**
@@ -39,7 +39,7 @@ export interface ResponseDocumentBlock {
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "document";
   [key: string]: any;

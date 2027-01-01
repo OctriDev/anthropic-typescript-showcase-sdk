@@ -102,23 +102,7 @@ export function createBetaDeployments(
         method: "POST",
         path: `/v1/deployments?beta=true`,
         operationId: "createBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -143,17 +127,17 @@ export function createBetaDeployments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -189,11 +173,11 @@ function _listBetaDeployments(
 ): SdkPromise<SdkResource<BetaManagedAgentsListDeploymentsData>> {
   return sdkPromise(
     async () => {
-      if (createdAtGte != null) {
+      if (createdAtGte !== undefined) {
         validateDateTime("created_at[gte]", createdAtGte);
       }
 
-      if (createdAtLte != null) {
+      if (createdAtLte !== undefined) {
         validateDateTime("created_at[lte]", createdAtLte);
       }
 
@@ -201,23 +185,7 @@ function _listBetaDeployments(
         method: "GET",
         path: `/v1/deployments?beta=true`,
         operationId: "listBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -239,17 +207,17 @@ function _listBetaDeployments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsListDeploymentsData),
+              checkResponse(response.data, checkBetaManagedAgentsListDeploymentsData),
               "BetaManagedAgentsListDeploymentsData",
             ) as BetaManagedAgentsListDeploymentsData,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -288,8 +256,8 @@ export async function* listBetaDeployments(
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
     for (const item of _items) yield item;
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -304,10 +272,10 @@ export async function* listBetaDeploymentsPages(
     const _page = await _listBetaDeployments(config, { ...params, page: _cursor }, requestOptions);
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(_next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(_next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -343,23 +311,7 @@ export function retrieveBetaDeployments(
         method: "GET",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}?beta=true`,
         operationId: "retrieveBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -371,17 +323,17 @@ export function retrieveBetaDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -453,11 +405,11 @@ export function updateBetaDeployments(
 ): SdkPromise<SdkResource<BetaManagedAgentsDeployment>> {
   return sdkPromise(
     async () => {
-      if (name != null) {
+      if (name !== undefined) {
         validateLength("name", name, { max: 256 });
       }
 
-      if (environmentId != null) {
+      if (environmentId !== undefined) {
         validateLength("environment_id", environmentId, { max: 128 });
       }
 
@@ -465,23 +417,7 @@ export function updateBetaDeployments(
         method: "POST",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}?beta=true`,
         operationId: "updateBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -506,17 +442,17 @@ export function updateBetaDeployments(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -552,23 +488,7 @@ export function archiveBetaDeployments(
         method: "POST",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}/archive?beta=true`,
         operationId: "archiveBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -580,17 +500,17 @@ export function archiveBetaDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -626,23 +546,7 @@ export function pauseBetaDeployments(
         method: "POST",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}/pause?beta=true`,
         operationId: "pauseBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -654,17 +558,17 @@ export function pauseBetaDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -700,23 +604,7 @@ export function unpauseBetaDeployments(
         method: "POST",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}/unpause?beta=true`,
         operationId: "unpauseBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -728,17 +616,17 @@ export function unpauseBetaDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeployment),
+              checkResponse(response.data, checkBetaManagedAgentsDeployment),
               "BetaManagedAgentsDeployment",
             ) as BetaManagedAgentsDeployment,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -775,23 +663,7 @@ export function runBetaDeployments(
         method: "POST",
         path: `/v1/deployments/${encodePathSegment(deploymentId, "deployment_id")}/run?beta=true`,
         operationId: "runBetaDeployments",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -803,17 +675,17 @@ export function runBetaDeployments(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaManagedAgentsDeploymentRun),
+              checkResponse(response.data, checkBetaManagedAgentsDeploymentRun),
               "BetaManagedAgentsDeploymentRun",
             ) as BetaManagedAgentsDeploymentRun,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

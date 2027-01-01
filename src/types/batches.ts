@@ -10,7 +10,7 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkMessageBatch } from "./shared-message";
 
 /**
- * Typed representation of the `BetaDeleteMessageBatchResponse` API schema.
+ * DeleteMessageBatchResponse
  */
 export interface BetaDeleteMessageBatchResponse {
   /**
@@ -32,7 +32,7 @@ export const checkBetaDeleteMessageBatchResponse: ResponseCheck = (value, path) 
 };
 
 /**
- * Typed representation of the `CreateMessageBatchParams` API schema.
+ * CreateMessageBatchParams
  */
 export interface CreateMessageBatchParams {
   /**
@@ -42,7 +42,7 @@ export interface CreateMessageBatchParams {
 }
 
 /**
- * Typed representation of the `DeleteMessageBatchResponse` API schema.
+ * DeleteMessageBatchResponse
  */
 export interface DeleteMessageBatchResponse {
   /**
@@ -64,11 +64,11 @@ export const checkDeleteMessageBatchResponse: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ListResponse_MessageBatch_` API schema.
+ * ListResponse[MessageBatch]
  */
 export interface ListResponse_MessageBatch_ {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: MessageBatch[];
   /**
@@ -94,7 +94,7 @@ export const checkListResponse_MessageBatch_: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `MessageBatchIndividualRequestParams` API schema.
+ * MessageBatchIndividualRequestParams
  */
 export interface MessageBatchIndividualRequestParams {
   /**

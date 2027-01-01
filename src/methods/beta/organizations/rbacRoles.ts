@@ -37,7 +37,7 @@ function _listBetaOrganizationsRbacRoles(
 ): SdkPromise<SdkResource<BetaRbacRoleList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -45,24 +45,7 @@ function _listBetaOrganizationsRbacRoles(
         method: "GET",
         path: `/v1/organizations/rbac_roles?beta=true`,
         operationId: "listBetaOrganizationsRbacRoles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -72,17 +55,17 @@ function _listBetaOrganizationsRbacRoles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacRoleList),
+              checkResponse(response.data, checkBetaRbacRoleList),
               "BetaRbacRoleList",
             ) as BetaRbacRoleList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -112,8 +95,8 @@ export async function* listBetaOrganizationsRbacRoles(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -132,10 +115,10 @@ export async function* listBetaOrganizationsRbacRolesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }
@@ -162,36 +145,22 @@ export function retrieveBetaOrganizationsRbacRoles(
         method: "GET",
         path: `/v1/organizations/rbac_roles/${encodePathSegment(roleId, "role_id")}?beta=true`,
         operationId: "retrieveBetaOrganizationsRbacRoles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkBetaRbacRole), "BetaRbacRole") as BetaRbacRole,
+            fromWire(
+              checkResponse(response.data, checkBetaRbacRole),
+              "BetaRbacRole",
+            ) as BetaRbacRole,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -211,7 +180,7 @@ function _permissionsBetaOrganizationsRbacRoles(
 ): SdkPromise<SdkResource<BetaRbacRolePermissionList>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -219,24 +188,7 @@ function _permissionsBetaOrganizationsRbacRoles(
         method: "GET",
         path: `/v1/organizations/rbac_roles/${encodePathSegment(roleId, "role_id")}/permissions?beta=true`,
         operationId: "permissionsBetaOrganizationsRbacRoles",
-        errors: {
-          "400": "BetaErrorResponse",
-          "401": "BetaErrorResponse",
-          "403": "BetaErrorResponse",
-          "404": "BetaErrorResponse",
-          "408": "BetaErrorResponse",
-          "409": "BetaErrorResponse",
-          "412": "BetaErrorResponse",
-          "413": "BetaErrorResponse",
-          "429": "BetaErrorResponse",
-          "431": "BetaErrorResponse",
-          "499": "BetaErrorResponse",
-          "500": "BetaErrorResponse",
-          "501": "BetaErrorResponse",
-          "503": "BetaErrorResponse",
-          "504": "BetaErrorResponse",
-          "529": "BetaErrorResponse",
-        },
+        errors: "BetaErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -246,17 +198,17 @@ function _permissionsBetaOrganizationsRbacRoles(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkBetaRbacRolePermissionList),
+              checkResponse(response.data, checkBetaRbacRolePermissionList),
               "BetaRbacRolePermissionList",
             ) as BetaRbacRolePermissionList,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -287,8 +239,8 @@ export async function* permissionsBetaOrganizationsRbacRoles(
     for (const item of _items) yield item;
     if (!_page.hasMore) break;
 
-    const _next = _page.nextPage;
-    if (_next == null || _next === "" || _next === _cursor) break;
+    const _next = _page.nextPage ?? null;
+    if (_next === null || _next === "" || _next === _cursor) break;
     _cursor = _next;
   }
 }
@@ -307,10 +259,10 @@ export async function* permissionsBetaOrganizationsRbacRolesPages(
     );
     const _items = _page.data ?? [];
     if (_items.length === 0) break;
-    const _next = _page.nextPage;
-    const _hasMore = !(!_page.hasMore || _next == null || _next === "" || _next === _cursor);
+    const _next = _page.nextPage ?? null;
+    const _hasMore = !(!_page.hasMore || _next === null || _next === "" || _next === _cursor);
     yield new SdkPage(_page, _items, _hasMore);
-    if (!_hasMore || _next == null) break;
+    if (!_hasMore || _next === null) break;
     _cursor = _next;
   }
 }

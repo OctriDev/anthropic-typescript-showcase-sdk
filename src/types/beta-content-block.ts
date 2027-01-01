@@ -49,19 +49,19 @@ import type {
 } from "./shared-beta-response-web";
 
 /**
- * Typed representation of the `BetaContentBlockDeltaEvent` API schema.
+ * ContentBlockDeltaEvent
  */
 export interface BetaContentBlockDeltaEvent {
   /**
-   * Required API value serialized in the `delta` wire field.
+   * Delta
    */
   delta: BetaContentBlockDeltaEventDelta;
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_delta";
   [key: string]: any;
@@ -85,19 +85,19 @@ export type BetaContentBlockDeltaEventDelta =
   | UnknownBetaContentBlockDeltaEventDelta;
 
 /**
- * Typed representation of the `BetaContentBlockStartEvent` API schema.
+ * ContentBlockStartEvent
  */
 export interface BetaContentBlockStartEvent {
   /**
-   * Required API value serialized in the `content_block` wire field.
+   * Content Block
    */
   contentBlock: BetaContentBlockStartEventContentBlock;
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_start";
   [key: string]: any;
@@ -132,15 +132,15 @@ export type BetaContentBlockStartEventContentBlock =
   | UnknownBetaContentBlockStartEventContentBlock;
 
 /**
- * Typed representation of the `BetaContentBlockStopEvent` API schema.
+ * ContentBlockStopEvent
  */
 export interface BetaContentBlockStopEvent {
   /**
-   * Required `integer` value serialized in the `index` wire field.
+   * Index
    */
   index: number;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "content_block_stop";
   [key: string]: any;

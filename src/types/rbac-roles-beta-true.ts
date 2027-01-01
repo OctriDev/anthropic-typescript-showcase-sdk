@@ -8,11 +8,11 @@ import { type ResponseCheck, checkItems, nullWhenMissing, requireFields } from "
 import { checkBetaRbacRole } from "./shared-beta-rbac";
 
 /**
- * Typed representation of the `BetaRbacRoleList` API schema.
+ * RbacRoleList
  */
 export interface BetaRbacRoleList {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaRbacRole[];
   /**

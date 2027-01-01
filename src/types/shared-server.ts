@@ -8,11 +8,11 @@ import { type ResponseCheck, requireFields } from "../response-checks";
  */
 export interface ServerToolCaller {
   /**
-   * Required `string` value serialized in the `tool_id` wire field.
+   * Tool Id
    */
   toolId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20250825";
 }
@@ -23,15 +23,15 @@ export const checkServerToolCaller: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ServerToolCaller_20260120` API schema.
+ * ServerToolCaller_20260120
  */
 export interface ServerToolCaller_20260120 {
   /**
-   * Required `string` value serialized in the `tool_id` wire field.
+   * Tool Id
    */
   toolId: string;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "code_execution_20260120";
 }
@@ -42,7 +42,7 @@ export const checkServerToolCaller_20260120: ResponseCheck = (value, path) => {
 };
 
 /**
- * Typed representation of the `ServerToolUsage` API schema.
+ * ServerToolUsage
  */
 export interface ServerToolUsage {
   /**

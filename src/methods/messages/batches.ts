@@ -68,24 +68,7 @@ export function createMessagesBatches(
         method: "POST",
         path: `/v1/messages/batches`,
         operationId: "createMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -101,14 +84,17 @@ export function createMessagesBatches(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkMessageBatch), "MessageBatch") as MessageBatch,
+            fromWire(
+              checkResponse(response.data, checkMessageBatch),
+              "MessageBatch",
+            ) as MessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -146,7 +132,7 @@ export function listMessagesBatches(
 ): SdkPromise<SdkResource<ListResponse_MessageBatch_>> {
   return sdkPromise(
     async () => {
-      if (limit != null) {
+      if (limit !== undefined) {
         validateRange("limit", limit, { min: 1, max: 1000 });
       }
 
@@ -154,24 +140,7 @@ export function listMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches`,
         operationId: "listMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         query: {
@@ -186,17 +155,17 @@ export function listMessagesBatches(
         config,
       });
     },
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkListResponse_MessageBatch_),
+              checkResponse(response.data, checkListResponse_MessageBatch_),
               "ListResponse_MessageBatch_",
             ) as ListResponse_MessageBatch_,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -232,24 +201,7 @@ export function retrieveMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}`,
         operationId: "retrieveMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -258,14 +210,17 @@ export function retrieveMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkMessageBatch), "MessageBatch") as MessageBatch,
+            fromWire(
+              checkResponse(response.data, checkMessageBatch),
+              "MessageBatch",
+            ) as MessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -301,24 +256,7 @@ export function deleteMessagesBatches(
         method: "DELETE",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}`,
         operationId: "deleteMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -327,10 +265,10 @@ export function deleteMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
-        sdkDecode(_resp, () => checkResponse(_resp.data, checkDeleteMessageBatchResponse)),
-        _resp.data,
+        sdkDecode(response, () => checkResponse(response.data, checkDeleteMessageBatchResponse)),
+        response.data,
       ),
   );
 }
@@ -369,24 +307,7 @@ export function cancelMessagesBatches(
         method: "POST",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}/cancel`,
         operationId: "cancelMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -395,14 +316,17 @@ export function cancelMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
-            fromWire(checkResponse(_resp.data, checkMessageBatch), "MessageBatch") as MessageBatch,
+            fromWire(
+              checkResponse(response.data, checkMessageBatch),
+              "MessageBatch",
+            ) as MessageBatch,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }
@@ -439,24 +363,7 @@ export function resultsMessagesBatches(
         method: "GET",
         path: `/v1/messages/batches/${encodePathSegment(messageBatchId, "message_batch_id")}/results`,
         operationId: "resultsMessagesBatches",
-        errors: {
-          "400": "ErrorResponse",
-          "401": "ErrorResponse",
-          "403": "ErrorResponse",
-          "404": "ErrorResponse",
-          "408": "ErrorResponse",
-          "409": "ErrorResponse",
-          "412": "ErrorResponse",
-          "413": "ErrorResponse",
-          "429": "ErrorResponse",
-          "431": "ErrorResponse",
-          "499": "ErrorResponse",
-          "500": "ErrorResponse",
-          "501": "ErrorResponse",
-          "503": "ErrorResponse",
-          "504": "ErrorResponse",
-          "529": "ErrorResponse",
-        },
+        errors: "ErrorResponse",
         responseDecoder: "json",
         ...requestOptions,
         headers: {
@@ -465,17 +372,17 @@ export function resultsMessagesBatches(
         },
         config,
       }),
-    (_resp) =>
+    (response) =>
       sdkResource(
         sdkDecode(
-          _resp,
+          response,
           () =>
             fromWire(
-              checkResponse(_resp.data, checkMessageBatchIndividualResponse),
+              checkResponse(response.data, checkMessageBatchIndividualResponse),
               "MessageBatchIndividualResponse",
             ) as MessageBatchIndividualResponse,
         ),
-        _resp.data,
+        response.data,
       ),
   );
 }

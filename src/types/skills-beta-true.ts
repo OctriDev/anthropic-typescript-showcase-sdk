@@ -305,7 +305,7 @@ export const checkBetaAnalyticsSkillOfficeProductMetrics: ResponseCheck = (value
  */
 export interface BetaAnalyticsSkillsResponse {
   /**
-   * Required array value serialized in the `data` wire field.
+   * Data
    */
   data: BetaAnalyticsSkillActivity[];
   /**
@@ -323,7 +323,7 @@ export const checkBetaAnalyticsSkillsResponse: ResponseCheck = (value, path) => 
 };
 
 /**
- * Typed representation of the `BetaBody_create_skill_v1_skills_post` API schema.
+ * Body_create_skill_v1_skills_post
  */
 export interface BetaBody_create_skill_v1_skills_post {
   /**
@@ -342,7 +342,7 @@ export interface BetaBody_create_skill_v1_skills_post {
 }
 
 /**
- * Typed representation of the `BetaListSkillsResponse` API schema.
+ * ListSkillsResponse
  */
 export interface BetaListSkillsResponse {
   /**

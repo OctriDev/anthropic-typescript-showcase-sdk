@@ -70,7 +70,7 @@ import type {
 import { type ResponseCheck, checkField, nullWhenMissing, requireFields } from "../response-checks";
 
 /**
- * Typed representation of the `BetaContextManagementResponse` API schema.
+ * ContextManagementResponse
  */
 export interface BetaContextManagementResponse {
   /**
@@ -86,7 +86,7 @@ export const checkBetaContextManagementResponse: ResponseCheck = (value, path) =
 };
 
 /**
- * Typed representation of the `BetaCountMessageTokensParams` API schema.
+ * CountMessageTokensParams
  */
 export interface BetaCountMessageTokensParams {
   /**
@@ -310,7 +310,7 @@ export type BetaCountMessageTokensParamsToolsItem =
   | BetaMCPToolset;
 
 /**
- * Typed representation of the `BetaCountMessageTokensResponse` API schema.
+ * CountMessageTokensResponse
  */
 export interface BetaCountMessageTokensResponse {
   /**

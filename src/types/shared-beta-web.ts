@@ -10,11 +10,11 @@ import type { BetaRequestCitationsConfig } from "./shared-beta-request";
 import type { BetaUserLocation } from "./shared-beta-user";
 
 /**
- * Typed representation of the `BetaWebFetchTool_20250910` API schema.
+ * WebFetchTool_20250910
  */
 export interface BetaWebFetchTool_20250910 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -56,17 +56,17 @@ export interface BetaWebFetchTool_20250910 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_20250910";
 }
 
 /**
- * Typed representation of the `BetaWebFetchTool_20260209` API schema.
+ * WebFetchTool_20260209
  */
 export interface BetaWebFetchTool_20260209 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -108,7 +108,7 @@ export interface BetaWebFetchTool_20260209 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_20260209";
 }
@@ -118,7 +118,7 @@ export interface BetaWebFetchTool_20260209 {
  */
 export interface BetaWebFetchTool_20260309 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -160,7 +160,7 @@ export interface BetaWebFetchTool_20260309 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_20260309";
   /**
@@ -172,11 +172,11 @@ export interface BetaWebFetchTool_20260309 {
 }
 
 /**
- * Typed representation of the `BetaWebFetchTool_20260318` API schema.
+ * WebFetchTool_20260318
  */
 export interface BetaWebFetchTool_20260318 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -226,7 +226,7 @@ export interface BetaWebFetchTool_20260318 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_fetch_20260318";
   /**
@@ -250,11 +250,11 @@ export type BetaWebFetchToolResultErrorCode =
   | (string & {});
 
 /**
- * Typed representation of the `BetaWebSearchTool_20250305` API schema.
+ * WebSearchTool_20250305
  */
 export interface BetaWebSearchTool_20250305 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -288,7 +288,7 @@ export interface BetaWebSearchTool_20250305 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_20250305";
   /**
@@ -298,11 +298,11 @@ export interface BetaWebSearchTool_20250305 {
 }
 
 /**
- * Typed representation of the `BetaWebSearchTool_20260209` API schema.
+ * WebSearchTool_20260209
  */
 export interface BetaWebSearchTool_20260209 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -336,7 +336,7 @@ export interface BetaWebSearchTool_20260209 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_20260209";
   /**
@@ -346,11 +346,11 @@ export interface BetaWebSearchTool_20260209 {
 }
 
 /**
- * Typed representation of the `BetaWebSearchTool_20260318` API schema.
+ * WebSearchTool_20260318
  */
 export interface BetaWebSearchTool_20260318 {
   /**
-   * Optional array value serialized in the `allowed_callers` wire field.
+   * Allowed Callers
    */
   allowedCallers?: BetaAllowedCaller[];
   /**
@@ -392,7 +392,7 @@ export interface BetaWebSearchTool_20260318 {
    */
   strict?: boolean;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "web_search_20260318";
   /**

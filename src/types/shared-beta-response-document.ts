@@ -23,7 +23,7 @@ import { checkBetaPlainTextSource } from "./shared-beta-shared";
 import { checkBetaResponseCitationsConfig } from "./shared-beta-response";
 
 /**
- * Typed representation of the `BetaResponseDocumentBlock` API schema.
+ * ResponseDocumentBlock
  */
 export interface BetaResponseDocumentBlock {
   /**
@@ -31,7 +31,7 @@ export interface BetaResponseDocumentBlock {
    */
   citations: BetaResponseCitationsConfig | null;
   /**
-   * Required API value serialized in the `source` wire field.
+   * Source
    */
   source: BetaResponseDocumentBlockSource;
   /**
@@ -39,7 +39,7 @@ export interface BetaResponseDocumentBlock {
    */
   title: string | null;
   /**
-   * Required `string` value serialized in the `type` wire field.
+   * Type
    */
   type: "document";
   [key: string]: any;
